@@ -134,3 +134,8 @@ create policy "Customers can read own bookings"
 on public.bookings for select
 to authenticated
 using (customer_id = (select auth.uid()) or public.is_havenly_admin());
+
+-- Prevent users from changing their own account role.
+revoke update on public.profiles from authenticated;
+grant update (full_name, phone)
+on public.profiles to authenticated;
