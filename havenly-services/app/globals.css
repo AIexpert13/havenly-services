@@ -2605,3 +2605,187 @@ textarea {
   .customer-signup-form .professional-error-message { grid-column: auto; }
   .professional-page-footer { flex-direction: column; }
 }
+
+
+/* =========================================================
+   HAVENLY UI REFRESH - consistent visual system and layouts
+========================================================= */
+:root {
+  --havenly-ink: #17334c;
+  --havenly-ink-deep: #102638;
+  --havenly-muted: #687985;
+  --havenly-paper: #fbfaf7;
+  --havenly-cream: #f4f0e7;
+  --havenly-line: #e8e1d5;
+  --havenly-gold: #b99a5b;
+  --havenly-gold-pale: #f2ead9;
+  --havenly-shadow: 0 18px 55px rgba(16, 38, 56, .09);
+}
+body { color: var(--havenly-ink); background: var(--havenly-paper); }
+button, input, select, textarea { font-family: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid rgba(185,154,91,.55); outline-offset: 3px;
+}
+.havenly-page { background: var(--havenly-paper); }
+.havenly-header { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--havenly-line); }
+.havenly-header-inner { width: min(1320px, 90%); min-height: 82px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.havenly-header .havenly-logo { margin: 0; flex-shrink: 0; }
+.home-nav { gap: clamp(12px, 2vw, 28px); }
+.home-nav a { font-size: 13px; white-space: nowrap; }
+.home-nav .home-nav-cta, .home-nav-cta { display: inline-flex; align-items: center; justify-content: center; padding: 13px 20px; border-radius: 7px; background: var(--havenly-ink); color: #fff; font-weight: 700; white-space: nowrap; }
+.home-nav-cta:hover { background: var(--havenly-ink-deep); }
+.home-hero { max-width: 1320px; min-height: 600px; padding-top: 76px; padding-bottom: 76px; }
+.home-hero h1 { letter-spacing: -1.8px; }
+.home-hero h1 em { color: var(--havenly-gold); }
+.home-primary, .home-secondary, .home-professional-link, .home-access-primary, .home-access-booking > a { transition: transform .2s ease, background .2s ease, box-shadow .2s ease; }
+.home-primary { box-shadow: 0 8px 20px rgba(23,51,76,.15); }
+.home-primary:hover, .home-professional-link:hover, .home-access-primary:hover, .home-access-booking > a:hover { transform: translateY(-2px); }
+.home-services, .home-how { padding-top: 92px; padding-bottom: 92px; }
+.home-service-card { min-height: 190px; border-radius: 14px; padding: 30px; }
+.home-service-card h3 { font-size: 22px; }
+.home-service-arrow { font-size: 13px; font-weight: 700; }
+.home-steps article { padding: 25px 22px; border: 1px solid var(--havenly-line); border-radius: 14px; background: rgba(255,255,255,.65); }
+.home-steps article > span { width: 48px; height: 48px; display: grid; place-items: center; margin-bottom: 18px; border: 1px solid var(--havenly-gold); border-radius: 50%; color: #9a7b42; font-family: Georgia,serif; }
+.home-steps article h3 { font-family: Georgia,serif; font-size: 21px; font-weight: 500; }
+.home-professionals { display: flex; align-items: center; justify-content: center; text-align: left; padding: 84px 9%; }
+.home-professionals > div:first-child { width: min(780px,100%); }
+.home-professionals h2 { max-width: 700px; margin: 12px 0 14px; color: #fff; font: normal clamp(32px,4vw,46px)/1.15 Georgia,serif; }
+.home-professionals p { max-width: 620px; color: #d5dee5; line-height: 1.8; }
+.home-professional-decoration { font-family: Georgia,serif; font-size: 110px; color: rgba(233,223,201,.12); display: grid; place-items: center; right: 8%; bottom: 10%; width: 180px; height: 180px; }
+.home-access { padding: 92px 7%; background: #fff; }
+.home-access-grid { width: min(1150px,100%); margin: 0 auto; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; }
+.home-access-card { display: flex; flex-direction: column; min-height: 315px; padding: 28px; border: 1px solid var(--havenly-line); border-radius: 15px; background: #fff; box-shadow: 0 10px 30px rgba(16,38,56,.045); }
+.home-access-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+.home-access-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px; background: var(--havenly-gold-pale); color: var(--havenly-ink); font-size: 25px; }
+.home-access-number { color: #b5a27c; font: 18px Georgia,serif; }
+.home-access-card h3 { margin: 0 0 10px; font: 24px Georgia,serif; color: var(--havenly-ink); }
+.home-access-card > p { margin: 0 0 24px; color: var(--havenly-muted); font-size: 13px; line-height: 1.75; }
+.home-access-actions { display: flex; flex-direction: column; gap: 13px; margin-top: auto; }
+.home-access-primary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 7px; background: var(--havenly-ink); color: #fff; font-size: 13px; font-weight: 700; }
+.home-access-primary:hover { background: var(--havenly-ink-deep); }
+.home-access-secondary { color: var(--havenly-ink); font-size: 13px; font-weight: 700; }
+.home-access-secondary:hover { color: #9a7b42; }
+.home-access-booking { width: min(1150px,100%); margin: 25px auto 0; padding: 22px 25px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-radius: 12px; background: var(--havenly-cream); }
+.home-access-booking div { display: flex; flex-direction: column; gap: 6px; }
+.home-access-booking strong { color: var(--havenly-ink); font-size: 14px; }
+.home-access-booking span { color: var(--havenly-muted); font-size: 12px; }
+.home-access-booking > a { padding: 13px 17px; border-radius: 7px; background: var(--havenly-gold); color: #fff; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.home-footer { display: block; padding: 48px 7% 22px; }
+.home-footer-main { width: min(1250px,100%); margin: 0 auto; display: grid; grid-template-columns: 1fr 2fr; gap: 55px; }
+.home-footer-main > div:first-child .havenly-logo { margin-bottom: 15px; }
+.home-footer-main > div:first-child p { max-width: 270px; line-height: 1.7; }
+.home-footer-links { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 25px; }
+.home-footer-links > div { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.home-footer-links strong { margin-bottom: 4px; color: #fff; font-size: 12px; letter-spacing: .5px; }
+.home-footer-links a, .home-footer-bottom a { color: #c4cdd3; font-size: 12px; }
+.home-footer-links a:hover, .home-footer-bottom a:hover { color: #e9dfc9; }
+.home-footer-bottom { width: min(1250px,100%); margin: 35px auto 0; padding-top: 20px; display: flex; justify-content: space-between; gap: 15px; border-top: 1px solid rgba(255,255,255,.12); color: #aebbc4; }
+
+/* Shared authentication and booking surfaces */
+.havenly-auth-page { min-height: 100vh; padding: 54px 20px; background: radial-gradient(circle at 12% 12%, #eee5d3 0, transparent 30%), var(--havenly-cream); }
+.havenly-auth-card { max-width: 520px; padding: 44px; border: 1px solid rgba(232,225,213,.9); border-radius: 18px; box-shadow: var(--havenly-shadow); }
+.havenly-auth-card .havenly-logo { margin-bottom: 36px; }
+.havenly-auth-card h1 { font-size: clamp(32px,4vw,39px); line-height: 1.15; }
+.havenly-auth-card > p { color: var(--havenly-muted); }
+.havenly-auth-card form { gap: 10px; }
+.havenly-auth-card label { margin-top: 8px; color: var(--havenly-ink); font-size: 13px; }
+.havenly-auth-card input, .havenly-auth-card select, .havenly-auth-card textarea { min-height: 49px; padding: 13px 14px; border: 1px solid #d9dedf; border-radius: 8px; background: #fdfdfc; }
+.havenly-auth-card input:focus, .havenly-auth-card select:focus, .havenly-auth-card textarea:focus { outline: none; border-color: var(--havenly-gold); box-shadow: 0 0 0 3px rgba(185,154,91,.14); }
+.havenly-auth-card form button, .professional-submit-button { min-height: 50px; border-radius: 8px; background: var(--havenly-ink); color: #fff; font-weight: 700; transition: background .2s ease, transform .2s ease; }
+.havenly-auth-card form button:hover, .professional-submit-button:hover { background: var(--havenly-ink-deep); transform: translateY(-1px); }
+.havenly-auth-card .havenly-auth-bottom { margin: 22px 0 0; font-size: 13px; text-align: center; }
+.havenly-auth-card .havenly-auth-bottom a { color: #96763d; }
+.booking-card { max-width: 650px; }
+.booking-card .booking-back { color: var(--havenly-muted); font-size: 13px; }
+.booking-card form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+.booking-card form label { align-self: end; }
+.booking-card form input, .booking-card form select, .booking-card form textarea, .booking-card form button, .booking-card form .booking-notice, .booking-card form .havenly-auth-error { grid-column: 1 / -1; }
+.booking-card form textarea { min-height: 110px; resize: vertical; }
+.booking-card form button { margin-top: 8px; }
+.booking-card .booking-footer { color: var(--havenly-muted); }
+
+/* Registration pages */
+.customer-signup-story, .professional-side-panel { border-radius: 18px; box-shadow: 0 18px 45px rgba(16,38,56,.13); }
+.customer-signup-panel, .professional-form-panel { border-radius: 18px; box-shadow: var(--havenly-shadow); }
+.customer-signup-field input, .professional-field input, .professional-field select { min-height: 50px; border-radius: 8px; background: #fdfdfc; }
+.customer-signup-field input:focus, .professional-field input:focus, .professional-field select:focus { outline: none; border-color: var(--havenly-gold); box-shadow: 0 0 0 3px rgba(185,154,91,.13); }
+.customer-signup-form .professional-submit-button, .professional-form .professional-submit-button { min-height: 52px; border-radius: 8px; }
+.professional-form-section-title { margin: 24px 0 15px; }
+.professional-form-section-title h3 { font-family: Georgia,serif; font-size: 19px; }
+.professional-page-footer { padding-bottom: 28px; color: var(--havenly-muted); }
+
+/* Customer, professional and admin workspaces */
+.havenly-dashboard { padding: 0 max(5%,calc((100% - 1240px)/2)); }
+.dashboard-header { gap: 20px; }
+.dashboard-header nav { flex-wrap: wrap; }
+.dashboard-welcome { min-height: 230px; padding: 55px 0; }
+.dashboard-welcome h1 { letter-spacing: -.8px; }
+.dashboard-service-card, .dashboard-booking-card, .admin-application-card, .admin-stat-card, .professional-status-card, .professional-next-section, .professional-info-card { border-radius: 15px; box-shadow: 0 8px 28px rgba(16,38,56,.045); }
+.dashboard-service-card { transition: transform .2s ease, box-shadow .2s ease; }
+.dashboard-service-card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(16,38,56,.08); }
+.dashboard-empty { border: 1px dashed #d9d0bf; border-radius: 15px; }
+.admin-dashboard-hero { padding: 58px clamp(26px,5vw,65px); }
+.admin-stats { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.admin-stat-card { min-width: 0; }
+.admin-application-card { padding: 26px; }
+.admin-assignment-controls select { min-height: 48px; border-radius: 8px; }
+.professional-dashboard-page { background: radial-gradient(circle at 88% 5%, #eee5d3 0, transparent 24%), var(--havenly-cream); }
+.professional-dashboard-container { width: min(1160px,90%); margin: 42px auto; }
+.professional-welcome { border-radius: 18px; box-shadow: 0 18px 45px rgba(16,38,56,.12); }
+.professional-status-card, .professional-next-section { border-radius: 15px; box-shadow: 0 8px 28px rgba(16,38,56,.05); }
+.professional-info-card { border: 1px solid var(--havenly-line); background: #fff; }
+.professional-signout { border-radius: 8px; }
+.professional-dashboard-footer { padding-bottom: 35px; }
+
+/* Responsive refinements */
+@media (max-width: 980px) {
+  .havenly-header-inner { width: 92%; flex-wrap: wrap; padding: 14px 0; }
+  .home-nav { order: 3; width: 100%; justify-content: center; flex-wrap: wrap; padding: 8px 0 2px; }
+  .home-access-grid { grid-template-columns: 1fr 1fr; }
+  .home-footer-main { grid-template-columns: 1fr; gap: 30px; }
+  .admin-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 640px) {
+  .havenly-header-inner { gap: 12px; }
+  .havenly-header .havenly-logo { font-size: 23px; }
+  .home-nav { justify-content: flex-start; gap: 10px 18px; overflow-x: auto; flex-wrap: nowrap; }
+  .home-nav a { font-size: 12px; }
+  .home-nav-cta { padding: 11px 14px; font-size: 12px; }
+  .home-hero { padding: 48px 6% 35px; }
+  .home-hero-art { min-height: 300px; }
+  .home-art-card { height: 275px; }
+  .home-services, .home-how, .home-access { padding: 58px 6%; }
+  .home-access-grid { grid-template-columns: 1fr; }
+  .home-access-card { min-height: 0; }
+  .home-access-booking { align-items: stretch; flex-direction: column; }
+  .home-access-booking > a { text-align: center; }
+  .home-professionals { padding: 58px 7%; }
+  .home-professional-decoration { display: none; }
+  .home-footer { text-align: left; }
+  .home-footer-links { grid-template-columns: 1fr 1fr; gap: 25px 15px; }
+  .home-footer-bottom { flex-direction: column; }
+  .havenly-auth-page { padding: 24px 14px; }
+  .havenly-auth-card { padding: 30px 22px; }
+  .booking-card form { grid-template-columns: 1fr; }
+  .customer-signup-layout, .professional-layout { width: 92%; padding: 24px 0; gap: 18px; }
+  .customer-signup-story, .customer-signup-panel, .professional-side-panel, .professional-form-panel { padding: 28px 22px; }
+  .customer-signup-form, .professional-fields-grid { grid-template-columns: 1fr; }
+  .customer-signup-field-full, .professional-field-full { grid-column: auto; }
+  .professional-dashboard-container { width: 92%; margin: 24px auto; }
+  .professional-welcome { padding: 28px 22px; }
+  .professional-topbar { padding: 14px 5%; gap: 12px; }
+  .professional-topbar-actions { gap: 10px; }
+  .professional-account-label { display: none; }
+  .havenly-dashboard { padding: 0 5%; }
+  .dashboard-header { align-items: flex-start; flex-direction: column; padding: 18px 0; }
+  .dashboard-header nav { gap: 12px; }
+  .dashboard-welcome { padding: 36px 0; }
+  .dashboard-section { padding: 24px 0; }
+  .admin-stats { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .admin-stat-card { padding: 20px 16px; }
+  .admin-stat-card strong { font-size: 30px; }
+  .admin-dashboard-hero { margin: 22px 0; padding: 32px 23px; }
+  .admin-application-card { padding: 20px; }
+  .admin-actions { flex-direction: column; }
+  .admin-actions button { width: 100%; }
+}
