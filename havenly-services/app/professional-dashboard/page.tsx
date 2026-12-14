@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import {
   BriefcaseBusiness,
   CalendarDays,
@@ -24,8 +25,6 @@ type Application = {
 
 export default function ProfessionalDashboard() {
   const router = useRouter();
-  const supabase = createClient();
-
   const [name, setName] = useState("Professional");
   const [email, setEmail] = useState("");
   const [application, setApplication] = useState<Application | null>(null);
@@ -34,6 +33,7 @@ export default function ProfessionalDashboard() {
 
   useEffect(() => {
     async function loadDashboard() {
+      const supabase = createClient();
       const {
         data: { user },
         error: authError,
@@ -74,6 +74,7 @@ export default function ProfessionalDashboard() {
 
   async function handleSignOut() {
     setSigningOut(true);
+    const supabase = createClient();
     await supabase.auth.signOut();
     router.replace("/login");
   }
@@ -93,10 +94,10 @@ export default function ProfessionalDashboard() {
   return (
     <main className="professional-dashboard-page">
       <header className="professional-topbar">
-        <a href="/" className="professional-brand">
+        <Link href="/" className="professional-brand">
           <span className="professional-brand-icon">h.</span>
           <span>havenly<span className="professional-brand-dot">.</span></span>
-        </a>
+        </Link>
 
         <div className="professional-topbar-actions">
           <span className="professional-account-label">

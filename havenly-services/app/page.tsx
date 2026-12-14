@@ -1,5 +1,6 @@
 
 import Link from "next/link";
+import { createClient as createServerClient } from "@/lib/supabase/server";
 
 function HavenlyLogo() {
   return (
@@ -25,7 +26,38 @@ const services = [
   { icon: "🌿", title: "Gardening", description: "Keep your outdoor space lovely." },
 ];
 
-export default function Home() {
+export default async function Home() {
+  let accountHref = "/login";
+  let accountLabel = "Sign in";
+
+  try {
+    const supabase = await createServerClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (user) {
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      if (profile?.role === "admin") {
+        accountHref = "/admin";
+        accountLabel = "Admin dashboard";
+      } else if (profile?.role === "professional") {
+        accountHref = "/professional-dashboard";
+        accountLabel = "Professional dashboard";
+      } else {
+        accountHref = "/dashboard";
+        accountLabel = "My dashboard";
+      }
+    }
+  } catch {
+    // Keep the public homepage available if authentication is not configured.
+  }
+
   return (
     <main className="havenly-page">
       <header className="havenly-header">
@@ -35,6 +67,7 @@ export default function Home() {
             <a href="#services">Services</a>
             <a href="#how-it-works">How it works</a>
             <a href="#professionals">For professionals</a>
+            <Link href={accountHref}>{accountLabel}</Link>
           </nav>
           <Link href="/signup" className="home-nav-cta">
             Get started
@@ -154,6 +187,7 @@ export default function Home() {
         <div>
           <Link href="/signup">Customer sign up</Link>
           <Link href="/professional-signup">Professional sign up</Link>
+          <Link href="/login">Sign in</Link>
         </div>
         <small>© {new Date().getFullYear()} Havenly Services. Bedford launch.</small>
       </footer>

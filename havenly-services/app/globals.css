@@ -2398,3 +2398,210 @@ textarea {
     height: 280px;
   }
 }
+
+
+/* =========================================
+   CUSTOMER REGISTRATION
+========================================= */
+.customer-signup-page {
+  min-height: 100vh;
+  background: #F7F4ED;
+  color: #17334C;
+}
+.customer-signup-topbar {
+  min-height: 82px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #FFFFFF;
+  border-bottom: 1px solid #E9DFC9;
+}
+.customer-signup-layout {
+  width: min(1280px, 90%);
+  margin: 0 auto;
+  padding: 55px 0;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 48px;
+  align-items: stretch;
+}
+.customer-signup-story {
+  min-height: 590px;
+  padding: 48px 42px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  color: #FFFFFF;
+  background: #17334C;
+  position: relative;
+  overflow: hidden;
+}
+.customer-signup-story::after {
+  content: "";
+  position: absolute;
+  width: 330px;
+  height: 330px;
+  right: -150px;
+  bottom: -155px;
+  border: 1px solid rgba(233,223,201,.24);
+  border-radius: 50%;
+  box-shadow: 0 0 0 35px rgba(233,223,201,.035), 0 0 0 70px rgba(233,223,201,.025);
+}
+.customer-signup-story h1 {
+  max-width: 470px;
+  margin: 35px 0 18px;
+  color: #FFFFFF;
+  font: normal clamp(36px, 4vw, 51px)/1.13 Georgia, serif;
+}
+.customer-signup-story h1 em { color: #D7BE8A; }
+.customer-signup-story > p {
+  max-width: 440px;
+  color: #D5DEE5;
+  font-size: 14px;
+  line-height: 1.9;
+}
+.customer-signup-benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: 38px;
+}
+.customer-signup-benefits div {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.customer-signup-benefits span {
+  flex: 0 0 35px;
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #B99A5B;
+  border-radius: 50%;
+  color: #D7BE8A;
+  font-size: 11px;
+}
+.customer-signup-benefits p {
+  margin: 0;
+  color: #FFFFFF;
+  font-size: 13px;
+}
+.customer-signup-location {
+  margin-top: auto;
+  padding-top: 35px;
+  color: #D7BE8A;
+  font-size: 12px;
+  letter-spacing: .5px;
+}
+.customer-signup-panel {
+  padding: 42px;
+  background: #FFFFFF;
+  border: 1px solid #E9DFC9;
+  border-radius: 14px;
+  box-shadow: 0 15px 45px rgba(16,38,56,.05);
+}
+.customer-signup-heading { margin-bottom: 32px; }
+.customer-signup-heading h2 {
+  margin: 13px 0 9px;
+  color: #17334C;
+  font: normal 36px/1.2 Georgia, serif;
+}
+.customer-signup-heading p {
+  margin: 0;
+  color: #74818B;
+  font-size: 13px;
+}
+.customer-signup-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 18px;
+}
+.customer-signup-field { min-width: 0; }
+.customer-signup-field-full { grid-column: 1 / -1; }
+.customer-signup-field label {
+  display: block;
+  margin-bottom: 9px;
+  color: #17334C;
+  font-size: 12px;
+  font-weight: 700;
+}
+.customer-signup-field input {
+  display: block;
+  width: 100%;
+  height: 49px;
+  padding: 0 13px;
+  box-sizing: border-box;
+  border: 1px solid #DDE1E3;
+  border-radius: 6px;
+  background: #FCFBF8;
+  color: #17334C;
+  font-size: 13px;
+  outline: none;
+}
+.customer-signup-field input:focus {
+  border-color: #B99A5B;
+  box-shadow: 0 0 0 3px rgba(185,154,91,.12);
+}
+.customer-signup-field input::placeholder { color: #A1A9AF; }
+.customer-signup-field small {
+  display: block;
+  margin-top: 7px;
+  color: #89939B;
+  font-size: 10px;
+}
+.customer-signup-form .professional-submit-button,
+.customer-signup-form .customer-signup-success,
+.customer-signup-form .professional-error-message { grid-column: 1 / -1; }
+.customer-signup-form .professional-submit-button { margin-top: 3px; }
+.customer-signup-success {
+  margin: 0;
+  padding: 13px;
+  border: 1px solid #C9E3D1;
+  border-radius: 6px;
+  background: #EFF8F1;
+  color: #28643B;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.customer-signup-switch {
+  margin: 25px 0 0;
+  color: #74818B;
+  text-align: center;
+  font-size: 13px;
+}
+.customer-signup-switch a {
+  color: #17334C;
+  font-weight: 700;
+}
+.customer-signup-terms {
+  margin: 16px 0 0;
+  color: #929BA2;
+  text-align: center;
+  font-size: 10px;
+  line-height: 1.7;
+}
+@media (max-width: 900px) {
+  .customer-signup-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 30px 0;
+  }
+  .customer-signup-story { min-height: auto; }
+  .customer-signup-location { margin-top: 30px; }
+}
+@media (max-width: 560px) {
+  .customer-signup-topbar { min-height: 70px; padding: 0 5%; }
+  .customer-signup-topbar .professional-brand { font-size: 24px; }
+  .customer-signup-top-login { max-width: 145px; text-align: right; line-height: 1.5; }
+  .customer-signup-layout { width: 92%; padding: 20px 0; }
+  .customer-signup-story, .customer-signup-panel { padding: 29px 23px; }
+  .customer-signup-story h1 { margin-top: 25px; font-size: 36px; }
+  .customer-signup-form { grid-template-columns: 1fr; gap: 17px; }
+  .customer-signup-field-full { grid-column: auto; }
+  .customer-signup-form .professional-submit-button,
+  .customer-signup-form .customer-signup-success,
+  .customer-signup-form .professional-error-message { grid-column: auto; }
+  .professional-page-footer { flex-direction: column; }
+}
