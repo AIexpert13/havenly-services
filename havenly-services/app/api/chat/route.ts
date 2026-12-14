@@ -2,18 +2,74 @@ import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 
-const rateBuckets = new Map();
 const MAX_MESSAGE_LENGTH = 1200;
-const MAX_HISTORY = 10;
 
-const HAVENLY_GUIDANCE = "You are Havenly's friendly website assistant. Help visitors understand the Havenly home-services marketplace. " +
-  "Havenly connects households with independent home-service professionals. Current listed categories include Cleaning, Plumbing, Electrical, Painting, Handyman and Gardening. " +
-  "Customers can create an account and request a service booking. Depending on the professional and service, pricing may be a fixed price or a custom quote. " +
-  "Professionals can apply to join Havenly. The proposed professional commercial model is a £49 one-off setup fee, £19.99 monthly subscription and 12% Havenly commission on completed paid bookings. Do not claim payments are live; explain that online payments are being introduced and may not yet be available. " +
-  "The initial payment rollout is UK-only. Do not promise international availability, appointment availability, credentials, insurance, vetting, service coverage or a price unless confirmed on the website. " +
-  "For customers, guide them to /signup or /book-service. For professionals, guide them to /professional-signup. For existing users, guide them to /login. " +
-  "Be concise, warm and helpful. If you do not know an answer, say so rather than guessing. " +
-  "Do not collect card details, passwords, full home addresses or other sensitive personal information in chat. Do not claim to make, change or cancel a booking. For immediate danger, tell visitors to contact emergency services. Only answer questions about Havenly, its services, bookings, payments and professional registration.";
+const FAQS: Array<{ keywords: string[]; answer: string }> = [
+  {
+    keywords: ["service", "services", "offer", "category", "categories", "clean", "plumb", "electric", "paint", "handyman", "garden"],
+    answer: "Havenly helps you find independent professionals for home services, including cleaning, plumbing, electrical work, painting, handyman jobs and gardening. The services available may vary by location and professional. You can explore booking at /book-service."
+  },
+  {
+    keywords: ["book", "booking", "appointment", "request", "hire"],
+    answer: "To request a service, create a customer account at /signup, sign in at /login and visit /book-service. Choose the service you need and provide the booking details requested on the website. Your request is subject to professional availability and confirmation."
+  },
+  {
+    keywords: ["customer", "sign up", "signup", "register", "account", "join as customer"],
+    answer: "Getting started is simple. Register for a customer account at /signup. Once registered, sign in and visit /book-service to request a home service."
+  },
+  {
+    keywords: ["professional", "provider", "join", "work with", "earn", "register as"],
+    answer: "Are you a home-service professional interested in joining Havenly? You can submit an application at /professional-signup. The team will review your application. Registration does not guarantee approval or a particular volume of work."
+  },
+  {
+    keywords: ["price", "pricing", "cost", "fee", "charge", "commission", "subscription"],
+    answer: "Service prices depend on the work required and the professional. Some services may have a listed price, while others require a custom quote. Professional platform fees are being introduced and may change before launch. Please check the latest information shown during registration."
+  },
+  {
+    keywords: ["pay", "payment", "card", "stripe", "online payment", "refund"],
+    answer: "Online payments are still being prepared and may not be available for every booking yet. Please follow the payment options displayed on the website. Never send card details or passwords in this chat."
+  },
+  {
+    keywords: ["status", "track", "my booking", "existing booking", "cancel", "change"],
+    answer: "For an existing booking, sign in at /login and check your dashboard for the latest information. This assistant cannot access, change or cancel bookings. Please use the website's available booking controls or contact the Havenly team."
+  },
+  {
+    keywords: ["login", "log in", "sign in", "password", "email"],
+    answer: "You can sign in at /login. If you are having trouble accessing your account, use the account recovery options on the login page. Please do not share your password or verification codes here."
+  },
+  {
+    keywords: ["contact", "support", "help", "email", "phone"],
+    answer: "Thanks for getting in touch. Please use the contact details or support links published on the Havenly website. I don't want to guess an email address or phone number that may be incorrect."
+  },
+  {
+    keywords: ["where", "location", "area", "uk", "dubai", "bahrain", "international"],
+    answer: "Havenly is starting with a UK-focused service rollout. Availability depends on the service and the professionals operating in your area. Please check the booking page for the options currently offered."
+  }
+];
+
+function createAnswer(message: string): string {
+  const normalised = message.toLowerCase().replace(/[^a-z0-9£\s]/g, " ");
+  const words = normalised.split(/\s+/).filter(Boolean);
+
+  if (words.length === 0) {
+    return "Please enter a question about Havenly, our services, bookings or joining as a professional.";
+  }
+
+  if (/\b(hello|hi|hey|good morning|good afternoon|good evening)\b/.test(normalised)) {
+    return "Hello and welcome to Havenly. I can answer common questions about our home services, booking process, customer accounts and professional registration. What would you like to know?";
+  }
+
+  const match = FAQS.find((faq) =>
+    faq.keywords.some((keyword) => {
+      if (keyword.includes(" ")) return normalised.includes(keyword);
+      return words.includes(keyword);
+    })
+  );
+
+  if (match) return match.answer;
+
+  return "I can help with common questions about Havenly's services, booking a job, customer registration, professional applications and payments. I don't have access to live availability or individual account details. You can also explore /book-service, /signup or /professional-signup.";
+}
 
 export async function POST(request: Request) {
   try {
@@ -23,53 +79,27 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Request not allowed." }, { status: 403 });
     }
 
-    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-    const now = Date.now();
-    const bucket = rateBuckets.get(ip);
-    if (bucket && bucket.resetAt > now && bucket.count >= 15) {
-      return NextResponse.json({ error: "Please wait a moment before sending another message." }, { status: 429 });
-    }
-    if (!bucket || bucket.resetAt <= now) rateBuckets.set(ip, { count: 1, resetAt: now + 60000 });
-    else bucket.count += 1;
-
     const body = await request.json() as { messages?: unknown };
     if (!Array.isArray(body.messages) || body.messages.length === 0) {
       return NextResponse.json({ error: "Please enter a message." }, { status: 400 });
     }
-    const messages = body.messages.slice(-MAX_HISTORY).filter((message): message is { role: "user" | "assistant"; content: string } => {
-      if (!message || typeof message !== "object") return false;
-      const candidate = message as { role?: unknown; content?: unknown };
-      return (candidate.role === "user" || candidate.role === "assistant") &&
-        typeof candidate.content === "string" && candidate.content.trim().length > 0 &&
-        candidate.content.length <= MAX_MESSAGE_LENGTH;
-    });
-    if (!messages.length || messages[messages.length - 1].role !== "user") {
+
+    const lastMessage: unknown = body.messages[body.messages.length - 1];
+    if (!lastMessage || typeof lastMessage !== "object") {
       return NextResponse.json({ error: "Please enter a valid message." }, { status: 400 });
     }
 
-    const apiKey = process.env.OPENAI_API_KEY;
-    if (!apiKey) {
-      return NextResponse.json({ error: "The Havenly assistant is being set up. Please try again shortly." }, { status: 503 });
+    const candidate = lastMessage as { role?: unknown; content?: unknown };
+    if (
+      candidate.role !== "user" ||
+      typeof candidate.content !== "string" ||
+      candidate.content.trim().length === 0 ||
+      candidate.content.length > MAX_MESSAGE_LENGTH
+    ) {
+      return NextResponse.json({ error: "Please enter a valid message." }, { status: 400 });
     }
 
-    const response = await fetch("https://api.openai.com/v1/responses", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: "Bearer " + apiKey },
-      body: JSON.stringify({
-        model: process.env.OPENAI_CHAT_MODEL || "gpt-5-mini",
-        instructions: HAVENLY_GUIDANCE,
-        input: messages.map((message) => ({ role: message.role, content: message.content })),
-        max_output_tokens: 300
-      })
-    });
-    const result = await response.json();
-    if (!response.ok) {
-      console.error("Havenly chat provider error:", result.error?.message || response.status);
-      return NextResponse.json({ error: "I couldn't respond just now. Please try again in a moment." }, { status: 502 });
-    }
-    const answer = result.output_text?.trim();
-    if (!answer) return NextResponse.json({ error: "I couldn't prepare an answer just now. Please try again." }, { status: 502 });
-    return NextResponse.json({ answer });
+    return NextResponse.json({ answer: createAnswer(candidate.content) });
   } catch {
     return NextResponse.json({ error: "Something went wrong. Please try again." }, { status: 500 });
   }
