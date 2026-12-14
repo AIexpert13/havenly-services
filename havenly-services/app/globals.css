@@ -377,6 +377,506 @@
     border-radius: 15px;
   }
 
+/* =====================================
+   HAVENLY HOMEPAGE — PREMIUM DESIGN
+   ===================================== */
+
+.home-nav {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.home-nav a {
+  color: #17334C;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.home-nav a:hover {
+  color: #B99A5B;
+}
+
+.home-nav-cta {
+  background: #B99A5B;
+  color: white;
+  padding: 13px 24px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.home-hero {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  min-height: 540px;
+  background: #F7F4ED;
+  overflow: hidden;
+}
+
+.home-hero-content {
+  padding: 75px 8% 75px 12%;
+}
+
+.home-hero-content h1 {
+  color: #17334C;
+  font-family: Georgia, serif;
+  font-size: clamp(42px, 5vw, 66px);
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin: 22px 0;
+}
+
+.home-hero-content h1 em {
+  color: #B99A5B;
+  font-weight: 400;
+}
+
+.home-hero-content > p {
+  color: #465665;
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 480px;
+}
+
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 30px;
+  align-items: center;
+}
+
+.home-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  width: auto;
+  text-decoration: none;
+  padding: 15px 25px;
+  border-radius: 30px;
+  background: #17334C;
+  color: white;
+}
+
+.home-primary:hover {
+  background: #102638;
+}
+
+.home-secondary {
+  display: inline-block;
+  padding: 14px 22px;
+  border: 1px solid #17334C;
+  border-radius: 30px;
+  color: #17334C;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.home-secondary:hover {
+  background: #E9DFC9;
+}
+
+.home-location {
+  margin-top: 25px;
+  color: #52616D;
+  font-size: 14px;
+}
+
+.home-location span {
+  color: #B99A5B;
+  margin-right: 7px;
+}
+
+.home-hero-art {
+  position: relative;
+  min-height: 540px;
+  height: 100%;
+  background-image:
+    linear-gradient(90deg, rgba(247,244,237,0.05), transparent 30%),
+    url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85");
+  background-position: center;
+  background-size: cover;
+}
+
+.home-art-card {
+  display: none;
+}
+
+.home-art-caption {
+  position: absolute;
+  bottom: 28px;
+  right: 28px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 20px;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.93);
+  color: #17334C;
+  font-family: Georgia, serif;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.12);
+}
+
+.home-caption-star {
+  color: #B99A5B;
+}
+
+/* Services */
+
+.home-services {
+  padding: 75px 5%;
+  background: #FFFCF7;
+}
+
+.home-section-heading {
+  text-align: center;
+  margin: 0 auto 38px;
+}
+
+.home-section-heading h2 {
+  color: #17334C;
+  font-family: Georgia, serif;
+  font-size: clamp(29px, 3vw, 40px);
+  margin: 12px 0;
+}
+
+.home-section-heading p {
+  color: #66717A;
+  font-size: 15px;
+}
+
+.home-service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.home-service-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 255px;
+  padding: 170px 22px 22px;
+  border-radius: 16px;
+  background: #F7F4ED;
+  border: 1px solid #E9DFC9;
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.home-service-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 150px;
+  background-size: cover;
+  background-position: center;
+}
+
+.home-service-card:nth-child(1)::before {
+  background-image: url("https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=700&q=80");
+}
+
+.home-service-card:nth-child(2)::before {
+  background-image: url("https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=700&q=80");
+}
+
+.home-service-card:nth-child(3)::before {
+  background-image: url("https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=700&q=80");
+}
+
+.home-service-card:nth-child(4)::before {
+  background-image: url("https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=700&q=80");
+}
+
+.home-service-card:nth-child(5)::before {
+  background-image: url("https://images.unsplash.com/photo-1581147036324-c1c89c2c8b5c?auto=format&fit=crop&w=700&q=80");
+}
+
+.home-service-card:nth-child(6)::before {
+  background-image: url("https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=700&q=80");
+}
+
+.home-service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(23,51,76,0.12);
+}
+
+.home-service-icon {
+  position: absolute;
+  top: 125px;
+  left: 18px;
+  z-index: 1;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 3px solid #FFFCF7;
+  border-radius: 50%;
+  background: #17334C;
+  color: white;
+  font-size: 21px;
+}
+
+.home-service-card h3 {
+  color: #17334C;
+  font-family: Georgia, serif;
+  font-size: 21px;
+  margin: 10px 0 5px;
+}
+
+.home-service-card p {
+  color: #66717A;
+  font-size: 14px;
+  margin: 0 0 14px;
+}
+
+.home-service-arrow {
+  color: #9A773D;
+  font-weight: 700;
+  font-size: 13px;
+  margin-top: auto;
+}
+
+.home-coming-soon {
+  text-align: center;
+  color: #7B858C;
+  font-size: 13px;
+  margin-top: 30px;
+}
+
+/* How it works */
+
+.home-how {
+  padding: 70px 7%;
+  background: #F3EBDD;
+}
+
+.home-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 35px;
+  max-width: 1100px;
+  margin: 45px auto 0;
+}
+
+.home-steps article {
+  padding: 10px 25px;
+  border-right: 1px solid #D8C5A2;
+}
+
+.home-steps article:last-child {
+  border-right: none;
+}
+
+.home-steps article > span {
+  display: inline-block;
+  color: #B99A5B;
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.home-steps h3 {
+  color: #17334C;
+  font-family: Georgia, serif;
+  font-size: 21px;
+  margin: 0 0 9px;
+}
+
+.home-steps p {
+  color: #66717A;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+/* Professional section */
+
+.home-professionals {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 75px 10%;
+  background: #FFFCF7;
+  overflow: hidden;
+}
+
+.home-professionals > div:first-child {
+  max-width: 650px;
+}
+
+.home-professionals h2 {
+  color: #17334C;
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 4vw, 44px);
+  margin: 14px 0;
+}
+
+.home-professionals p {
+  color: #66717A;
+  line-height: 1.7;
+  max-width: 570px;
+}
+
+.home-professional-link {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 15px 24px;
+  border-radius: 30px;
+  background: #17334C;
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.home-professional-link:hover {
+  background: #102638;
+}
+
+.home-professional-decoration {
+  color: #E9DFC9;
+  font-family: Georgia, serif;
+  font-size: 150px;
+  font-weight: bold;
+}
+
+/* Footer */
+
+.home-footer {
+  padding: 45px 7% 25px;
+  background: #102638;
+  color: white;
+  text-align: center;
+}
+
+.home-footer .havenly-logo {
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.home-footer .havenly-logo-name {
+  color: white;
+}
+
+.home-footer p {
+  color: #E9DFC9;
+  font-size: 14px;
+}
+
+.home-footer > div {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin: 25px 0;
+}
+
+.home-footer > div a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.home-footer > div a:hover {
+  color: #B99A5B;
+}
+
+.home-footer small {
+  display: block;
+  color: #B9C2C9;
+  font-size: 12px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  padding-top: 20px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 800px) {
+  .home-nav {
+    display: none;
+  }
+
+  .havenly-header-inner {
+    gap: 12px;
+  }
+
+  .home-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .home-hero-content {
+    padding: 55px 7%;
+  }
+
+  .home-hero-art {
+    min-height: 300px;
+  }
+
+  .home-service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .home-steps {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .home-steps article {
+    border-right: none;
+    border-bottom: 1px solid #D8C5A2;
+    padding: 15px 5px;
+  }
+
+  .home-steps article:last-child {
+    border-bottom: none;
+  }
+
+  .home-professional-decoration {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-service-card {
+    min-height: 240px;
+  }
+
+  .home-hero-content h1 {
+    font-size: 43px;
+  }
+
+  .home-hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .home-primary,
+  .home-secondary {
+    text-align: center;
+    justify-content: center;
+  }
+
+  .home-services,
+  .home-how {
+    padding: 55px 6%;
+  }
+}
+
   .havenly-form-heading h2 {
     font-size: 26px;
   }
