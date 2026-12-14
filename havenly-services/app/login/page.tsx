@@ -10,22 +10,29 @@ export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  const [canResend, setCanResend] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [resending, setResending] = useState(false);
 
   async function handleLogin(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
+    setNotice("");
+    setCanResend(false);
     setLoading(true);
 
     try {
       const supabase = createClient();
       const { data, error: loginError } = await supabase.auth.signInWithPassword({
-        email,
+        email: email.trim(),
         password,
       });
 
       if (loginError || !data.user) {
-        setError(loginError?.message || "We couldn't sign you in. Please try again.");
+        const message = loginError?.message || "We couldn't sign you in. Please try again.";
+        setError(message);
+        setCanResend(message.toLowerCase().includes("email not confirmed"));
         setLoading(false);
         return;
       }
@@ -63,6 +70,29 @@ export default function LoginPage() {
     }
   }
 
+  async function resendConfirmation() {
+    setError("");
+    setNotice("");
+    setResending(true);
+    try {
+      const supabase = createClient();
+      const { error: resendError } = await supabase.auth.resend({
+        type: "signup",
+        email: email.trim(),
+        options: { emailRedirectTo: `${window.location.origin}/login` },
+      });
+      if (resendError) {
+        setError(resendError.message);
+      } else {
+        setNotice("Confirmation email sent. Please check your inbox and spam folder.");
+      }
+    } catch (resendError) {
+      setError(resendError instanceof Error ? resendError.message : "We couldn't resend the confirmation email.");
+    } finally {
+      setResending(false);
+    }
+  }
+
   return (
     <main className="havenly-auth-page">
       <div className="havenly-auth-card">
@@ -85,11 +115,21 @@ export default function LoginPage() {
             onChange={(event) => setPassword(event.target.value)} placeholder="Enter your password" required />
 
           {error && <p className="havenly-auth-error" role="alert">{error}</p>}
+          {notice && <p className="customer-signup-success" role="status">{notice}</p>}
 
           <button type="submit" disabled={loading}>
             {loading ? "Signing in..." : "Sign in"}
           </button>
         </form>
+
+        {canResend && (
+          <p className="havenly-auth-bottom">
+            Haven't received the confirmation email?{" "}
+            <button type="button" onClick={resendConfirmation} disabled={resending || !email.trim()}>
+              {resending ? "Sending..." : "Resend confirmation email"}
+            </button>
+          </p>
+        )}
 
         <p className="havenly-auth-bottom">
           Don’t have a customer account? <Link href="/signup">Register here</Link>
