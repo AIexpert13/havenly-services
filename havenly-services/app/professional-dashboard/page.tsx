@@ -25,8 +25,6 @@ type Application = {
 
 export default function ProfessionalDashboard() {
   const router = useRouter();
-  const supabase = createClient();
-
   const [name, setName] = useState("Professional");
   const [email, setEmail] = useState("");
   const [application, setApplication] = useState<Application | null>(null);
@@ -35,6 +33,7 @@ export default function ProfessionalDashboard() {
 
   useEffect(() => {
     async function loadDashboard() {
+      const supabase = createClient();
       const {
         data: { user },
         error: authError,
@@ -75,6 +74,7 @@ export default function ProfessionalDashboard() {
 
   async function handleSignOut() {
     setSigningOut(true);
+    const supabase = createClient();
     await supabase.auth.signOut();
     router.replace("/login");
   }
