@@ -1691,3 +1691,47 @@ textarea {
     margin-left: 65px;
   }
 }
+
+/* ADMIN BOOKING ASSIGNMENT */
+
+.admin-assignment-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #e9e3d8;
+}
+
+.admin-assignment-controls label {
+  color: #17334c;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.admin-assignment-controls select {
+  width: 100%;
+  max-width: 430px;
+  padding: 13px 14px;
+  border: 1px solid #d8d0c2;
+  border-radius: 7px;
+  background: #fff;
+  color: #17334c;
+  font-size: 14px;
+}
+
+.admin-assignment-controls select:focus {
+  outline: 2px solid #b99a5b;
+  border-color: #b99a5b;
+}
+
+.admin-assignment-controls select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-assignment-controls span {
+  color: #9b875e;
+  font-size: 12px;
+}
