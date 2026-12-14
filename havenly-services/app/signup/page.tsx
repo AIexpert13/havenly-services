@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -13,29 +12,23 @@ export default function SignupPage() {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
-  async function handleSignup(e: React.FormEvent) {
+  async function handleSignup(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading(true);
     setMessage("");
 
     try {
       const supabase = createClient();
-
       const { error } = await supabase.auth.signUp({
         email,
         password,
         options: {
           emailRedirectTo: `${window.location.origin}/login`,
-          data: {
-            full_name: name,
-            phone,
-            role: "customer"
-          }
-        }
+          data: { full_name: name, phone, role: "customer" },
+        },
       });
 
       if (error) throw error;
-
       setMessage("Registration successful! Please check your email to confirm your account.");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Registration failed.");
@@ -45,62 +38,72 @@ export default function SignupPage() {
   }
 
   return (
-    <main className="mx-auto max-w-md p-8">
-      <div className="mx-auto mb-6 flex max-w-md items-center justify-between">
-        <Link href="/" className="font-semibold text-slate-700">← Havenly home</Link>
-        <Link href="/login" className="font-semibold text-slate-700">Already registered? Sign in</Link>
-      </div>
-      <h1 className="mb-6 text-3xl font-bold">Create your Havenly account</h1>
+    <main className="customer-signup-page">
+      <header className="customer-signup-topbar">
+        <Link href="/" className="professional-brand">
+          <span className="professional-brand-icon">⌂</span>
+          havenly<span>.</span>
+        </Link>
+        <Link href="/login" className="professional-top-login">
+          Already have an account? Sign in
+        </Link>
+      </header>
 
-      <form onSubmit={handleSignup} className="space-y-4">
-        <input
-          required
-          placeholder="Full name"
-          className="w-full rounded border p-3"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-        />
+      <section className="customer-signup-layout">
+        <aside className="customer-signup-story">
+          <span className="professional-side-label">WELCOME TO HAVENLY</span>
+          <h1>A little more time for the things that feel like <em>home.</em></h1>
+          <p>Create your account to request trusted home services, keep your bookings together and make looking after your home a little easier.</p>
+          <div className="customer-signup-benefits">
+            <div><span>01</span><p>One place for your home service requests</p></div>
+            <div><span>02</span><p>Keep track of upcoming and past bookings</p></div>
+            <div><span>03</span><p>A simple way to connect with local professionals</p></div>
+          </div>
+          <div className="customer-signup-location">✦ &nbsp; Starting in Bedford, England</div>
+        </aside>
 
-        <input
-          required
-          placeholder="Phone number"
-          className="w-full rounded border p-3"
-          value={phone}
-          onChange={(e) => setPhone(e.target.value)}
-        />
+        <section className="customer-signup-panel">
+          <div className="customer-signup-heading">
+            <span className="professional-form-kicker">CUSTOMER REGISTRATION</span>
+            <h2>Create your account.</h2>
+            <p>Just a few details to get started.</p>
+          </div>
 
-        <input
-          required
-          type="email"
-          placeholder="Email address"
-          className="w-full rounded border p-3"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
+          <form onSubmit={handleSignup} className="customer-signup-form">
+            <div className="customer-signup-field">
+              <label htmlFor="customer-name">Full name</label>
+              <input id="customer-name" type="text" autoComplete="name" placeholder="Your full name" value={name} onChange={(e) => setName(e.target.value)} required />
+            </div>
+            <div className="customer-signup-field">
+              <label htmlFor="customer-phone">Phone number</label>
+              <input id="customer-phone" type="tel" autoComplete="tel" placeholder="Your phone number" value={phone} onChange={(e) => setPhone(e.target.value)} required />
+            </div>
+            <div className="customer-signup-field customer-signup-field-full">
+              <label htmlFor="customer-email">Email address</label>
+              <input id="customer-email" type="email" autoComplete="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
+            </div>
+            <div className="customer-signup-field customer-signup-field-full">
+              <label htmlFor="customer-password">Create a password</label>
+              <input id="customer-password" type="password" autoComplete="new-password" minLength={8} placeholder="At least 8 characters" value={password} onChange={(e) => setPassword(e.target.value)} required />
+              <small>Use at least 8 characters.</small>
+            </div>
 
-        <input
-          required
-          type="password"
-          minLength={8}
-          placeholder="Password (at least 8 characters)"
-          className="w-full rounded border p-3"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
+            {message && <p className={message.startsWith("Registration successful") ? "customer-signup-success" : "professional-error-message"} role="status">{message}</p>}
 
-        <button
-          disabled={loading}
-          className="w-full rounded bg-black p-3 text-white disabled:opacity-50"
-        >
-          {loading ? "Creating account..." : "Create account"}
-        </button>
-      </form>
+            <button type="submit" className="professional-submit-button" disabled={loading}>
+              {loading ? "Creating your account..." : "Create customer account"} <span>→</span>
+            </button>
+          </form>
 
-      {message && <p className="mt-4" role="status">{message}</p>}
-      <p className="mt-6 text-sm text-slate-600">
-        Are you a service professional?{" "}
-        <Link href="/professional-signup" className="font-semibold underline">Apply to join Havenly</Link>
-      </p>
+          <p className="customer-signup-switch">Are you a service professional? <Link href="/professional-signup">Apply to join Havenly</Link></p>
+          <p className="customer-signup-terms">By creating an account, you agree to be contacted by Havenly about your service requests.</p>
+        </section>
+      </section>
+
+      <footer className="professional-page-footer">
+        <span>© {new Date().getFullYear()} Havenly Services</span>
+        <span>Quality home services. Trusted professionals. On demand.</span>
+      </footer>
     </main>
   );
 }
