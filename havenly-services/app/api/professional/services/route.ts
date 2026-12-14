@@ -4,15 +4,32 @@ import { createAdminClient } from "@/lib/supabase/admin";
 
 export const runtime = "nodejs";
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
     const user = await requireUser();
     const db = createAdminClient();
-    const { data, error } = await db.from("professional_service_offers")
-      .select("id, service, title, description, price_pence, currency, active, created_at")
-      .eq("professional_id", user.id).order("created_at", { ascending: false });
+    const service = new URL(request.url).searchParams.get("service");
+
+    let query = db.from("professional_service_offers")
+      .select("id, professional_id, service, title, description, price_pence, currency, active, created_at");
+    if (service) query = query.eq("service", service).eq("active", true);
+    else query = query.eq("professional_id", user.id);
+
+    const { data, error } = await query.order("created_at", { ascending: false });
     if (error) throw error;
-    return NextResponse.json({ offers: data || [] });
+
+    const professionalIds = [...new Set((data || []).map((offer) => offer.professional_id))];
+    const { data: profiles } = professionalIds.length
+      ? await db.from("profiles").select("id, full_name").in("id", professionalIds)
+      : { data: [] as { id: string; full_name: string | null }[] };
+    const names = new Map((profiles || []).map((profile) => [profile.id, profile.full_name || "Havenly professional"]));
+
+    return NextResponse.json({
+      offers: (data || []).map((offer) => ({
+        ...offer,
+        professional_name: names.get(offer.professional_id) || "Havenly professional",
+      })),
+    });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unable to load service offers.";
     return NextResponse.json({ error: message }, { status: message === "UNAUTHORIZED" ? 401 : 500 });
