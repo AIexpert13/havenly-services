@@ -16,20 +16,45 @@ type Application = {
   phone?: string;
 };
 
+type Professional = {
+  id: string;
+  full_name: string;
+  trade: string;
+};
+
+type Booking = {
+  id: string;
+  service: string;
+  address: string | null;
+  postcode: string;
+  description: string | null;
+  preferred_date: string;
+  status: string;
+  professional_id: string | null;
+  assigned_at: string | null;
+  professional_name?: string;
+};
+
 export default function AdminPage() {
   const router = useRouter();
 
   const [applications, setApplications] = useState<Application[]>([]);
+  const [professionals, setProfessionals] = useState<Professional[]>([]);
+  const [bookings, setBookings] = useState<Booking[]>([]);
+
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [updating, setUpdating] = useState("");
+  const [assigning, setAssigning] = useState("");
 
   useEffect(() => {
     const supabase = createClient();
 
-    async function loadApplications() {
-      const { data: { user }, error: authError } =
-        await supabase.auth.getUser();
+    async function loadDashboard() {
+      const {
+        data: { user },
+        error: authError,
+      } = await supabase.auth.getUser();
 
       if (authError || !user) {
         router.replace("/login");
@@ -47,9 +72,10 @@ export default function AdminPage() {
         return;
       }
 
-      const { data, error: applicationError } = await supabase
-        .from("professional_applications")
-        .select("user_id, trade, postcode, experience, status");
+      const { data: applicationData, error: applicationError } =
+        await supabase
+          .from("professional_applications")
+          .select("user_id, trade, postcode, experience, status");
 
       if (applicationError) {
         setError(applicationError.message);
@@ -57,14 +83,20 @@ export default function AdminPage() {
         return;
       }
 
-      const applicationList = (data || []) as Application[];
+      const applicationList = (applicationData || []) as Application[];
       const userIds = applicationList.map((item) => item.user_id);
 
+      let profileMap = new Map<
+        string,
+        { full_name: string; phone: string }
+      >();
+
       if (userIds.length > 0) {
-        const { data: profiles, error: profilesError } = await supabase
-          .from("profiles")
-          .select("id, full_name, phone")
-          .in("id", userIds);
+        const { data: profiles, error: profilesError } =
+          await supabase
+            .from("profiles")
+            .select("id, full_name, phone")
+            .in("id", userIds);
 
         if (profilesError) {
           setError(profilesError.message);
@@ -72,22 +104,124 @@ export default function AdminPage() {
           return;
         }
 
-        const profileMap = new Map(
-          (profiles || []).map((profile) => [profile.id, profile])
+        profileMap = new Map(
+          (profiles || []).map((profile) => [
+            profile.id,
+            {
+              full_name: profile.full_name || "Not provided",
+              phone: profile.phone || "Not provided",
+            },
+          ])
         );
+      }
 
-        applicationList.forEach((application) => {
-          const applicant = profileMap.get(application.user_id);
-          application.full_name = applicant?.full_name || "Not provided";
-          application.phone = applicant?.phone || "Not provided";
+      applicationList.forEach((application) => {
+        const applicant = profileMap.get(application.user_id);
+        application.full_name =
+          applicant?.full_name || "Not provided";
+        application.phone =
+          applicant?.phone || "Not provided";
+      });
+
+      setApplications(applicationList);
+
+      const approvedApplications = applicationList.filter(
+        (application) => application.status === "approved"
+      );
+
+      const approvedIds = approvedApplications.map(
+        (application) => application.user_id
+      );
+
+      let professionalList: Professional[] = [];
+
+      if (approvedIds.length > 0) {
+        const { data: professionalProfiles, error: professionalError } =
+          await supabase
+            .from("profiles")
+            .select("id, full_name")
+            .in("id", approvedIds);
+
+        if (professionalError) {
+          setError(professionalError.message);
+          setLoading(false);
+          return;
+        }
+
+        professionalList = (professionalProfiles || []).map((profile) => {
+          const application = approvedApplications.find(
+            (item) => item.user_id === profile.id
+          );
+
+          return {
+            id: profile.id,
+            full_name: profile.full_name || "Professional",
+            trade: application?.trade || "General services",
+          };
         });
       }
 
-      setApplications(applicationList);
+      setProfessionals(professionalList);
+
+      const { data: bookingData, error: bookingError } =
+        await supabase
+          .from("bookings")
+          .select(
+            "id, service, address, postcode, description, preferred_date, status, professional_id, assigned_at"
+          )
+          .order("preferred_date", { ascending: true });
+
+      if (bookingError) {
+        setError(bookingError.message);
+        setLoading(false);
+        return;
+      }
+
+      const bookingList = (bookingData || []) as Booking[];
+
+      const assignedIds = [
+        ...new Set(
+          bookingList
+            .map((booking) => booking.professional_id)
+            .filter((id): id is string => Boolean(id))
+        ),
+      ];
+
+      let assignedProfiles = new Map<string, string>();
+
+      if (assignedIds.length > 0) {
+        const { data: assignedData, error: assignedError } =
+          await supabase
+            .from("profiles")
+            .select("id, full_name")
+            .in("id", assignedIds);
+
+        if (assignedError) {
+          setError(assignedError.message);
+          setLoading(false);
+          return;
+        }
+
+        assignedProfiles = new Map(
+          (assignedData || []).map((profile) => [
+            profile.id,
+            profile.full_name || "Professional",
+          ])
+        );
+      }
+
+      bookingList.forEach((booking) => {
+        booking.professional_name = booking.professional_id
+          ? assignedProfiles.get(booking.professional_id) ||
+            "Assigned professional"
+          : undefined;
+      });
+
+      setBookings(bookingList);
       setLoading(false);
     }
 
-    loadApplications();
+    loadDashboard();
   }, [router]);
 
   async function updateStatus(
@@ -118,7 +252,80 @@ export default function AdminPage() {
       )
     );
 
+    if (status === "approved") {
+      const application = applications.find(
+        (item) => item.user_id === userId
+      );
+
+      if (application) {
+        setProfessionals((current) => [
+          ...current.filter((item) => item.id !== userId),
+          {
+            id: userId,
+            full_name: application.full_name || "Professional",
+            trade: application.trade || "General services",
+          },
+        ]);
+      }
+    }
+
+    if (status === "rejected") {
+      setProfessionals((current) =>
+        current.filter((item) => item.id !== userId)
+      );
+    }
+
     setUpdating("");
+  }
+
+  async function assignProfessional(
+    bookingId: string,
+    professionalId: string
+  ) {
+    setError("");
+    setAssigning(bookingId);
+
+    const supabase = createClient();
+
+    const { error: updateError } = await supabase
+      .from("bookings")
+      .update({
+        professional_id: professionalId || null,
+        assigned_at: professionalId
+          ? new Date().toISOString()
+          : null,
+      })
+      .eq("id", bookingId);
+
+    if (updateError) {
+      setError(updateError.message);
+      setAssigning("");
+      return;
+    }
+
+    const selectedProfessional = professionals.find(
+      (professional) => professional.id === professionalId
+    );
+
+    setBookings((current) =>
+      current.map((booking) =>
+        booking.id === bookingId
+          ? {
+              ...booking,
+              professional_id: professionalId || null,
+              professional_name: professionalId
+                ? selectedProfessional?.full_name ||
+                  "Assigned professional"
+                : undefined,
+              assigned_at: professionalId
+                ? new Date().toISOString()
+                : null,
+            }
+          : booking
+      )
+    );
+
+    setAssigning("");
   }
 
   async function handleSignOut() {
@@ -140,9 +347,12 @@ export default function AdminPage() {
     (application) => application.status === "rejected"
   ).length;
 
+  const assignedBookings = bookings.filter(
+    (booking) => booking.professional_id
+  ).length;
+
   return (
     <main className="havenly-dashboard admin-dashboard">
-
       <header className="dashboard-header">
         <Link href="/" className="dashboard-logo">
           <span className="dashboard-logo-icon">⌂</span>
@@ -165,12 +375,11 @@ export default function AdminPage() {
 
         <p>
           Manage your professional network, review applications
-          and build a trusted home services marketplace.
+          and coordinate customer bookings.
         </p>
       </section>
 
       <section className="admin-stats">
-
         <div className="admin-stat-card">
           <span>Total applications</span>
           <strong>{applications.length}</strong>
@@ -187,14 +396,131 @@ export default function AdminPage() {
         </div>
 
         <div className="admin-stat-card">
-          <span>Rejected applications</span>
-          <strong>{rejected}</strong>
+          <span>Customer bookings</span>
+          <strong>{bookings.length}</strong>
+        </div>
+      </section>
+
+      {error && (
+        <p className="havenly-auth-error">{error}</p>
+      )}
+
+      <section className="dashboard-section">
+        <div className="admin-applications-heading">
+          <span className="dashboard-eyebrow">
+            BOOKING MANAGEMENT
+          </span>
+
+          <h2>Customer bookings</h2>
+
+          <p>
+            Review incoming bookings and assign approved
+            professionals to each job.
+          </p>
+
+          <p>
+            {assignedBookings} of {bookings.length} bookings assigned.
+          </p>
         </div>
 
+        {loading ? (
+          <div className="dashboard-empty">
+            Loading bookings...
+          </div>
+        ) : bookings.length === 0 ? (
+          <div className="dashboard-empty">
+            <h3>No customer bookings yet.</h3>
+            <p>New customer bookings will appear here.</p>
+          </div>
+        ) : (
+          <div className="admin-application-list">
+            {bookings.map((booking) => (
+              <article
+                className="admin-application-card"
+                key={booking.id}
+              >
+                <div className="admin-application-top">
+                  <div>
+                    <span className="dashboard-eyebrow">
+                      CUSTOMER BOOKING
+                    </span>
+
+                    <h3>{booking.service}</h3>
+
+                    <p>
+                      Preferred date:{" "}
+                      {new Date(
+                        booking.preferred_date + "T00:00:00"
+                      ).toLocaleDateString("en-GB")}
+                    </p>
+
+                    <p>Address: {booking.address || "Not provided"}</p>
+                    <p>Postcode: {booking.postcode}</p>
+                  </div>
+
+                  <span className="admin-application-status">
+                    {booking.status}
+                  </span>
+                </div>
+
+                {booking.description && (
+                  <p>{booking.description}</p>
+                )}
+
+                <div className="admin-application-details">
+                  <span>
+                    {booking.professional_name
+                      ? `Assigned to: ${booking.professional_name}`
+                      : "Not yet assigned"}
+                  </span>
+                </div>
+
+                <div className="admin-assignment-controls">
+                  <label htmlFor={`professional-${booking.id}`}>
+                    Assign professional
+                  </label>
+
+                  <select
+                    id={`professional-${booking.id}`}
+                    value={booking.professional_id || ""}
+                    disabled={
+                      assigning === booking.id ||
+                      professionals.length === 0
+                    }
+                    onChange={(event) =>
+                      assignProfessional(
+                        booking.id,
+                        event.target.value
+                      )
+                    }
+                  >
+                    <option value="">
+                      {professionals.length === 0
+                        ? "No approved professionals available"
+                        : "Choose a professional"}
+                    </option>
+
+                    {professionals.map((professional) => (
+                      <option
+                        key={professional.id}
+                        value={professional.id}
+                      >
+                        {professional.full_name} — {professional.trade}
+                      </option>
+                    ))}
+                  </select>
+
+                  {assigning === booking.id && (
+                    <span>Saving assignment...</span>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="dashboard-section">
-
         <div className="admin-applications-heading">
           <span className="dashboard-eyebrow">
             PROFESSIONAL NETWORK
@@ -206,15 +532,15 @@ export default function AdminPage() {
             Review each applicant before granting access to
             the Havenly professional network.
           </p>
+
+          <p>
+            {rejected} rejected applications.
+          </p>
         </div>
 
         {loading ? (
           <div className="dashboard-empty">
             Loading applications...
-          </div>
-        ) : error && applications.length === 0 ? (
-          <div className="dashboard-empty">
-            {error}
           </div>
         ) : applications.length === 0 ? (
           <div className="dashboard-empty">
@@ -226,16 +552,12 @@ export default function AdminPage() {
           </div>
         ) : (
           <div className="admin-application-list">
-
             {applications.map((application) => (
-
               <article
                 className="admin-application-card"
                 key={application.user_id}
               >
-
                 <div className="admin-application-top">
-
                   <div>
                     <span className="dashboard-eyebrow">
                       PROFESSIONAL APPLICANT
@@ -248,13 +570,10 @@ export default function AdminPage() {
                   </div>
 
                   <span
-                    className={`admin-application-status ${
-                      application.status
-                    }`}
+                    className={`admin-application-status ${application.status}`}
                   >
                     {application.status}
                   </span>
-
                 </div>
 
                 <div className="admin-application-details">
@@ -263,9 +582,7 @@ export default function AdminPage() {
                 </div>
 
                 {application.status === "pending" && (
-
                   <div className="admin-actions">
-
                     <button
                       className="admin-approve"
                       disabled={updating === application.user_id}
@@ -293,22 +610,12 @@ export default function AdminPage() {
                     >
                       Reject
                     </button>
-
                   </div>
-
                 )}
-
               </article>
-
             ))}
-
           </div>
         )}
-
-        {error && applications.length > 0 && (
-          <p className="havenly-auth-error">{error}</p>
-        )}
-
       </section>
 
       <footer className="dashboard-footer">
@@ -317,7 +624,6 @@ export default function AdminPage() {
           Quality home services. Trusted professionals. On demand.
         </span>
       </footer>
-
     </main>
   );
 }
