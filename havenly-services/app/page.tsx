@@ -123,6 +123,34 @@ export default async function Home() {
         </div>
       </section>
 
+      <section className="home-explainer" aria-labelledby="home-explainer-title">
+        <div className="home-explainer-copy">
+          <span className="havenly-eyebrow">HOW HAVENLY WORKS</span>
+          <h2 id="home-explainer-title">A better way to look after home.</h2>
+          <p>From finding the right service to getting the job taken care of, getting help starts here.</p>
+          <Link href="/book-service" className="home-explainer-link">Explore services <span>→</span></Link>
+        </div>
+        <div className="home-explainer-stage" role="img" aria-label="An animated guide showing how to choose a home service, send a request, connect with a professional and enjoy a cared-for home">
+          <div className="home-explainer-scene">
+            <div className="explainer-window">
+              <div className="explainer-window-top"><span></span><span></span><span></span><b>YOUR HOME, IN GOOD HANDS</b></div>
+              <div className="explainer-home-art">
+                <div className="explainer-sun"></div>
+                <div className="explainer-house"><div className="explainer-roof"></div><div className="explainer-door"></div><div className="explainer-window-left"></div><div className="explainer-window-right"></div></div>
+                <div className="explainer-ground"></div>
+                <div className="explainer-plant">✳</div>
+              </div>
+              <div className="explainer-progress"><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div className="explainer-step-card step-one"><span>01</span><div><strong>Choose a service</strong><small>Cleaning, repairs and more</small></div><b>⌂</b></div>
+            <div className="explainer-step-card step-two"><span>02</span><div><strong>Send your request</strong><small>Tell us what you need</small></div><b>✓</b></div>
+            <div className="explainer-step-card step-three"><span>03</span><div><strong>Meet your professional</strong><small>Take the next step with confidence</small></div><b>✳</b></div>
+            <div className="explainer-step-card step-four"><span>04</span><div><strong>Feel at home</strong><small>Enjoy a little more peace of mind</small></div><b>♡</b></div>
+          </div>
+          <p className="home-explainer-caption"><span className="explainer-live-dot"></span> Four simple steps. A little more ease at home.</p>
+        </div>
+      </section>
+
       <section className="home-services" id="services">
         <div className="home-section-heading">
           <span className="havenly-eyebrow">THE HAVENLY EDIT</span>
