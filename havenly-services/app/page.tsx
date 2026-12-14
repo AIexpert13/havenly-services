@@ -17,12 +17,12 @@ function HavenlyLogo() {
 }
 
 const services = [
-  { icon: "🧹", title: "Cleaning", description: "A fresher, cleaner home." },
-  { icon: "🔧", title: "Plumbing", description: "Help with everyday plumbing." },
-  { icon: "⚡", title: "Electrical", description: "Electrical help for your home." },
-  { icon: "🎨", title: "Painting", description: "Give your space a refresh." },
-  { icon: "🪛", title: "Handyman", description: "Those little jobs, taken care of." },
-  { icon: "🌿", title: "Gardening", description: "Keep your outdoor space lovely." },
+  { icon: "01", title: "Cleaning", description: "A fresher, calmer space to come home to." },
+  { icon: "02", title: "Plumbing", description: "Careful help with the essentials." },
+  { icon: "03", title: "Electrical", description: "Reliable support for your home." },
+  { icon: "04", title: "Painting", description: "Thoughtful finishing touches." },
+  { icon: "05", title: "Handyman", description: "The little jobs, beautifully handled." },
+  { icon: "06", title: "Gardening", description: "Make more of your outdoor space." },
 ];
 
 const accessLinks = [
@@ -100,11 +100,11 @@ export default async function Home() {
 
       <section className="home-hero">
         <div className="home-hero-content">
-          <span className="havenly-eyebrow">A better way to care for your home</span>
-          <h1>Your home, in <em>trusted</em> hands.</h1>
+          <span className="havenly-eyebrow">HOME SERVICES, CONSIDERED</span>
+          <h1>Make yourself at home. We’ll take care of the rest.</h1>
           <p>
-            Discover convenient home services and connect with professionals
-            for the jobs that make your house feel like home.
+            From everyday upkeep to the finishing touches, find trusted help
+            for the home you love.
           </p>
           <div className="home-hero-actions">
             <Link href="/signup" className="havenly-submit home-primary">
@@ -117,24 +117,16 @@ export default async function Home() {
           <div className="home-location"><span>✦</span> Starting in Bedford, England</div>
         </div>
         <div className="home-hero-art" aria-label="Illustration of a welcoming home interior">
-          <div className="home-art-card">
-            <div className="home-art-sun" />
-            <div className="home-art-window"><div /><div /></div>
-            <div className="home-art-sofa"><span /><span /></div>
-            <div className="home-art-table" />
-            <div className="home-art-plant">✳</div>
-          </div>
-          <div className="home-art-caption">
-            <span className="home-caption-star">✦</span>
-            <span>Make home feel even better.</span>
+          <div className="home-art-photo">
+            <span className="home-art-caption">Thoughtful care for the place you call home.</span>
           </div>
         </div>
       </section>
 
       <section className="home-services" id="services">
         <div className="home-section-heading">
-          <span className="havenly-eyebrow">What can we help with?</span>
-          <h2>Care for every corner of your home.</h2>
+          <span className="havenly-eyebrow">THE HAVENLY EDIT</span>
+          <h2>Everything your home needs.</h2>
           <p>Explore the services we're bringing to Bedford.</p>
         </div>
         <div className="home-service-grid">
