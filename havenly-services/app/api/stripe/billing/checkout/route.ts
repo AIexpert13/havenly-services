@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import Stripe from "stripe";
 import { requireUser } from "@/lib/payments/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getStripe, HAVENLY_MONTHLY_PRICE_PENCE, HAVENLY_SETUP_FEE_PENCE } from "@/lib/stripe/server";
@@ -38,7 +39,7 @@ export async function POST() {
     const origin = process.env.NEXT_PUBLIC_APP_URL;
     if (!origin) throw new Error("NEXT_PUBLIC_APP_URL is not configured.");
 
-    const lineItems = [{
+    const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = [{
       price_data: {
         currency: "gbp",
         unit_amount: HAVENLY_MONTHLY_PRICE_PENCE,
@@ -55,7 +56,7 @@ export async function POST() {
           product_data: { name: "Havenly Professional Setup Fee" },
         },
         quantity: 1,
-      } as typeof lineItems[number]);
+      });
     }
 
     const session = await stripe.checkout.sessions.create({
