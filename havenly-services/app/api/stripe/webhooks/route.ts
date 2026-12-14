@@ -66,8 +66,13 @@ export async function POST(request: Request) {
           plan_code: "professional_monthly",
           monthly_amount: 1999,
           currency: "gbp",
-          current_period_start: new Date(subscription.current_period_start * 1000).toISOString(),
-          current_period_end: new Date(subscription.current_period_end * 1000).toISOString(),
+          // Stripe's newer API versions expose billing periods on subscription items.
+          current_period_start: subscription.items.data[0]?.current_period_start
+            ? new Date(subscription.items.data[0].current_period_start * 1000).toISOString()
+            : null,
+          current_period_end: subscription.items.data[0]?.current_period_end
+            ? new Date(subscription.items.data[0].current_period_end * 1000).toISOString()
+            : null,
           updated_at: new Date().toISOString(),
         }, { onConflict: "professional_id" });
 
