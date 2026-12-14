@@ -9,10 +9,11 @@ export async function POST() {
   try {
     const user = await requireUser();
     const db = createAdminClient();
-    const [{ data: profile }, { data: application }, { data: existing }] = await Promise.all([
+    const [{ data: profile }, { data: application }, { data: existing }, { data: setupPayment }] = await Promise.all([
       db.from("profiles").select("role, full_name").eq("id", user.id).maybeSingle(),
       db.from("professional_applications").select("status").eq("user_id", user.id).maybeSingle(),
       db.from("professional_subscriptions").select("stripe_customer_id, status").eq("professional_id", user.id).maybeSingle(),
+      db.from("professional_setup_payments").select("status").eq("professional_id", user.id).maybeSingle(),
     ]);
 
     if (profile?.role !== "professional" || application?.status !== "approved") {
@@ -22,6 +23,7 @@ export async function POST() {
       return NextResponse.json({ error: "Your Havenly subscription is already active." }, { status: 409 });
     }
 
+    const includeSetupFee = setupPayment?.status !== "paid";
     const stripe = getStripe();
     let customerId = existing?.stripe_customer_id;
     if (!customerId) {
@@ -36,32 +38,34 @@ export async function POST() {
     const origin = process.env.NEXT_PUBLIC_APP_URL;
     if (!origin) throw new Error("NEXT_PUBLIC_APP_URL is not configured.");
 
+    const lineItems = [{
+      price_data: {
+        currency: "gbp",
+        unit_amount: HAVENLY_MONTHLY_PRICE_PENCE,
+        recurring: { interval: "month" as const },
+        product_data: { name: "Havenly Professional Membership" },
+      },
+      quantity: 1,
+    }];
+    if (includeSetupFee) {
+      lineItems.push({
+        price_data: {
+          currency: "gbp",
+          unit_amount: HAVENLY_SETUP_FEE_PENCE,
+          product_data: { name: "Havenly Professional Setup Fee" },
+        },
+        quantity: 1,
+      } as typeof lineItems[number]);
+    }
+
     const session = await stripe.checkout.sessions.create({
       mode: "subscription",
       customer: customerId,
-      line_items: [
-        {
-          price_data: {
-            currency: "gbp",
-            unit_amount: HAVENLY_MONTHLY_PRICE_PENCE,
-            recurring: { interval: "month" },
-            product_data: { name: "Havenly Professional Membership" },
-          },
-          quantity: 1,
-        },
-        {
-          price_data: {
-            currency: "gbp",
-            unit_amount: HAVENLY_SETUP_FEE_PENCE,
-            product_data: { name: "Havenly Professional Setup Fee" },
-          },
-          quantity: 1,
-        },
-      ],
+      line_items: lineItems,
       success_url: `${origin}/professional-dashboard?subscription=success`,
       cancel_url: `${origin}/professional-dashboard?subscription=cancelled`,
-      metadata: { havenly_user_id: user.id, plan: "professional_monthly" },
-      subscription_data: { metadata: { havenly_user_id: user.id, plan: "professional_monthly" } },
+      metadata: { havenly_user_id: user.id, plan: "professional_monthly", setup_fee_included: String(includeSetupFee) },
+      subscription_data: { metadata: { havenly_user_id: user.id, plan: "professional_monthly", setup_fee_included: String(includeSetupFee) } },
     });
 
     await db.from("professional_subscriptions").upsert({
