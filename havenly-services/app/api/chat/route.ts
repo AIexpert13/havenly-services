@@ -32,15 +32,17 @@ export async function POST(request: Request) {
     if (!bucket || bucket.resetAt <= now) rateBuckets.set(ip, { count: 1, resetAt: now + 60000 });
     else bucket.count += 1;
 
-    const body = await request.json();
+    const body = await request.json() as { messages?: unknown };
     if (!Array.isArray(body.messages) || body.messages.length === 0) {
       return NextResponse.json({ error: "Please enter a message." }, { status: 400 });
     }
-    const messages = body.messages.slice(-MAX_HISTORY).filter((message) =>
-      message && (message.role === "user" || message.role === "assistant") &&
-      typeof message.content === "string" && message.content.trim().length > 0 &&
-      message.content.length <= MAX_MESSAGE_LENGTH
-    );
+    const messages = body.messages.slice(-MAX_HISTORY).filter((message): message is { role: "user" | "assistant"; content: string } => {
+      if (!message || typeof message !== "object") return false;
+      const candidate = message as { role?: unknown; content?: unknown };
+      return (candidate.role === "user" || candidate.role === "assistant") &&
+        typeof candidate.content === "string" && candidate.content.trim().length > 0 &&
+        candidate.content.length <= MAX_MESSAGE_LENGTH;
+    });
     if (!messages.length || messages[messages.length - 1].role !== "user") {
       return NextResponse.json({ error: "Please enter a valid message." }, { status: 400 });
     }
