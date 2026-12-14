@@ -76,7 +76,7 @@ export default function BookServicePage() {
         description: description.trim(),
         preferred_date: preferredDate,
         payment_method: paymentMethod,
-        status: "pending",
+        status: "requested",
       });
 
     if (bookingError) {
@@ -185,7 +185,7 @@ export default function BookServicePage() {
         </form>
 
         <p className="booking-footer">
-          Your booking will be submitted with pending status.
+          Your booking will be submitted with requested status.
         </p>
       </div>
     </main>
