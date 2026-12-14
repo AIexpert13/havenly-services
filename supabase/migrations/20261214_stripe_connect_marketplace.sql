@@ -32,6 +32,16 @@ create table if not exists public.professional_payment_accounts (
   updated_at timestamptz not null default now()
 );
 
+create table if not exists public.professional_setup_payments (
+  professional_id uuid primary key references auth.users(id) on delete cascade,
+  stripe_checkout_session_id text unique,
+  amount_pence integer not null default 4900,
+  currency text not null default 'gbp',
+  status text not null default 'pending',
+  paid_at timestamptz,
+  created_at timestamptz not null default now()
+);
+
 create table if not exists public.professional_subscriptions (
   professional_id uuid primary key references auth.users(id) on delete cascade,
   stripe_customer_id text,
@@ -103,7 +113,7 @@ create index if not exists idx_booking_payments_professional on public.booking_p
 create index if not exists idx_professional_offers_professional on public.professional_service_offers(professional_id);
 
 alter table public.professional_payment_accounts enable row level security;
-alter table public.professional_subscriptions enable row level security;
+alter table public.professional_setup_payments enable row level security;\nalter table public.professional_subscriptions enable row level security;
 alter table public.professional_service_offers enable row level security;
 alter table public.booking_quotes enable row level security;
 alter table public.booking_payments enable row level security;
@@ -113,6 +123,11 @@ drop policy if exists "Professionals read own payment account" on public.profess
 create policy "Professionals read own payment account"
 on public.professional_payment_accounts for select to authenticated
 using (user_id = (select auth.uid()) or public.is_havenly_admin());
+
+drop policy if exists "Professionals read own setup payment" on public.professional_setup_payments;
+create policy "Professionals read own setup payment"
+on public.professional_setup_payments for select to authenticated
+using (professional_id = (select auth.uid()) or public.is_havenly_admin());
 
 drop policy if exists "Professionals read own subscription" on public.professional_subscriptions;
 create policy "Professionals read own subscription"
@@ -149,7 +164,7 @@ using (
 
 -- All writes to payment, subscription, quote and connected-account records are server-side only.
 revoke insert, update, delete on public.professional_payment_accounts from anon, authenticated;
-revoke insert, update, delete on public.professional_subscriptions from anon, authenticated;
+revoke insert, update, delete on public.professional_setup_payments from anon, authenticated;\nrevoke insert, update, delete on public.professional_subscriptions from anon, authenticated;
 revoke insert, update, delete on public.booking_payments from anon, authenticated;
 revoke insert, update, delete on public.booking_quotes from anon, authenticated;
 revoke insert, update, delete on public.stripe_webhook_events from anon, authenticated;
