@@ -703,6 +703,192 @@ textarea {
     width: 100%;
   }
 
+/* HAVENLY PROFESSIONAL SIGNUP */
+
+.professional-signup-wrapper {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 35px 20px 70px;
+}
+
+.professional-back-link {
+  display: inline-block;
+  color: #17334C;
+  text-decoration: none;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.professional-signup-card {
+  background: #FFFFFF;
+  border: 1px solid #E9DFC9;
+  border-radius: 18px;
+  padding: 45px;
+  box-shadow: 0 15px 50px rgba(16, 38, 56, 0.07);
+}
+
+.professional-signup-card .havenly-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #17334C;
+  font-family: Georgia, serif;
+  font-size: 29px;
+  font-weight: bold;
+  text-decoration: none;
+  margin-bottom: 35px;
+}
+
+.professional-signup-card h1 {
+  color: #17334C;
+  font-family: Georgia, serif;
+  font-size: 36px;
+  line-height: 1.2;
+  margin: 15px 0;
+}
+
+.professional-intro {
+  color: #697783;
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+
+.professional-form-section {
+  margin-bottom: 30px;
+}
+
+.professional-form-section h2 {
+  color: #17334C;
+  font-family: Georgia, serif;
+  font-size: 21px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #E9DFC9;
+  margin-bottom: 20px;
+}
+
+.professional-signup-form label {
+  display: block;
+  color: #17334C;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 16px 0 8px;
+}
+
+.professional-signup-form input,
+.professional-signup-form select {
+  width: 100%;
+  min-height: 49px;
+  padding: 12px 14px;
+  border: 1px solid #D9DDE0;
+  border-radius: 7px;
+  background: #FFFFFF;
+  color: #17334C;
+  font-size: 14px;
+  outline: none;
+}
+
+.professional-signup-form input:focus,
+.professional-signup-form select:focus {
+  border-color: #B99A5B;
+  box-shadow: 0 0 0 3px rgba(185, 154, 91, 0.12);
+}
+
+.professional-submit {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 7px;
+  background: #17334C;
+  color: #FFFFFF;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.professional-submit:hover {
+  background: #102638;
+}
+
+.professional-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.professional-form-error {
+  color: #B42318;
+  background: #FEF3F2;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.professional-terms {
+  color: #84909A;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+  margin-top: 17px;
+}
+
+.professional-login {
+  color: #697783;
+  text-align: center;
+  font-size: 14px;
+  margin-top: 25px;
+}
+
+.professional-login a {
+  color: #17334C;
+  font-weight: 600;
+}
+
+.professional-success {
+  text-align: center;
+  padding: 25px 0;
+}
+
+.professional-success h1 {
+  font-size: 32px;
+}
+
+.professional-success p {
+  color: #697783;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.professional-success-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #E9DFC9;
+  color: #17334C;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  margin: 0 auto 25px;
+}
+
+@media (max-width: 600px) {
+  .professional-signup-wrapper {
+    padding: 20px 14px 40px;
+  }
+
+  .professional-signup-card {
+    padding: 25px 20px;
+  }
+
+  .professional-signup-card h1 {
+    font-size: 29px;
+  }
+}
+
   .admin-dashboard-hero {
     padding: 35px 25px;
   }
