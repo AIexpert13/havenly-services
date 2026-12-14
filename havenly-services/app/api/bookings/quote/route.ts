@@ -8,7 +8,7 @@ export async function POST(request: Request) {
   try {
     const user = await requireUser();
     const body = await request.json() as { bookingId?: string; amountPence?: number; description?: string };
-    if (!body.bookingId || !Number.isSafeInteger(body.amountPence) || (body.amountPence ?? 0) < 100) {
+    if (!body.bookingId || typeof body.amountPence !== "number" || !Number.isSafeInteger(body.amountPence) || body.amountPence < 100) {
       return NextResponse.json({ error: "Provide a booking and a quote of at least £1.00." }, { status: 400 });
     }
 
