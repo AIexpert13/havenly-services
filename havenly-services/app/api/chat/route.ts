@@ -15,7 +15,7 @@ const HAVENLY_GUIDANCE = "You are Havenly's friendly website assistant. Help vis
   "Be concise, warm and helpful. If you do not know an answer, say so rather than guessing. " +
   "Do not collect card details, passwords, full home addresses or other sensitive personal information in chat. Do not claim to make, change or cancel a booking. For immediate danger, tell visitors to contact emergency services. Only answer questions about Havenly, its services, bookings, payments and professional registration.";
 
-export async function POST(request) {
+export async function POST(request: Request) {
   try {
     const origin = request.headers.get("origin");
     const host = request.headers.get("host");
