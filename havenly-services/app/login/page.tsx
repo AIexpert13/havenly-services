@@ -20,18 +20,37 @@ export default function LoginPage() {
     setError("");
     setLoading(true);
 
-    const { error } = await supabase.auth.signInWithPassword({
+    const { data, error } = await supabase.auth.signInWithPassword({
       email,
       password,
     });
 
-    if (error) {
-      setError(error.message);
+    if (error || !data.user) {
+      setError(error?.message || "We couldn't sign you in. Please try again.");
       setLoading(false);
       return;
     }
 
-    router.push("/");
+    const { data: profile, error: profileError } = await supabase
+      .from("profiles")
+      .select("role")
+      .eq("id", data.user.id)
+      .maybeSingle();
+
+    if (profileError) {
+      setError("You're signed in, but we couldn't load your account. Please try again.");
+      setLoading(false);
+      return;
+    }
+
+    const destination =
+      profile?.role === "admin"
+        ? "/admin"
+        : profile?.role === "professional"
+          ? "/professional-dashboard"
+          : "/dashboard";
+
+    router.replace(destination);
     router.refresh();
   }
 
