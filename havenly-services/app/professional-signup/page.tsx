@@ -3,12 +3,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
 export default function ProfessionalSignupPage() {
-  const router = useRouter();
-
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -54,60 +51,105 @@ export default function ProfessionalSignupPage() {
   }
 
   return (
-    <main className="havenly-auth-page">
-      <div className="professional-signup-wrapper">
+    <main className="havenly-professional-page">
 
-        <Link href="/" className="professional-back-link">
-          ← Back to Havenly
+      <header className="professional-topbar">
+        <Link href="/" className="professional-brand">
+          <span className="professional-brand-icon">⌂</span>
+          havenly<span>.</span>
         </Link>
 
-        <div className="professional-signup-card">
+        <Link href="/login" className="professional-top-login">
+          Already registered? Sign in
+        </Link>
+      </header>
 
-          <Link href="/" className="havenly-logo">
-            <span className="havenly-logo-icon">⌂</span>
-            havenly.
-          </Link>
+      <section className="professional-layout">
+
+        <aside className="professional-side-panel">
+          <span className="professional-side-label">
+            THE HAVENLY NETWORK
+          </span>
+
+          <h1>
+            Great work deserves
+            <span> great opportunities.</span>
+          </h1>
+
+          <p>
+            Join our growing network of home service professionals
+            and connect with customers looking for quality,
+            reliable service.
+          </p>
+
+          <div className="professional-benefits">
+
+            <div>
+              <span>01</span>
+              <p>Build your professional presence</p>
+            </div>
+
+            <div>
+              <span>02</span>
+              <p>Connect with local customers</p>
+            </div>
+
+            <div>
+              <span>03</span>
+              <p>Grow your service business</p>
+            </div>
+
+          </div>
+
+          <div className="professional-side-footer">
+            QUALITY HOME SERVICES. TRUSTED PROFESSIONALS.
+          </div>
+        </aside>
+
+        <section className="professional-form-panel">
+
+          <div className="professional-form-heading">
+            <span className="professional-form-kicker">
+              PROFESSIONAL REGISTRATION
+            </span>
+
+            <h2>Join Havenly.</h2>
+
+            <p>
+              Tell us a little about yourself and your business.
+            </p>
+          </div>
 
           {success ? (
-            <div className="professional-success">
-              <div className="professional-success-icon">✓</div>
 
-              <span className="dashboard-eyebrow">
-                APPLICATION RECEIVED
-              </span>
+            <div className="professional-success-panel">
+              <div className="professional-success-mark">✓</div>
 
-              <h1>Thank you for applying.</h1>
+              <h2>Application received.</h2>
 
               <p>
-                We've received your professional registration.
+                Thank you for applying to join Havenly.
                 Please check your email to confirm your account.
-                Your application will be reviewed by our team.
+                Our team will review your application.
               </p>
 
-              <Link href="/login" className="professional-submit">
-                Go to login
+              <Link href="/login" className="professional-submit-button">
+                Continue to login
               </Link>
             </div>
+
           ) : (
-            <>
-              <span className="dashboard-eyebrow">
-                JOIN OUR PROFESSIONAL NETWORK
-              </span>
 
-              <h1>Grow your business with Havenly.</h1>
+            <form onSubmit={handleSignup} className="professional-form">
 
-              <p className="professional-intro">
-                Connect with customers looking for trusted
-                home service professionals in Bedford.
-              </p>
+              <div className="professional-form-section-title">
+                <span>01</span>
+                <h3>Personal information</h3>
+              </div>
 
-              <form
-                className="professional-signup-form"
-                onSubmit={handleSignup}
-              >
-                <div className="professional-form-section">
-                  <h2>Personal details</h2>
+              <div className="professional-fields-grid">
 
+                <div className="professional-field">
                   <label>Full name</label>
                   <input
                     type="text"
@@ -116,25 +158,31 @@ export default function ProfessionalSignupPage() {
                     onChange={(e) => setFullName(e.target.value)}
                     required
                   />
+                </div>
 
+                <div className="professional-field">
                   <label>Phone number</label>
                   <input
                     type="tel"
-                    placeholder="Your contact number"
+                    placeholder="Your phone number"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     required
                   />
+                </div>
 
+                <div className="professional-field professional-field-full">
                   <label>Email address</label>
                   <input
                     type="email"
-                    placeholder="Your real email address"
+                    placeholder="Enter your real email address"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
                   />
+                </div>
 
+                <div className="professional-field professional-field-full">
                   <label>Password</label>
                   <input
                     type="password"
@@ -144,12 +192,20 @@ export default function ProfessionalSignupPage() {
                     minLength={6}
                     required
                   />
+                  <small>Use at least 6 characters.</small>
                 </div>
 
-                <div className="professional-form-section">
-                  <h2>Professional details</h2>
+              </div>
 
-                  <label>Your trade</label>
+              <div className="professional-form-section-title professional-second-section">
+                <span>02</span>
+                <h3>Professional information</h3>
+              </div>
+
+              <div className="professional-fields-grid">
+
+                <div className="professional-field">
+                  <label>Service category</label>
                   <select
                     value={trade}
                     onChange={(e) => setTrade(e.target.value)}
@@ -163,23 +219,27 @@ export default function ProfessionalSignupPage() {
                     <option value="Gardening">Gardening</option>
                     <option value="Other">Other</option>
                   </select>
+                </div>
 
-                  <label>Postcode</label>
+                <div className="professional-field">
+                  <label>Working postcode</label>
                   <input
                     type="text"
-                    placeholder="Your working postcode"
+                    placeholder="e.g. MK40 1AA"
                     value={postcode}
                     onChange={(e) => setPostcode(e.target.value)}
                     required
                   />
+                </div>
 
-                  <label>Experience</label>
+                <div className="professional-field professional-field-full">
+                  <label>Professional experience</label>
                   <select
                     value={experience}
                     onChange={(e) => setExperience(e.target.value)}
                     required
                   >
-                    <option value="">Select experience</option>
+                    <option value="">Select your experience</option>
                     <option value="Less than 1 year">Less than 1 year</option>
                     <option value="1-2 years">1–2 years</option>
                     <option value="3-5 years">3–5 years</option>
@@ -188,32 +248,41 @@ export default function ProfessionalSignupPage() {
                   </select>
                 </div>
 
-                {error && (
-                  <p className="professional-form-error">{error}</p>
-                )}
+              </div>
 
-                <button
-                  type="submit"
-                  className="professional-submit"
-                  disabled={loading}
-                >
-                  {loading ? "Submitting..." : "Submit application"}
-                </button>
+              {error && (
+                <div className="professional-error-message">
+                  {error}
+                </div>
+              )}
 
-                <p className="professional-terms">
-                  By registering, you agree to be contacted by
-                  Havenly regarding your professional application.
-                </p>
-              </form>
+              <button
+                type="submit"
+                className="professional-submit-button"
+                disabled={loading}
+              >
+                {loading ? "Submitting application..." : "Submit application"}
+                <span>→</span>
+              </button>
 
-              <p className="professional-login">
-                Already registered? <Link href="/login">Sign in</Link>
+              <p className="professional-form-note">
+                By registering, you agree to be contacted by Havenly
+                regarding your professional application.
               </p>
-            </>
+
+            </form>
+
           )}
 
-        </div>
-      </div>
+        </section>
+
+      </section>
+
+      <footer className="professional-page-footer">
+        <span>© 2026 Havenly Services</span>
+        <span>Bedford, United Kingdom</span>
+      </footer>
+
     </main>
   );
 }
