@@ -923,3 +923,152 @@ a {
     padding: 55px 6%;
   }
 }
+
+/* HAVENLY LOGIN PAGE */
+
+.havenly-auth-page {
+  min-height: 100vh;
+  background: #f7f4ed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.havenly-auth-card {
+  width: 100%;
+  max-width: 460px;
+  background: #ffffff;
+  padding: 48px 42px;
+  border-radius: 18px;
+  border: 1px solid #e9dfc9;
+  box-shadow: 0 18px 55px rgba(16, 38, 56, 0.09);
+}
+
+.havenly-auth-card .havenly-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 38px;
+  color: #17334c;
+  text-decoration: none;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.havenly-logo-icon {
+  width: 42px;
+  height: 42px;
+  background: #17334c;
+  color: #e9dfc9;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+
+.havenly-auth-card h1 {
+  color: #17334c;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 34px;
+  text-align: center;
+  margin: 0 0 10px;
+}
+
+.havenly-auth-card > p {
+  color: #687783;
+  text-align: center;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.havenly-auth-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.havenly-auth-card form label {
+  color: #17334c;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.havenly-auth-card form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px;
+  border: 1px solid #d9dfe2;
+  border-radius: 8px;
+  background: #fff;
+  color: #17334c;
+  font-size: 15px;
+  outline: none;
+}
+
+.havenly-auth-card form input:focus {
+  border-color: #b99a5b;
+  box-shadow: 0 0 0 3px rgba(185, 154, 91, 0.12);
+}
+
+.havenly-auth-card form button {
+  margin-top: 20px;
+  padding: 16px;
+  border: none;
+  border-radius: 8px;
+  background: #17334c;
+  color: #fff;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.havenly-auth-card form button:hover {
+  background: #102638;
+}
+
+.havenly-auth-card form button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.havenly-auth-error {
+  color: #b42318;
+  background: #fef3f2;
+  border-radius: 7px;
+  padding: 12px;
+  font-size: 14px;
+}
+
+.havenly-auth-card .havenly-auth-bottom {
+  text-align: center;
+  font-size: 13px;
+  color: #687783;
+  margin: 24px 0 0;
+}
+
+.havenly-auth-bottom a {
+  color: #a17d3f;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.havenly-auth-bottom a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 520px) {
+  .havenly-auth-card {
+    padding: 35px 24px;
+  }
+
+  .havenly-auth-card h1 {
+    font-size: 29px;
+  }
+}
