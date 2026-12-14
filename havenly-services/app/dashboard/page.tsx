@@ -122,8 +122,8 @@ export default function DashboardPage() {
           <p>Your home deserves the best care. What can we help with today?</p>
         </div>
 
-        <Link href="/signup" className="dashboard-book-button">
-          Explore services
+        <Link href="/book-service" className="dashboard-book-button">
+          Book a service
         </Link>
       </section>
 
@@ -138,13 +138,13 @@ export default function DashboardPage() {
         <div className="dashboard-services">
           {services.map((service) => (
             <Link
-              href="/signup"
+              href={`/book-service?service=${encodeURIComponent(service.name)}`}
               className="dashboard-service-card"
               key={service.name}
             >
               <span>{service.icon}</span>
               <strong>{service.name}</strong>
-              <small>Explore service →</small>
+              <small>Book this service →</small>
             </Link>
           ))}
         </div>
@@ -171,8 +171,8 @@ export default function DashboardPage() {
             <span>🏡</span>
             <h3>Your home journey starts here.</h3>
             <p>You haven't made any bookings yet.</p>
-            <Link href="/signup" className="dashboard-book-button">
-              Get started
+            <Link href="/book-service" className="dashboard-book-button">
+              Book your first service
             </Link>
           </div>
         ) : (
