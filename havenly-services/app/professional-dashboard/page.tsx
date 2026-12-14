@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import {
   BriefcaseBusiness,
   CalendarDays,
@@ -93,10 +94,10 @@ export default function ProfessionalDashboard() {
   return (
     <main className="professional-dashboard-page">
       <header className="professional-topbar">
-        <a href="/" className="professional-brand">
+        <Link href="/" className="professional-brand">
           <span className="professional-brand-icon">h.</span>
           <span>havenly<span className="professional-brand-dot">.</span></span>
-        </a>
+        </Link>
 
         <div className="professional-topbar-actions">
           <span className="professional-account-label">
