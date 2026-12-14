@@ -2,73 +2,70 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
+import {
+  BriefcaseBusiness,
+  CalendarDays,
+  CheckCircle2,
+  Clock3,
+  LogOut,
+  MapPin,
+  ShieldCheck,
+  UserRound,
+} from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
-type ProfessionalProfile = {
-  full_name: string | null;
-  role: string;
-};
-
 type Application = {
-  trade: string;
-  postcode: string;
-  experience: string;
-  status: string;
+  trade: string | null;
+  postcode: string | null;
+  experience: string | null;
+  status: string | null;
 };
 
 export default function ProfessionalDashboard() {
   const router = useRouter();
+  const supabase = createClient();
 
-  const [profile, setProfile] = useState<ProfessionalProfile | null>(null);
+  const [name, setName] = useState("Professional");
+  const [email, setEmail] = useState("");
   const [application, setApplication] = useState<Application | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [signingOut, setSigningOut] = useState(false);
 
   useEffect(() => {
-    const supabase = createClient();
-
     async function loadDashboard() {
-      const { data: { user }, error: authError } =
-        await supabase.auth.getUser();
+      const {
+        data: { user },
+        error: authError,
+      } = await supabase.auth.getUser();
 
       if (authError || !user) {
         router.replace("/login");
         return;
       }
 
-      const { data: profileData, error: profileError } = await supabase
+      setEmail(user.email || "");
+
+      const { data: profile } = await supabase
         .from("profiles")
         .select("full_name, role")
         .eq("id", user.id)
-        .maybeSingle();
+        .single();
 
-      if (profileError || !profileData) {
-        setError("We couldn't load your profile.");
-        setLoading(false);
-        return;
-      }
-
-      if (profileData.role !== "professional") {
+      if (!profile || profile.role !== "professional") {
         router.replace("/dashboard");
         return;
       }
 
-      const { data: applicationData, error: applicationError } =
-        await supabase
-          .from("professional_applications")
-          .select("trade, postcode, experience, status")
-          .eq("user_id", user.id)
-          .maybeSingle();
+      setName(profile.full_name || "Professional");
 
-      if (applicationError) {
-        setError("We couldn't load your professional application.");
-      } else {
-        setProfile(profileData);
-        setApplication(applicationData);
-      }
+      const { data: applicationData } = await supabase
+        .from("professional_applications")
+        .select("trade, postcode, experience, status")
+        .eq("user_id", user.id)
+        .maybeSingle();
 
+      setApplication(applicationData);
       setLoading(false);
     }
 
@@ -76,127 +73,198 @@ export default function ProfessionalDashboard() {
   }, [router]);
 
   async function handleSignOut() {
-    const supabase = createClient();
+    setSigningOut(true);
     await supabase.auth.signOut();
     router.replace("/login");
-    router.refresh();
   }
 
   if (loading) {
     return (
-      <main className="havenly-dashboard">
-        <p>Loading your professional dashboard...</p>
+      <main className="professional-dashboard-loading">
+        <div className="professional-loading-mark">h.</div>
+        <p>Preparing your professional dashboard...</p>
       </main>
     );
   }
 
-  if (error) {
-    return (
-      <main className="havenly-dashboard">
-        <p>{error}</p>
-        <Link href="/login">Return to login</Link>
-      </main>
-    );
-  }
+  const status = application?.status || "pending";
+  const approved = status === "approved";
 
   return (
-    <main className="havenly-dashboard">
+    <main className="professional-dashboard-page">
+      <header className="professional-topbar">
+        <a href="/" className="professional-brand">
+          <span className="professional-brand-icon">h.</span>
+          <span>havenly<span className="professional-brand-dot">.</span></span>
+        </a>
 
-      <header className="dashboard-header">
-        <Link href="/" className="dashboard-logo">
-          <span className="dashboard-logo-icon">⌂</span>
-          havenly.
-        </Link>
-
-        <nav>
-          <Link href="/">View website</Link>
-          <button onClick={handleSignOut}>Sign out</button>
-        </nav>
-      </header>
-
-      <section className="dashboard-welcome">
-        <span className="dashboard-eyebrow">
-          PROFESSIONAL PORTAL
-        </span>
-
-        <h1>
-          Welcome, {profile?.full_name || "Professional"}.
-        </h1>
-
-        <p>
-          Manage your professional presence with Havenly.
-          Your next opportunity starts here.
-        </p>
-      </section>
-
-      <section className="dashboard-section">
-        <h2>Your professional profile</h2>
-
-        <div className="dashboard-booking-card">
-          <h3>{application?.trade || "Your trade"}</h3>
-
-          <p>
-            <strong>Service area:</strong>{" "}
-            {application?.postcode || "Not provided"}
-          </p>
-
-          <p>
-            <strong>Experience:</strong>{" "}
-            {application?.experience || "Not provided"}
-          </p>
-
-          <p>
-            <strong>Application status:</strong>{" "}
-            {application?.status || "Not available"}
-          </p>
-
-          <span className="admin-application-status approved">
+        <div className="professional-topbar-actions">
+          <span className="professional-account-label">
             Professional account
           </span>
+          <button
+            className="professional-signout"
+            onClick={handleSignOut}
+            disabled={signingOut}
+          >
+            <LogOut size={16} />
+            {signingOut ? "Signing out..." : "Sign out"}
+          </button>
         </div>
-      </section>
+      </header>
 
-      <section className="dashboard-section">
-        <h2>Your work overview</h2>
-
-        <div className="dashboard-services">
-
-          <div className="dashboard-service-card">
-            <span>📋</span>
-            <h3>Job requests</h3>
+      <div className="professional-dashboard-container">
+        <section className="professional-welcome">
+          <div className="professional-welcome-content">
+            <span className="professional-eyebrow">
+              HAVENLY PROFESSIONAL PORTAL
+            </span>
+            <h1>Welcome back, {name.split(" ")[0]}.</h1>
             <p>
-              Customer job requests will appear here when
-              the booking system is connected.
+              Your professional space is ready. Manage your profile and
+              keep track of your Havenly application here.
+            </p>
+          </div>
+          <div className="professional-welcome-icon">
+            <BriefcaseBusiness size={42} strokeWidth={1.3} />
+          </div>
+        </section>
+
+        <section className="professional-status-card">
+          <div className="professional-status-icon">
+            {approved ? (
+              <CheckCircle2 size={25} />
+            ) : (
+              <Clock3 size={25} />
+            )}
+          </div>
+
+          <div className="professional-status-copy">
+            <span className="professional-card-label">
+              APPLICATION STATUS
+            </span>
+            <h2>
+              {approved
+                ? "Your application is approved"
+                : status === "rejected"
+                  ? "Application not approved"
+                  : "Your application is under review"}
+            </h2>
+            <p>
+              {approved
+                ? "Your professional application has been approved by the Havenly team."
+                : status === "rejected"
+                  ? "Please contact the Havenly team if you need further information."
+                  : "Thank you for applying. Our team will review your details and update your application."}
             </p>
           </div>
 
-          <div className="dashboard-service-card">
-            <span>📅</span>
-            <h3>Upcoming jobs</h3>
-            <p>
-              Keep track of your accepted customer bookings.
-            </p>
+          <span
+            className={`professional-status-pill professional-status-${status}`}
+          >
+            {status}
+          </span>
+        </section>
+
+        <section className="professional-section-heading">
+          <div>
+            <span className="professional-card-label">YOUR ACCOUNT</span>
+            <h2>Professional profile</h2>
+            <p>Your registered details and service information.</p>
+          </div>
+        </section>
+
+        <section className="professional-profile-grid">
+          <div className="professional-info-card">
+            <div className="professional-info-icon">
+              <UserRound size={21} />
+            </div>
+            <span className="professional-card-label">FULL NAME</span>
+            <strong>{name}</strong>
           </div>
 
-          <div className="dashboard-service-card">
-            <span>⭐</span>
-            <h3>Your performance</h3>
-            <p>
-              Your reviews and professional performance
-              tools will appear here.
-            </p>
+          <div className="professional-info-card">
+            <div className="professional-info-icon">
+              <BriefcaseBusiness size={21} />
+            </div>
+            <span className="professional-card-label">SERVICE TRADE</span>
+            <strong>{application?.trade || "Not provided"}</strong>
           </div>
 
-        </div>
-      </section>
+          <div className="professional-info-card">
+            <div className="professional-info-icon">
+              <MapPin size={21} />
+            </div>
+            <span className="professional-card-label">SERVICE AREA</span>
+            <strong>{application?.postcode || "Not provided"}</strong>
+          </div>
 
-      <footer className="dashboard-footer">
-        <Link href="/">havenly.</Link>
-        <span>
-          Quality home services. Trusted professionals. On demand.
-        </span>
-      </footer>
+          <div className="professional-info-card">
+            <div className="professional-info-icon">
+              <CalendarDays size={21} />
+            </div>
+            <span className="professional-card-label">EXPERIENCE</span>
+            <strong>{application?.experience || "Not provided"}</strong>
+          </div>
+        </section>
 
+        <section className="professional-next-section">
+          <div className="professional-next-heading">
+            <div>
+              <span className="professional-card-label">YOUR WORKSPACE</span>
+              <h2>What's next?</h2>
+            </div>
+            <ShieldCheck size={27} />
+          </div>
+
+          <div className="professional-next-card">
+            <div className="professional-next-icon">
+              <BriefcaseBusiness size={23} />
+            </div>
+            <div>
+              <h3>Job requests</h3>
+              <p>
+                Job requests will appear here once the Havenly job
+                assignment system is connected.
+              </p>
+            </div>
+            <span className="professional-coming-soon">Coming soon</span>
+          </div>
+
+          <div className="professional-next-card">
+            <div className="professional-next-icon">
+              <CalendarDays size={23} />
+            </div>
+            <div>
+              <h3>Upcoming appointments</h3>
+              <p>
+                View and manage customer appointments here once booking
+                assignments are available.
+              </p>
+            </div>
+            <span className="professional-coming-soon">Coming soon</span>
+          </div>
+
+          <div className="professional-next-card">
+            <div className="professional-next-icon">
+              <CheckCircle2 size={23} />
+            </div>
+            <div>
+              <h3>Performance overview</h3>
+              <p>
+                Track completed jobs and customer feedback as these
+                features are introduced.
+              </p>
+            </div>
+            <span className="professional-coming-soon">Coming soon</span>
+          </div>
+        </section>
+
+        <footer className="professional-dashboard-footer">
+          <span>havenly<span className="professional-brand-dot">.</span></span>
+          <p>Quality home services. Trusted professionals. On demand.</p>
+        </footer>
+      </div>
     </main>
   );
 }
