@@ -3003,3 +3003,111 @@ html { scroll-padding-top: 95px; }
   .admin-dashboard-hero { margin:22px 0; }
   .admin-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
+
+/* HAVENLY EDITORIAL INTERIOR DESIGN SYSTEM */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+:root{--navy:#34372f;--dark-navy:#242820;--ivory:#f5f1e9;--gold:#a58b64;--gold-light:#e8dfd0;--white:#fffdf9;--havenly-ink:#34372f;--havenly-muted:#77766d;--havenly-line:#e6e0d6}
+body{font-family:'DM Sans',Arial,sans-serif;color:var(--havenly-ink);background:#f7f4ee}
+h1,h2,h3,.havenly-logo,.dashboard-logo{font-family:'Playfair Display',Georgia,serif}
+.havenly-page{background:#f7f4ee;color:var(--havenly-ink)}
+.havenly-header{background:rgba(250,248,243,.97);border-bottom:1px solid #e9e3d9}
+.havenly-header-inner{max-width:1440px;min-height:86px;padding:0 6%}
+.havenly-logo{font-size:29px;letter-spacing:-1.2px;color:#393b33}
+.havenly-logo-mark{width:36px;height:36px;background:#45483d;border-radius:50%;display:grid;place-items:center}
+.havenly-logo-mark svg{width:25px;height:25px}
+.home-nav{gap:32px}
+.home-nav a{font-size:12px;letter-spacing:.04em;color:#56574f}
+.home-nav a:hover{color:#a58b64}
+.home-nav-cta,.havenly-submit,.home-primary{background:#464a3e!important;border-radius:2px!important;letter-spacing:.06em;text-transform:uppercase;font-size:11px!important;padding:16px 24px!important}
+.home-hero{max-width:none;min-height:690px;padding:86px 7%;display:grid;grid-template-columns:minmax(360px,.88fr) minmax(480px,1.12fr);gap:6%;align-items:center;background:#efebe2}
+.home-hero-content{max-width:580px}
+.havenly-eyebrow{font-size:10px;letter-spacing:.2em;color:#9a805a;font-weight:700}
+.home-hero-content h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(48px,5.5vw,76px);line-height:1.08;letter-spacing:-1.8px;color:#34372f;margin:22px 0}
+.home-hero-content h1 em{color:#a58b64;font-weight:500}
+.home-hero-content>p{font-size:15px;line-height:1.9;color:#77766d;max-width:450px}
+.home-hero-actions{gap:26px;margin-top:34px}
+.home-secondary{font-size:12px;color:#4b4d43;border-bottom:1px solid #a58b64;padding:12px 0}
+.home-location{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#77766d;margin-top:42px}
+.home-hero-art{min-height:560px;position:relative;background:transparent;display:block}
+.home-art-photo{position:absolute;inset:0;background-image:linear-gradient(0deg,rgba(26,29,23,.35),transparent 48%),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=88');background-size:cover;background-position:center;border-radius:2px;box-shadow:0 24px 55px rgba(45,42,34,.12)}
+.home-art-caption{position:absolute;left:32px;bottom:30px;color:#fff;font-family:'Playfair Display',serif;font-size:22px}
+.home-services,.home-how,.home-access{padding:100px 7%;max-width:1440px;margin:0 auto}
+.home-section-heading{max-width:650px;margin:0 auto 48px;text-align:center}
+.home-section-heading h2{font-family:'Playfair Display',serif;font-size:clamp(36px,4vw,52px);line-height:1.12;color:#393b33;margin:16px 0}
+.home-section-heading p{font-size:14px;color:#77766d;line-height:1.8}
+.home-service-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.home-service-card{position:relative;min-height:270px;padding:28px;background:#e9e3d8;border:0;border-radius:2px;overflow:hidden;justify-content:flex-end;box-shadow:none}
+.home-service-card:before{content:"";position:absolute;inset:0;background-size:cover;background-position:center;opacity:.88;transition:transform .5s}
+.home-service-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(25,27,22,.78),rgba(25,27,22,.02) 76%)}
+.home-service-card:nth-child(1):before{background-image:url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=80')}
+.home-service-card:nth-child(2):before{background-image:url('https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80')}
+.home-service-card:nth-child(3):before{background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80')}
+.home-service-card:nth-child(4):before{background-image:url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80')}
+.home-service-card:nth-child(5):before{background-image:url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80')}
+.home-service-card:nth-child(6):before{background-image:url('https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=80')}
+.home-service-card:hover:before{transform:scale(1.04)}
+.home-service-icon,.home-service-card h3,.home-service-card p,.home-service-arrow{position:relative;z-index:1;color:#fff}
+.home-service-icon{font-size:11px;letter-spacing:.15em;color:#e7d7ba}
+.home-service-card h3{font-family:'Playfair Display',serif;font-size:27px;margin:12px 0 5px}
+.home-service-card p{font-size:12px;color:rgba(255,255,255,.83);margin:0}
+.home-service-arrow{font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-top:18px;color:#e7d7ba}
+.home-coming-soon{text-align:center;color:#89867d;font-size:11px;margin-top:30px}
+.home-how{background:#eee9df;max-width:none}
+.home-steps{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:42px}
+.home-steps article{border-top:1px solid #cfc5b5;padding-top:24px}
+.home-steps article>span{font-size:11px;color:#a58b64;letter-spacing:.12em}
+.home-steps h3{font-size:25px;font-weight:500}
+.home-steps p{font-size:13px;line-height:1.8;color:#77766d}
+.home-professionals{margin:90px 7%;padding:75px 8%;background:linear-gradient(90deg,rgba(36,39,31,.88),rgba(36,39,31,.48)),url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=85') center/cover;color:#fff}
+.home-professionals h2{font-family:'Playfair Display',serif;font-size:clamp(36px,4vw,52px);max-width:560px}
+.home-professionals p{max-width:480px;color:rgba(255,255,255,.82);line-height:1.8}
+.home-professional-link{display:inline-block;margin-top:22px;border-bottom:1px solid #d4c2a4;padding-bottom:10px;color:#f0e4d1;font-size:12px}
+.home-professional-decoration{color:rgba(255,255,255,.16);font-family:'Playfair Display',serif}
+.home-access{padding-top:35px}
+.home-access-card{background:#fffdf9;border:1px solid #e8e1d6;border-radius:2px;box-shadow:0 10px 35px rgba(54,48,38,.04);padding:30px}
+.home-access-card h3{font-size:25px}
+.home-access-card p{font-size:13px;color:#77766d;line-height:1.8}
+.home-access-primary{color:#746044}
+.home-footer{background:#34372f;color:#f6f1e8;padding:65px 7% 24px}
+.home-footer .havenly-logo{color:#fff}
+.home-footer-main p,.home-footer-links a,.home-footer-bottom{color:#d0cec4}
+.home-footer-links strong{color:#fff}
+.home-footer-bottom{border-color:rgba(255,255,255,.16)}
+.havenly-auth-page,.customer-signup-page,.havenly-professional-page{background:#f4f0e8}
+.havenly-auth-card{max-width:510px;border:1px solid #e8e1d6;border-radius:2px;box-shadow:0 18px 55px rgba(47,43,34,.08);padding:48px;background:#fffdf9}
+.havenly-auth-card h1{font-family:'Playfair Display',serif;font-size:38px}
+.havenly-auth-card input,.havenly-auth-card select,.havenly-auth-card textarea{border-radius:2px;background:#fbfaf6;border-color:#e4ded2;padding:15px}
+.havenly-auth-card form button,.professional-submit-button{background:#464a3e;border-radius:2px;text-transform:uppercase;letter-spacing:.08em;font-size:11px;padding:17px}
+.customer-signup-topbar,.professional-topbar{background:#f9f7f1;border-bottom:1px solid #e8e1d6}
+.customer-signup-story,.professional-side-panel{background:linear-gradient(0deg,rgba(34,37,30,.78),rgba(34,37,30,.42)),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85') center/cover;color:#fff}
+.customer-signup-story h1,.professional-side-panel h1{font-family:'Playfair Display',serif;font-size:clamp(40px,4vw,58px);line-height:1.12}
+.customer-signup-story p,.professional-side-panel p{color:rgba(255,255,255,.83)}
+.professional-layout,.customer-signup-layout{max-width:1240px;box-shadow:0 20px 70px rgba(47,43,34,.07);border:1px solid #e8e1d6}
+.professional-form-panel,.customer-signup-form{background:#fffdf9}
+.professional-form-panel h2,.customer-signup-form h2{font-family:'Playfair Display',serif}
+.professional-form-panel input,.professional-form-panel select,.customer-signup-form input,.customer-signup-form select{border-radius:2px;background:#fbfaf6;border-color:#e4ded2;min-height:48px}
+.professional-page-footer{color:#858177}
+.havenly-auth-page{background:linear-gradient(90deg,rgba(35,38,31,.48),rgba(35,38,31,.12)),url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=85') center/cover fixed}
+.havenly-auth-card{backdrop-filter:blur(8px);background:rgba(255,253,249,.96)}
+.booking-card{max-width:720px}
+.havenly-dashboard{background:#f7f4ee;padding:0 7%}
+.dashboard-header{border-color:#e4ded2}
+.dashboard-logo{font-family:'Playfair Display',serif}
+.dashboard-welcome{position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(39,42,34,.86),rgba(39,42,34,.25)),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85') center/cover;color:#fff;padding:72px 6%;margin:36px 0;border-radius:2px;min-height:330px}
+.dashboard-welcome h1,.dashboard-welcome p{color:#fff}
+.dashboard-welcome p{max-width:520px;opacity:.85}
+.dashboard-welcome .dashboard-eyebrow{color:#e7d7ba}
+.dashboard-book-button{background:#e8dfd0;color:#34372f;border-radius:2px}
+.dashboard-service-card,.dashboard-booking-card,.admin-stat-card,.admin-application-card{border-radius:2px;border-color:#e8e1d6;box-shadow:0 10px 30px rgba(54,48,38,.04)}
+.dashboard-service-card{background:#fffdf9}
+.dashboard-service-card strong,.dashboard-section-heading h2{font-family:'Playfair Display',serif}
+.dashboard-empty{background:#fffdf9;border:1px solid #e8e1d6;border-radius:2px}
+.admin-dashboard-hero{background:linear-gradient(90deg,rgba(38,41,33,.88),rgba(38,41,33,.48)),url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=85') center/cover;border-radius:2px}
+.admin-stat-card{background:#fffdf9}
+.professional-dashboard{background:#f7f4ee}
+.professional-dashboard-hero,.professional-welcome,.professional-dashboard-header{border-radius:2px}
+.professional-dashboard-footer{border-color:#e4ded2}
+.admin-application-card{background:#fffdf9}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(165,139,100,.25);border-color:#a58b64!important}
+@media(max-width:900px){.home-hero{grid-template-columns:1fr;padding:65px 7%;gap:34px}.home-hero-art{min-height:430px}.home-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-nav{gap:15px}}
+@media(max-width:640px){.home-hero{padding:48px 6%;min-height:auto}.home-hero-content h1{font-size:47px}.home-hero-art{min-height:320px}.home-services,.home-how,.home-access{padding:65px 6%}.home-service-grid,.home-steps{grid-template-columns:1fr}.home-professionals{margin:45px 5%;padding:48px 7%}.home-nav{display:none}.havenly-auth-card{padding:30px 23px}.havenly-dashboard{padding:0 5%}.dashboard-welcome{padding:42px 25px;min-height:300px}}
