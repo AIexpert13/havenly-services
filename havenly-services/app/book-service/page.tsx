@@ -40,7 +40,7 @@ export default function BookServicePage() {
       const { data } = await supabase.auth.getUser();
 
       if (!data.user) {
-        router.replace("/login");
+        router.replace(`/login?next=${encodeURIComponent(window.location.pathname + window.location.search)}`);
         return;
       }
 
@@ -62,7 +62,7 @@ export default function BookServicePage() {
     if (userError || !userData.user) {
       setError("Please log in before making a booking.");
       setLoading(false);
-      router.push("/login");
+      router.push(`/login?next=${encodeURIComponent(window.location.pathname + window.location.search)}`);
       return;
     }
 
