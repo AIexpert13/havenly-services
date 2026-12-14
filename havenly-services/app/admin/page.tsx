@@ -136,60 +136,76 @@ export default function AdminPage() {
     (application) => application.status === "approved"
   ).length;
 
+  const rejected = applications.filter(
+    (application) => application.status === "rejected"
+  ).length;
+
   return (
-    <main className="havenly-dashboard">
+    <main className="havenly-dashboard admin-dashboard">
+
       <header className="dashboard-header">
         <Link href="/" className="dashboard-logo">
           <span className="dashboard-logo-icon">⌂</span>
           havenly.
+          <span className="admin-brand-label">ADMIN</span>
         </Link>
 
         <nav>
-          <Link href="/">Home</Link>
+          <Link href="/">View website</Link>
           <button onClick={handleSignOut}>Sign out</button>
         </nav>
       </header>
 
-      <section className="dashboard-welcome">
-        <div>
-          <span className="dashboard-eyebrow">HAVENLY MANAGEMENT</span>
-          <h1>Admin dashboard.</h1>
-          <p>Manage professional applications and grow your network.</p>
+      <section className="admin-dashboard-hero">
+        <span className="dashboard-eyebrow">
+          HAVENLY MANAGEMENT
+        </span>
+
+        <h1>Welcome to your admin dashboard.</h1>
+
+        <p>
+          Manage your professional network, review applications
+          and build a trusted home services marketplace.
+        </p>
+      </section>
+
+      <section className="admin-stats">
+
+        <div className="admin-stat-card">
+          <span>Total applications</span>
+          <strong>{applications.length}</strong>
         </div>
+
+        <div className="admin-stat-card">
+          <span>Awaiting review</span>
+          <strong>{pending}</strong>
+        </div>
+
+        <div className="admin-stat-card">
+          <span>Approved professionals</span>
+          <strong>{approved}</strong>
+        </div>
+
+        <div className="admin-stat-card">
+          <span>Rejected applications</span>
+          <strong>{rejected}</strong>
+        </div>
+
       </section>
 
       <section className="dashboard-section">
-        <div className="dashboard-section-heading">
-          <div>
-            <span className="dashboard-eyebrow">PROFESSIONAL NETWORK</span>
-            <h2>Applications overview</h2>
-          </div>
-        </div>
 
-        <div className="dashboard-services">
-          <div className="dashboard-service-card">
-            <strong>{applications.length}</strong>
-            <small>Total applications</small>
-          </div>
+        <div className="admin-applications-heading">
+          <span className="dashboard-eyebrow">
+            PROFESSIONAL NETWORK
+          </span>
 
-          <div className="dashboard-service-card">
-            <strong>{pending}</strong>
-            <small>Awaiting review</small>
-          </div>
+          <h2>Professional applications</h2>
 
-          <div className="dashboard-service-card">
-            <strong>{approved}</strong>
-            <small>Approved professionals</small>
-          </div>
-        </div>
-      </section>
-
-      <section className="dashboard-section">
-        <div className="dashboard-section-heading">
-          <div>
-            <span className="dashboard-eyebrow">REVIEW CENTRE</span>
-            <h2>Professional applications</h2>
-          </div>
+          <p>
+            Review each applicant before granting access to
+            the Havenly professional network.
+          </p>
         </div>
 
         {loading ? (
@@ -197,82 +213,111 @@ export default function AdminPage() {
             Loading applications...
           </div>
         ) : error && applications.length === 0 ? (
-          <div className="dashboard-empty">{error}</div>
+          <div className="dashboard-empty">
+            {error}
+          </div>
         ) : applications.length === 0 ? (
           <div className="dashboard-empty">
             <span>👷</span>
             <h3>No applications yet.</h3>
-            <p>New professional applications will appear here.</p>
+            <p>
+              New professional applications will appear here.
+            </p>
           </div>
         ) : (
-          <div className="dashboard-bookings">
+          <div className="admin-application-list">
+
             {applications.map((application) => (
+
               <article
-                className="dashboard-booking-card"
+                className="admin-application-card"
                 key={application.user_id}
               >
-                <div className="dashboard-booking-main">
+
+                <div className="admin-application-top">
+
                   <div>
+                    <span className="dashboard-eyebrow">
+                      PROFESSIONAL APPLICANT
+                    </span>
+
                     <h3>{application.full_name}</h3>
+
                     <p>{application.trade}</p>
-                    <p>{application.phone}</p>
+                    <p>Phone: {application.phone}</p>
                   </div>
 
-                  <span className={`dashboard-status ${
-                    application.status === "approved"
-                      ? "approved"
-                      : application.status === "rejected"
-                      ? "rejected"
-                      : "pending"
-                  }`}>
+                  <span
+                    className={`admin-application-status ${
+                      application.status
+                    }`}
+                  >
                     {application.status}
                   </span>
+
                 </div>
 
-                <div className="dashboard-booking-details">
+                <div className="admin-application-details">
                   <span>📍 {application.postcode}</span>
                   <span>💼 {application.experience} experience</span>
                 </div>
 
                 {application.status === "pending" && (
+
                   <div className="admin-actions">
+
                     <button
                       className="admin-approve"
                       disabled={updating === application.user_id}
                       onClick={() =>
-                        updateStatus(application.user_id, "approved")
+                        updateStatus(
+                          application.user_id,
+                          "approved"
+                        )
                       }
                     >
                       {updating === application.user_id
                         ? "Updating..."
-                        : "Approve"}
+                        : "Approve application"}
                     </button>
 
                     <button
                       className="admin-reject"
                       disabled={updating === application.user_id}
                       onClick={() =>
-                        updateStatus(application.user_id, "rejected")
+                        updateStatus(
+                          application.user_id,
+                          "rejected"
+                        )
                       }
                     >
                       Reject
                     </button>
+
                   </div>
+
                 )}
+
               </article>
+
             ))}
+
           </div>
         )}
 
         {error && applications.length > 0 && (
           <p className="havenly-auth-error">{error}</p>
         )}
+
       </section>
 
       <footer className="dashboard-footer">
         <Link href="/">havenly.</Link>
-        <span>Quality home services. Trusted professionals. On demand.</span>
+        <span>
+          Quality home services. Trusted professionals. On demand.
+        </span>
       </footer>
+
     </main>
   );
 }
