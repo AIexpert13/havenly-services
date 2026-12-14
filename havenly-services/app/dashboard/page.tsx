@@ -26,7 +26,6 @@ const services = [
 ];
 
 export default function DashboardPage() {
-  const supabase = createClient();
   const router = useRouter();
 
   const [name, setName] = useState("Customer");
@@ -36,6 +35,7 @@ export default function DashboardPage() {
 
   useEffect(() => {
     async function loadDashboard() {
+      const supabase = createClient();
       const { data: { user }, error: authError } =
         await supabase.auth.getUser();
 
@@ -72,9 +72,10 @@ export default function DashboardPage() {
     }
 
     loadDashboard();
-  }, [router, supabase]);
+  }, [router]);
 
   async function handleSignOut() {
+    const supabase = createClient();
     await supabase.auth.signOut();
     router.replace("/login");
     router.refresh();
