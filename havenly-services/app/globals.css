@@ -3127,3 +3127,26 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(165,139,100,.25);
 .professional-signout{border-radius:2px;background:#464a3e;color:#fff}
 .professional-dashboard-footer{color:#77766d}
 @media(max-width:640px){.professional-welcome{padding:42px 25px;min-height:280px}.professional-profile-grid{grid-template-columns:1fr}}
+
+/* Live homepage finishing pass: soften and remove the white navigation strip */
+html,body{background:#f1ece2!important}
+body{margin:0}
+.havenly-page{width:100%;min-height:100vh;background:#f1ece2!important;overflow-x:hidden}
+.havenly-header{position:relative;top:auto;width:100%;background:#f1ece2!important;border:0!important;box-shadow:0 1px 0 rgba(77,68,53,.10)!important;backdrop-filter:none!important}
+.havenly-header-inner{width:100%;max-width:1440px;min-height:88px;margin:0 auto;padding:0 clamp(22px,6vw,88px);box-sizing:border-box}
+.home-nav a{color:#56574f}
+.home-nav-cta{background:#45483d!important;color:#fff!important;box-shadow:0 8px 20px rgba(52,55,47,.12)}
+.home-hero{width:100%;margin:0;background:#f1ece2!important;min-height:660px;padding:76px clamp(24px,7vw,100px);box-sizing:border-box}
+.home-hero-content h1{max-width:650px}
+.home-hero-art{min-width:0}
+.home-art-photo{border-radius:3px}
+.home-services{background:#faf8f3}
+.home-how{background:#eee8dc}
+.home-professionals{border-radius:3px;overflow:hidden}
+.home-access{background:#f7f4ee}
+.home-access-card{transition:transform .25s ease,box-shadow .25s ease}
+.home-access-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(54,48,38,.09)}
+.home-service-card{min-height:290px}
+.home-footer{margin:0}
+@media(max-width:900px){.havenly-header-inner{padding:18px 5%;min-height:76px}.home-hero{min-height:unset;padding:58px 6%}}
+@media(max-width:640px){.havenly-header-inner{min-height:70px}.home-hero{padding:44px 6% 36px}.home-art-photo{inset:0}}
