@@ -3111,3 +3111,19 @@ h1,h2,h3,.havenly-logo,.dashboard-logo{font-family:'Playfair Display',Georgia,se
 input:focus,select:focus,textarea:focus{outline:2px solid rgba(165,139,100,.25);border-color:#a58b64!important}
 @media(max-width:900px){.home-hero{grid-template-columns:1fr;padding:65px 7%;gap:34px}.home-hero-art{min-height:430px}.home-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-nav{gap:15px}}
 @media(max-width:640px){.home-hero{padding:48px 6%;min-height:auto}.home-hero-content h1{font-size:47px}.home-hero-art{min-height:320px}.home-services,.home-how,.home-access{padding:65px 6%}.home-service-grid,.home-steps{grid-template-columns:1fr}.home-professionals{margin:45px 5%;padding:48px 7%}.home-nav{display:none}.havenly-auth-card{padding:30px 23px}.havenly-dashboard{padding:0 5%}.dashboard-welcome{padding:42px 25px;min-height:300px}}
+
+/* Professional dashboard editorial treatment */
+.professional-dashboard-page{background:#f7f4ee;color:#34372f}
+.professional-topbar{background:#faf8f3;border-bottom:1px solid #e8e1d6}
+.professional-brand{font-family:'Playfair Display',Georgia,serif;color:#393b33}
+.professional-brand-icon{background:#45483d;color:#e8dfd0;border-radius:50%}
+.professional-dashboard-container{max-width:1280px}
+.professional-welcome{position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(39,42,34,.88),rgba(39,42,34,.25)),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85') center/cover;color:#fff;padding:68px 6%;min-height:320px}
+.professional-welcome h1,.professional-welcome p{color:#fff}
+.professional-welcome .professional-eyebrow{color:#e8dfd0}
+.professional-status-card,.professional-info-card,.professional-next-card{background:#fffdf9;border:1px solid #e8e1d6;border-radius:2px;box-shadow:0 10px 30px rgba(54,48,38,.04)}
+.professional-status-card h2,.professional-info-card h3,.professional-next-card h3,.professional-section-heading h2{font-family:'Playfair Display',Georgia,serif;color:#34372f}
+.professional-card-label{color:#9a805a;letter-spacing:.14em}
+.professional-signout{border-radius:2px;background:#464a3e;color:#fff}
+.professional-dashboard-footer{color:#77766d}
+@media(max-width:640px){.professional-welcome{padding:42px 25px;min-height:280px}.professional-profile-grid{grid-template-columns:1fr}}
