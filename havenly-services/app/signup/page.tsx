@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { createClient } from "../../lib/supabase/client";
 
 export default function SignupPage() {
@@ -45,6 +46,10 @@ export default function SignupPage() {
 
   return (
     <main className="mx-auto max-w-md p-8">
+      <div className="mx-auto mb-6 flex max-w-md items-center justify-between">
+        <Link href="/" className="font-semibold text-slate-700">← Havenly home</Link>
+        <Link href="/login" className="font-semibold text-slate-700">Already registered? Sign in</Link>
+      </div>
       <h1 className="mb-6 text-3xl font-bold">Create your Havenly account</h1>
 
       <form onSubmit={handleSignup} className="space-y-4">
@@ -92,6 +97,10 @@ export default function SignupPage() {
       </form>
 
       {message && <p className="mt-4" role="status">{message}</p>}
+      <p className="mt-6 text-sm text-slate-600">
+        Are you a service professional?{" "}
+        <Link href="/professional-signup" className="font-semibold underline">Apply to join Havenly</Link>
+      </p>
     </main>
   );
 }
