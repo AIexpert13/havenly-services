@@ -15,7 +15,27 @@
   --havenly-border: #e7e1d6;
 }
 
-/* Professional registration page */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--havenly-text);
+}
+
+a {
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+/* =========================================
+   SHARED HAVENLY BRANDING
+   ========================================= */
 
 .havenly-page {
   min-height: 100vh;
@@ -49,6 +69,7 @@
 .havenly-logo-mark {
   width: 43px;
   height: 43px;
+  flex-shrink: 0;
   background: var(--havenly-navy);
   border-radius: 13px;
   display: flex;
@@ -83,6 +104,22 @@
   color: var(--havenly-gold);
 }
 
+.havenly-eyebrow {
+  display: inline-block;
+  background: var(--havenly-gold-light);
+  color: #80683e;
+  padding: 10px 16px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   PROFESSIONAL REGISTRATION PAGE
+   ========================================= */
+
 .havenly-main {
   max-width: 1200px;
   margin: auto;
@@ -95,18 +132,6 @@
 
 .havenly-intro {
   padding: 20px 0;
-}
-
-.havenly-eyebrow {
-  display: inline-block;
-  background: var(--havenly-gold-light);
-  color: #80683e;
-  padding: 10px 16px;
-  border-radius: 30px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
 }
 
 .havenly-intro h1 {
@@ -234,7 +259,6 @@
 .havenly-field select {
   width: 100%;
   min-height: 49px;
-  box-sizing: border-box;
   border: 1px solid var(--havenly-border);
   border-radius: 10px;
   background: #fdfdfc;
@@ -329,57 +353,9 @@
   color: #d9bd83;
 }
 
-/* Responsive layout */
-
-@media (max-width: 850px) {
-  .havenly-main {
-    grid-template-columns: 1fr;
-    gap: 35px;
-    padding-top: 45px;
-  }
-
-  .havenly-intro {
-    padding: 0;
-  }
-
-  .havenly-intro h1 {
-    font-size: 42px;
-  }
-
-  .havenly-benefits {
-    gap: 18px;
-  }
-}
-
-@media (max-width: 520px) {
-  .havenly-header-inner {
-    padding: 15px 18px;
-  }
-
-  .havenly-logo-name {
-    font-size: 25px;
-  }
-
-  .havenly-header-link {
-    font-size: 12px;
-  }
-
-  .havenly-main {
-    padding: 35px 16px 50px;
-  }
-
-  .havenly-intro h1 {
-    font-size: 37px;
-  }
-
-  .havenly-form-card {
-    padding: 24px 19px;
-    border-radius: 15px;
-  }
-
-/* =====================================
-   HAVENLY HOMEPAGE — PREMIUM DESIGN
-   ===================================== */
+/* =========================================
+   HOMEPAGE NAVIGATION
+   ========================================= */
 
 .home-nav {
   display: flex;
@@ -388,18 +364,18 @@
 }
 
 .home-nav a {
-  color: #17334C;
+  color: var(--havenly-navy);
   text-decoration: none;
   font-size: 14px;
   font-weight: 600;
 }
 
 .home-nav a:hover {
-  color: #B99A5B;
+  color: var(--havenly-gold);
 }
 
 .home-nav-cta {
-  background: #B99A5B;
+  background: var(--havenly-gold);
   color: white;
   padding: 13px 24px;
   border-radius: 30px;
@@ -408,12 +384,20 @@
   font-size: 14px;
 }
 
+.home-nav-cta:hover {
+  background: #9f8047;
+}
+
+/* =========================================
+   HOMEPAGE HERO
+   ========================================= */
+
 .home-hero {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
   align-items: center;
   min-height: 540px;
-  background: #F7F4ED;
+  background: var(--havenly-ivory);
   overflow: hidden;
 }
 
@@ -422,7 +406,7 @@
 }
 
 .home-hero-content h1 {
-  color: #17334C;
+  color: var(--havenly-navy);
   font-family: Georgia, serif;
   font-size: clamp(42px, 5vw, 66px);
   line-height: 1.05;
@@ -431,7 +415,7 @@
 }
 
 .home-hero-content h1 em {
-  color: #B99A5B;
+  color: var(--havenly-gold);
   font-weight: 400;
 }
 
@@ -458,36 +442,37 @@
   text-decoration: none;
   padding: 15px 25px;
   border-radius: 30px;
-  background: #17334C;
+  background: var(--havenly-navy);
   color: white;
 }
 
 .home-primary:hover {
-  background: #102638;
+  background: var(--havenly-navy-dark);
+  color: white;
 }
 
 .home-secondary {
   display: inline-block;
   padding: 14px 22px;
-  border: 1px solid #17334C;
+  border: 1px solid var(--havenly-navy);
   border-radius: 30px;
-  color: #17334C;
+  color: var(--havenly-navy);
   text-decoration: none;
   font-weight: 600;
 }
 
 .home-secondary:hover {
-  background: #E9DFC9;
+  background: var(--havenly-gold-light);
 }
 
 .home-location {
   margin-top: 25px;
-  color: #52616D;
+  color: #52616d;
   font-size: 14px;
 }
 
 .home-location span {
-  color: #B99A5B;
+  color: var(--havenly-gold);
   margin-right: 7px;
 }
 
@@ -496,7 +481,7 @@
   min-height: 540px;
   height: 100%;
   background-image:
-    linear-gradient(90deg, rgba(247,244,237,0.05), transparent 30%),
+    linear-gradient(90deg, rgba(247, 244, 237, 0.05), transparent 30%),
     url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85");
   background-position: center;
   background-size: cover;
@@ -515,21 +500,23 @@
   gap: 10px;
   padding: 13px 20px;
   border-radius: 30px;
-  background: rgba(255,255,255,0.93);
-  color: #17334C;
+  background: rgba(255, 255, 255, 0.93);
+  color: var(--havenly-navy);
   font-family: Georgia, serif;
-  box-shadow: 0 5px 25px rgba(0,0,0,0.12);
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.12);
 }
 
 .home-caption-star {
-  color: #B99A5B;
+  color: var(--havenly-gold);
 }
 
-/* Services */
+/* =========================================
+   HOMEPAGE SERVICES
+   ========================================= */
 
 .home-services {
   padding: 75px 5%;
-  background: #FFFCF7;
+  background: #fffcf7;
 }
 
 .home-section-heading {
@@ -538,14 +525,14 @@
 }
 
 .home-section-heading h2 {
-  color: #17334C;
+  color: var(--havenly-navy);
   font-family: Georgia, serif;
   font-size: clamp(29px, 3vw, 40px);
   margin: 12px 0;
 }
 
 .home-section-heading p {
-  color: #66717A;
+  color: #66717a;
   font-size: 15px;
 }
 
@@ -565,8 +552,8 @@
   min-height: 255px;
   padding: 170px 22px 22px;
   border-radius: 16px;
-  background: #F7F4ED;
-  border: 1px solid #E9DFC9;
+  background: var(--havenly-ivory);
+  border: 1px solid var(--havenly-gold-light);
   text-decoration: none;
   overflow: hidden;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -607,7 +594,7 @@
 
 .home-service-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 12px 30px rgba(23,51,76,0.12);
+  box-shadow: 0 12px 30px rgba(23, 51, 76, 0.12);
 }
 
 .home-service-icon {
@@ -619,28 +606,28 @@
   height: 48px;
   display: grid;
   place-items: center;
-  border: 3px solid #FFFCF7;
+  border: 3px solid #fffcf7;
   border-radius: 50%;
-  background: #17334C;
+  background: var(--havenly-navy);
   color: white;
   font-size: 21px;
 }
 
 .home-service-card h3 {
-  color: #17334C;
+  color: var(--havenly-navy);
   font-family: Georgia, serif;
   font-size: 21px;
   margin: 10px 0 5px;
 }
 
 .home-service-card p {
-  color: #66717A;
+  color: #66717a;
   font-size: 14px;
   margin: 0 0 14px;
 }
 
 .home-service-arrow {
-  color: #9A773D;
+  color: #9a773d;
   font-weight: 700;
   font-size: 13px;
   margin-top: auto;
@@ -648,16 +635,18 @@
 
 .home-coming-soon {
   text-align: center;
-  color: #7B858C;
+  color: #7b858c;
   font-size: 13px;
   margin-top: 30px;
 }
 
-/* How it works */
+/* =========================================
+   HOMEPAGE HOW IT WORKS
+   ========================================= */
 
 .home-how {
   padding: 70px 7%;
-  background: #F3EBDD;
+  background: #f3ebdd;
 }
 
 .home-steps {
@@ -670,7 +659,7 @@
 
 .home-steps article {
   padding: 10px 25px;
-  border-right: 1px solid #D8C5A2;
+  border-right: 1px solid #d8c5a2;
 }
 
 .home-steps article:last-child {
@@ -679,7 +668,7 @@
 
 .home-steps article > span {
   display: inline-block;
-  color: #B99A5B;
+  color: var(--havenly-gold);
   font-family: Georgia, serif;
   font-size: 30px;
   font-weight: bold;
@@ -687,19 +676,21 @@
 }
 
 .home-steps h3 {
-  color: #17334C;
+  color: var(--havenly-navy);
   font-family: Georgia, serif;
   font-size: 21px;
   margin: 0 0 9px;
 }
 
 .home-steps p {
-  color: #66717A;
+  color: #66717a;
   line-height: 1.6;
   font-size: 14px;
 }
 
-/* Professional section */
+/* =========================================
+   HOMEPAGE PROFESSIONALS
+   ========================================= */
 
 .home-professionals {
   display: flex;
@@ -707,7 +698,7 @@
   justify-content: space-between;
   gap: 30px;
   padding: 75px 10%;
-  background: #FFFCF7;
+  background: #fffcf7;
   overflow: hidden;
 }
 
@@ -716,14 +707,14 @@
 }
 
 .home-professionals h2 {
-  color: #17334C;
+  color: var(--havenly-navy);
   font-family: Georgia, serif;
   font-size: clamp(30px, 4vw, 44px);
   margin: 14px 0;
 }
 
 .home-professionals p {
-  color: #66717A;
+  color: #66717a;
   line-height: 1.7;
   max-width: 570px;
 }
@@ -733,28 +724,30 @@
   margin-top: 18px;
   padding: 15px 24px;
   border-radius: 30px;
-  background: #17334C;
+  background: var(--havenly-navy);
   color: white;
   text-decoration: none;
   font-weight: 700;
 }
 
 .home-professional-link:hover {
-  background: #102638;
+  background: var(--havenly-navy-dark);
 }
 
 .home-professional-decoration {
-  color: #E9DFC9;
+  color: var(--havenly-gold-light);
   font-family: Georgia, serif;
   font-size: 150px;
   font-weight: bold;
 }
 
-/* Footer */
+/* =========================================
+   HOMEPAGE FOOTER
+   ========================================= */
 
 .home-footer {
   padding: 45px 7% 25px;
-  background: #102638;
+  background: var(--havenly-navy-dark);
   color: white;
   text-align: center;
 }
@@ -762,6 +755,7 @@
 .home-footer .havenly-logo {
   justify-content: center;
   margin-bottom: 18px;
+  color: white;
 }
 
 .home-footer .havenly-logo-name {
@@ -769,7 +763,7 @@
 }
 
 .home-footer p {
-  color: #E9DFC9;
+  color: var(--havenly-gold-light);
   font-size: 14px;
 }
 
@@ -788,18 +782,40 @@
 }
 
 .home-footer > div a:hover {
-  color: #B99A5B;
+  color: var(--havenly-gold);
 }
 
 .home-footer small {
   display: block;
-  color: #B9C2C9;
+  color: #b9c2c9;
   font-size: 12px;
-  border-top: 1px solid rgba(255,255,255,0.15);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
   padding-top: 20px;
 }
 
-/* Mobile layout */
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 850px) {
+  .havenly-main {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding-top: 45px;
+  }
+
+  .havenly-intro {
+    padding: 0;
+  }
+
+  .havenly-intro h1 {
+    font-size: 42px;
+  }
+
+  .havenly-benefits {
+    gap: 18px;
+  }
+}
 
 @media (max-width: 800px) {
   .home-nav {
@@ -834,7 +850,7 @@
 
   .home-steps article {
     border-right: none;
-    border-bottom: 1px solid #D8C5A2;
+    border-bottom: 1px solid #d8c5a2;
     padding: 15px 5px;
   }
 
@@ -844,6 +860,37 @@
 
   .home-professional-decoration {
     display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .havenly-header-inner {
+    padding: 15px 18px;
+  }
+
+  .havenly-logo-name {
+    font-size: 25px;
+  }
+
+  .havenly-header-link {
+    font-size: 12px;
+  }
+
+  .havenly-main {
+    padding: 35px 16px 50px;
+  }
+
+  .havenly-intro h1 {
+    font-size: 37px;
+  }
+
+  .havenly-form-card {
+    padding: 24px 19px;
+    border-radius: 15px;
+  }
+
+  .havenly-form-heading h2 {
+    font-size: 26px;
   }
 }
 
@@ -874,10 +921,5 @@
   .home-services,
   .home-how {
     padding: 55px 6%;
-  }
-}
-
-  .havenly-form-heading h2 {
-    font-size: 26px;
   }
 }
