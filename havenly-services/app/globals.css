@@ -1,6 +1,10 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap');
 
+/* =========================================
+   HAVENLY GLOBAL STYLES
+========================================= */
+
 :root {
   --navy: #17334C;
   --dark-navy: #102638;
@@ -37,7 +41,9 @@ textarea {
   font: inherit;
 }
 
-/* AUTHENTICATION */
+/* =========================================
+   AUTHENTICATION
+========================================= */
 
 .havenly-auth-page {
   min-height: 100vh;
@@ -145,7 +151,9 @@ textarea {
   font-weight: 600;
 }
 
-/* BOOKING FORM */
+/* =========================================
+   BOOKING FORM
+========================================= */
 
 .booking-card {
   max-width: 560px;
@@ -174,7 +182,9 @@ textarea {
   text-align: center;
 }
 
-/* DASHBOARD */
+/* =========================================
+   CUSTOMER DASHBOARD
+========================================= */
 
 .havenly-dashboard {
   min-height: 100vh;
@@ -388,11 +398,7 @@ textarea {
   text-transform: capitalize;
 }
 
-.dashboard-status.approved {
-  background: #E5F2E9;
-  color: #287342;
-}
-
+.dashboard-status.approved,
 .dashboard-status.completed {
   background: #E5F2E9;
   color: #287342;
@@ -432,7 +438,9 @@ textarea {
   color: var(--navy);
 }
 
-/* ADMIN DASHBOARD */
+/* =========================================
+   ADMIN DASHBOARD
+========================================= */
 
 .admin-actions {
   display: flex;
@@ -468,62 +476,9 @@ textarea {
   opacity: 0.85;
 }
 
-/* MOBILE */
-
-@media (max-width: 768px) {
-  .havenly-dashboard {
-    padding: 0 5%;
-  }
-
-  .dashboard-header {
-    flex-wrap: wrap;
-    padding: 15px 0;
-    gap: 15px;
-  }
-
-  .dashboard-header nav {
-    gap: 13px;
-  }
-
-  .dashboard-header nav a,
-  .dashboard-header nav button {
-    font-size: 12px;
-  }
-
-  .dashboard-welcome {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 40px 0;
-  }
-
-  .dashboard-services {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .dashboard-section-heading h2 {
-    font-size: 24px;
-  }
-
-  .dashboard-footer {
-    flex-direction: column;
-  }
-
-  .havenly-auth-card {
-    padding: 28px 22px;
-  }
-}
-
-@media (max-width: 420px) {
-  .dashboard-services {
-    grid-template-columns: 1fr;
-  }
-
-  .dashboard-booking-main {
-    flex-direction: column;
-  }
-}
-
-/* HAVENLY ADMIN DASHBOARD - PREMIUM DESIGN */
+/* =========================================
+   PREMIUM ADMIN DASHBOARD
+========================================= */
 
 .havenly-dashboard {
   background: #F7F4ED;
@@ -686,24 +641,9 @@ textarea {
   cursor: not-allowed;
 }
 
-@media (max-width: 650px) {
-  .admin-stats {
-    grid-template-columns: 1fr;
-  }
-
-  .admin-application-top {
-    flex-direction: column;
-  }
-
-  .admin-actions {
-    flex-direction: column;
-  }
-
-  .admin-actions button {
-    width: 100%;
-  }
-
-/* HAVENLY PROFESSIONAL SIGNUP */
+/* =========================================
+   PROFESSIONAL SIGNUP
+========================================= */
 
 .professional-signup-wrapper {
   width: 100%;
@@ -875,27 +815,8 @@ textarea {
   margin: 0 auto 25px;
 }
 
-@media (max-width: 600px) {
-  .professional-signup-wrapper {
-    padding: 20px 14px 40px;
-  }
-
-  .professional-signup-card {
-    padding: 25px 20px;
-  }
-
-  .professional-signup-card h1 {
-    font-size: 29px;
-  }
-}
-
-  .admin-dashboard-hero {
-    padding: 35px 25px;
-  }
-}
-
 /* =========================================
-   HAVENLY PREMIUM PROFESSIONAL REGISTRATION
+   PREMIUM PROFESSIONAL REGISTRATION
 ========================================= */
 
 .havenly-professional-page {
@@ -905,7 +826,7 @@ textarea {
 }
 
 .professional-topbar {
-  height: 82px;
+  min-height: 82px;
   padding: 0 7%;
   display: flex;
   align-items: center;
@@ -1245,78 +1166,9 @@ textarea {
   font-size: 11px;
 }
 
-/* TABLET */
-
-@media (max-width: 1000px) {
-  .professional-layout {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-
-  .professional-side-panel {
-    min-height: auto;
-  }
-
-  .professional-side-footer {
-    margin-top: 35px;
-  }
-}
-
-/* MOBILE */
-
-@media (max-width: 600px) {
-  .professional-topbar {
-    height: 70px;
-    padding: 0 18px;
-  }
-
-  .professional-brand {
-    font-size: 25px;
-  }
-
-  .professional-top-login {
-    font-size: 11px;
-  }
-
-  .professional-layout {
-    padding: 25px 14px;
-    gap: 20px;
-  }
-
-  .professional-side-panel {
-    padding: 32px 25px;
-  }
-
-  .professional-side-panel h1 {
-    font-size: 34px;
-    margin-top: 25px;
-  }
-
-  .professional-form-panel {
-    padding: 27px 20px;
-  }
-
-  .professional-form-heading h2 {
-    font-size: 30px;
-  }
-
-  .professional-fields-grid {
-    grid-template-columns: 1fr;
-    gap: 17px;
-  }
-
-  .professional-field-full {
-    grid-column: auto;
-  }
-
-  .professional-page-footer {
-    padding: 15px 20px 25px;
-    flex-direction: column;
-    text-align: center;
-  }
-}
-
-/* PROFESSIONAL DASHBOARD */
+/* =========================================
+   PROFESSIONAL DASHBOARD
+========================================= */
 
 .professional-dashboard-page {
   min-height: 100vh;
@@ -1628,6 +1480,622 @@ textarea {
   font-size: 30px;
 }
 
+/* =========================================
+   ADMIN BOOKING ASSIGNMENT
+========================================= */
+
+.admin-assignment-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #e9e3d8;
+}
+
+.admin-assignment-controls label {
+  color: #17334c;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.admin-assignment-controls select {
+  width: 100%;
+  max-width: 430px;
+  padding: 13px 14px;
+  border: 1px solid #d8d0c2;
+  border-radius: 7px;
+  background: #fff;
+  color: #17334c;
+  font-size: 14px;
+}
+
+.admin-assignment-controls select:focus {
+  outline: 2px solid #b99a5b;
+  border-color: #b99a5b;
+}
+
+.admin-assignment-controls select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-assignment-controls span {
+  color: #9b875e;
+  font-size: 12px;
+}
+
+/* =========================================
+   HAVENLY HOMEPAGE
+========================================= */
+
+.havenly-page {
+  min-height: 100vh;
+  background: #F7F4ED;
+  color: #17334C;
+  overflow: hidden;
+}
+
+.havenly-header {
+  background: #FFFFFF;
+  border-bottom: 1px solid #E9DFC9;
+}
+
+.havenly-header-inner {
+  max-width: 1440px;
+  min-height: 85px;
+  margin: 0 auto;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.havenly-header .havenly-logo {
+  margin: 0;
+  font-size: 29px;
+}
+
+.havenly-logo-mark {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #17334C;
+  color: #B99A5B;
+}
+
+.havenly-logo-name {
+  color: #17334C;
+}
+
+.home-nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.home-nav a {
+  color: #526575;
+  font-size: 13px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.home-nav a:hover {
+  color: #B99A5B;
+}
+
+.home-nav .home-nav-cta {
+  padding: 13px 21px;
+  background: #17334C;
+  color: #FFFFFF;
+  border-radius: 6px;
+}
+
+.home-nav .home-nav-cta:hover {
+  background: #102638;
+  color: #FFFFFF;
+}
+
+/* HOMEPAGE HERO */
+
+.home-hero {
+  max-width: 1440px;
+  min-height: 610px;
+  margin: 0 auto;
+  padding: 75px 7%;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.home-hero-content {
+  max-width: 620px;
+}
+
+.havenly-eyebrow {
+  display: inline-block;
+  color: #A18448;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+.home-hero h1 {
+  margin: 0;
+  color: #17334C;
+  font-family: Georgia, serif;
+  font-size: clamp(43px, 5.3vw, 68px);
+  font-weight: normal;
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+}
+
+.home-hero-content > p {
+  max-width: 490px;
+  margin: 24px 0 30px;
+  color: #697783;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.home-primary,
+.home-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 14px 24px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.home-primary {
+  background: #17334C;
+  color: #FFFFFF;
+}
+
+.home-primary:hover {
+  background: #102638;
+  transform: translateY(-2px);
+}
+
+.home-secondary {
+  border: 1px solid #D7C8A8;
+  color: #17334C;
+  background: transparent;
+}
+
+.home-secondary:hover {
+  background: #E9DFC9;
+}
+
+.home-location {
+  display: block;
+  margin-top: 28px;
+  color: #8A969E;
+  font-size: 12px;
+}
+
+/* HOMEPAGE HERO ILLUSTRATION */
+
+.home-hero-art {
+  min-height: 430px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-art-card {
+  width: 100%;
+  max-width: 480px;
+  height: 390px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 220px 220px 15px 15px;
+  background: #E9DFC9;
+}
+
+.home-art-sun {
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  top: 45px;
+  right: 55px;
+  border-radius: 50%;
+  background: #D9C28F;
+}
+
+.home-art-window {
+  position: absolute;
+  top: 65px;
+  left: 55px;
+  width: 135px;
+  height: 165px;
+  border: 8px solid #FFFFFF;
+  border-bottom: none;
+  border-radius: 75px 75px 0 0;
+  background: #C8D5D4;
+}
+
+.home-art-window::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 5px;
+  background: #FFFFFF;
+}
+
+.home-art-window::after {
+  content: "";
+  position: absolute;
+  top: 55%;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: #FFFFFF;
+}
+
+.home-art-sofa {
+  position: absolute;
+  width: 245px;
+  height: 105px;
+  bottom: 75px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 22px 22px 10px 10px;
+  background: #B99A5B;
+}
+
+.home-art-sofa::before {
+  content: "";
+  position: absolute;
+  width: 275px;
+  height: 55px;
+  left: -15px;
+  bottom: -20px;
+  border-radius: 10px;
+  background: #17334C;
+}
+
+.home-art-sofa::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 55px;
+  top: 0;
+  border-bottom: 3px solid rgba(255,255,255,0.2);
+}
+
+.home-art-table {
+  position: absolute;
+  width: 105px;
+  height: 14px;
+  bottom: 45px;
+  right: 35px;
+  border-radius: 50%;
+  background: #17334C;
+}
+
+.home-art-table::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 45px;
+  top: 10px;
+  left: 50%;
+  background: #17334C;
+}
+
+.home-art-plant {
+  position: absolute;
+  width: 55px;
+  height: 65px;
+  bottom: 90px;
+  left: 35px;
+  border-radius: 0 0 12px 12px;
+  background: #B99A5B;
+}
+
+.home-art-plant::before {
+  content: "♣";
+  position: absolute;
+  bottom: 55px;
+  left: 3px;
+  color: #54745C;
+  font-size: 65px;
+}
+
+.home-art-caption {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 20px;
+  white-space: nowrap;
+  background: #FFFFFF;
+  border-radius: 30px;
+  color: #17334C;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 5px 20px rgba(16,38,56,0.1);
+}
+
+.home-caption-star {
+  color: #B99A5B;
+  margin-right: 6px;
+}
+
+/* HOMEPAGE SERVICES */
+
+.home-services {
+  padding: 85px 7%;
+  background: #FFFFFF;
+}
+
+.home-section-heading {
+  max-width: 650px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.home-section-heading h2 {
+  margin: 10px 0 15px;
+  color: #17334C;
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 4vw, 43px);
+  font-weight: normal;
+}
+
+.home-section-heading p {
+  color: #78848D;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.home-service-grid {
+  max-width: 1150px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.home-service-card {
+  min-height: 175px;
+  padding: 27px;
+  position: relative;
+  background: #F9F7F2;
+  border: 1px solid #EEE8DC;
+  border-radius: 10px;
+  transition: all 0.25s ease;
+}
+
+.home-service-card:hover {
+  transform: translateY(-5px);
+  border-color: #B99A5B;
+  box-shadow: 0 12px 30px rgba(16,38,56,0.07);
+}
+
+.home-service-icon {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 18px;
+  background: #E9DFC9;
+  border-radius: 9px;
+  color: #17334C;
+  font-size: 21px;
+}
+
+.home-service-card h3 {
+  margin: 0 0 8px;
+  color: #17334C;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-weight: normal;
+}
+
+.home-service-card p {
+  margin: 0;
+  color: #84909A;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.home-service-arrow {
+  position: absolute;
+  right: 25px;
+  bottom: 25px;
+  color: #B99A5B;
+  font-size: 20px;
+}
+
+.home-coming-soon {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #EEE9DE;
+  color: #8A713B;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* HOMEPAGE HOW IT WORKS */
+
+.home-how {
+  padding: 85px 7%;
+  background: #F7F4ED;
+}
+
+.home-steps {
+  max-width: 1050px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 35px;
+}
+
+.home-step {
+  text-align: center;
+}
+
+.home-step-number {
+  width: 55px;
+  height: 55px;
+  margin: 0 auto 20px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #B99A5B;
+  border-radius: 50%;
+  color: #A18448;
+  font-family: Georgia, serif;
+  font-size: 20px;
+}
+
+.home-step h3 {
+  color: #17334C;
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: normal;
+}
+
+.home-step p {
+  color: #78848D;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* HOMEPAGE PROFESSIONALS */
+
+.home-professionals {
+  position: relative;
+  padding: 75px 7%;
+  background: #17334C;
+  color: #FFFFFF;
+  text-align: center;
+}
+
+.home-professionals .home-section-heading h2 {
+  color: #FFFFFF;
+}
+
+.home-professionals .home-section-heading p {
+  color: #D5DEE5;
+}
+
+.home-professional-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 25px;
+  border-radius: 6px;
+  background: #B99A5B;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 0.2s ease;
+}
+
+.home-professional-link:hover {
+  background: #A18448;
+}
+
+.home-professional-decoration {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  right: -70px;
+  bottom: -90px;
+  border: 1px solid rgba(233,223,201,0.2);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* HOMEPAGE FOOTER */
+
+.home-footer {
+  padding: 35px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #102638;
+  color: #D5DEE5;
+  font-size: 12px;
+}
+
+.home-footer .havenly-logo {
+  margin: 0;
+  color: #FFFFFF;
+  font-size: 23px;
+}
+
+.home-footer .havenly-logo-name {
+  color: #FFFFFF;
+}
+
+.home-footer p {
+  margin: 0;
+  color: #AEBBC4;
+}
+
+/* =========================================
+   TABLET RESPONSIVE STYLES
+========================================= */
+
+@media (max-width: 1000px) {
+  .professional-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .professional-side-panel {
+    min-height: auto;
+  }
+
+  .professional-side-footer {
+    margin-top: 35px;
+  }
+}
+
+@media (max-width: 900px) {
+  .home-hero {
+    grid-template-columns: 1fr 0.85fr;
+    gap: 25px;
+    padding: 60px 5%;
+  }
+
+  .home-art-card {
+    height: 340px;
+  }
+
+  .home-service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 800px) {
   .professional-profile-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -1637,6 +2105,215 @@ textarea {
     padding: 32px;
   }
 }
+
+/* =========================================
+   GENERAL MOBILE RESPONSIVE STYLES
+========================================= */
+
+@media (max-width: 768px) {
+  .havenly-dashboard {
+    padding: 0 5%;
+  }
+
+  .dashboard-header {
+    flex-wrap: wrap;
+    padding: 15px 0;
+    gap: 15px;
+  }
+
+  .dashboard-header nav {
+    gap: 13px;
+  }
+
+  .dashboard-header nav a,
+  .dashboard-header nav button {
+    font-size: 12px;
+  }
+
+  .dashboard-welcome {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 40px 0;
+  }
+
+  .dashboard-services {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dashboard-section-heading h2 {
+    font-size: 24px;
+  }
+
+  .dashboard-footer {
+    flex-direction: column;
+  }
+
+  .havenly-auth-card {
+    padding: 28px 22px;
+  }
+}
+
+/* =========================================
+   ADMIN AND PROFESSIONAL MOBILE STYLES
+========================================= */
+
+@media (max-width: 650px) {
+  .admin-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-application-top {
+    flex-direction: column;
+  }
+
+  .admin-actions {
+    flex-direction: column;
+  }
+
+  .admin-actions button {
+    width: 100%;
+  }
+
+  .admin-dashboard-hero {
+    padding: 35px 25px;
+  }
+
+  .professional-signup-wrapper {
+    padding: 20px 14px 40px;
+  }
+
+  .professional-signup-card {
+    padding: 25px 20px;
+  }
+
+  .professional-signup-card h1 {
+    font-size: 29px;
+  }
+
+  .home-hero {
+    grid-template-columns: 1fr;
+    padding: 55px 6% 45px;
+    gap: 30px;
+  }
+
+  .home-hero h1 {
+    font-size: clamp(42px, 11vw, 55px);
+  }
+
+  .home-hero-content > p {
+    font-size: 14px;
+  }
+
+  .home-hero-art {
+    min-height: 340px;
+  }
+
+  .home-art-card {
+    max-width: 390px;
+    height: 310px;
+  }
+
+  .home-art-window {
+    left: 35px;
+  }
+
+  .home-art-sofa {
+    width: 205px;
+  }
+
+  .home-art-sofa::before {
+    width: 230px;
+  }
+
+  .home-services,
+  .home-how {
+    padding: 60px 6%;
+  }
+
+  .home-service-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .home-service-card {
+    min-height: 155px;
+  }
+
+  .home-steps {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .home-professionals {
+    padding: 60px 6%;
+  }
+
+  .home-footer {
+    flex-direction: column;
+    text-align: center;
+    padding: 30px 6%;
+  }
+}
+
+/* =========================================
+   PROFESSIONAL REGISTRATION MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .professional-topbar {
+    height: 70px;
+    padding: 0 18px;
+  }
+
+  .professional-brand {
+    font-size: 25px;
+  }
+
+  .professional-top-login {
+    font-size: 11px;
+  }
+
+  .professional-layout {
+    padding: 25px 14px;
+    gap: 20px;
+  }
+
+  .professional-side-panel {
+    padding: 32px 25px;
+  }
+
+  .professional-side-panel h1 {
+    font-size: 34px;
+    margin-top: 25px;
+  }
+
+  .professional-form-panel {
+    padding: 27px 20px;
+  }
+
+  .professional-form-heading h2 {
+    font-size: 30px;
+  }
+
+  .professional-fields-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .professional-field-full {
+    grid-column: auto;
+  }
+
+  .professional-page-footer {
+    padding: 15px 20px 25px;
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* =========================================
+   PROFESSIONAL DASHBOARD MOBILE
+========================================= */
 
 @media (max-width: 550px) {
   .professional-topbar {
@@ -1692,46 +2369,32 @@ textarea {
   }
 }
 
-/* ADMIN BOOKING ASSIGNMENT */
+/* =========================================
+   SMALL MOBILE SCREENS
+========================================= */
 
-.admin-assignment-controls {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-  margin-top: 20px;
-  padding-top: 18px;
-  border-top: 1px solid #e9e3d8;
+@media (max-width: 420px) {
+  .dashboard-services {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-booking-main {
+    flex-direction: column;
+  }
 }
 
-.admin-assignment-controls label {
-  color: #17334c;
-  font-size: 13px;
-  font-weight: 700;
-}
+@media (max-width: 380px) {
+  .home-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
 
-.admin-assignment-controls select {
-  width: 100%;
-  max-width: 430px;
-  padding: 13px 14px;
-  border: 1px solid #d8d0c2;
-  border-radius: 7px;
-  background: #fff;
-  color: #17334c;
-  font-size: 14px;
-}
+  .home-primary,
+  .home-secondary {
+    width: 100%;
+  }
 
-.admin-assignment-controls select:focus {
-  outline: 2px solid #b99a5b;
-  border-color: #b99a5b;
-}
-
-.admin-assignment-controls select:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.admin-assignment-controls span {
-  color: #9b875e;
-  font-size: 12px;
+  .home-art-card {
+    height: 280px;
+  }
 }
