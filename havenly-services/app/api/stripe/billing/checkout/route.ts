@@ -1,0 +1,81 @@
+import { NextResponse } from "next/server";
+import { requireUser } from "@/lib/payments/auth";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { getStripe, HAVENLY_MONTHLY_PRICE_PENCE, HAVENLY_SETUP_FEE_PENCE } from "@/lib/stripe/server";
+
+export const runtime = "nodejs";
+
+export async function POST() {
+  try {
+    const user = await requireUser();
+    const db = createAdminClient();
+    const [{ data: profile }, { data: application }, { data: existing }] = await Promise.all([
+      db.from("profiles").select("role, full_name").eq("id", user.id).maybeSingle(),
+      db.from("professional_applications").select("status").eq("user_id", user.id).maybeSingle(),
+      db.from("professional_subscriptions").select("stripe_customer_id, status").eq("professional_id", user.id).maybeSingle(),
+    ]);
+
+    if (profile?.role !== "professional" || application?.status !== "approved") {
+      return NextResponse.json({ error: "Only approved professionals can purchase a Havenly plan." }, { status: 403 });
+    }
+    if (existing?.status === "active" || existing?.status === "trialing") {
+      return NextResponse.json({ error: "Your Havenly subscription is already active." }, { status: 409 });
+    }
+
+    const stripe = getStripe();
+    let customerId = existing?.stripe_customer_id;
+    if (!customerId) {
+      const customer = await stripe.customers.create({
+        email: user.email,
+        name: profile?.full_name || undefined,
+        metadata: { havenly_user_id: user.id },
+      });
+      customerId = customer.id;
+    }
+
+    const origin = process.env.NEXT_PUBLIC_APP_URL;
+    if (!origin) throw new Error("NEXT_PUBLIC_APP_URL is not configured.");
+
+    const session = await stripe.checkout.sessions.create({
+      mode: "subscription",
+      customer: customerId,
+      line_items: [
+        {
+          price_data: {
+            currency: "gbp",
+            unit_amount: HAVENLY_MONTHLY_PRICE_PENCE,
+            recurring: { interval: "month" },
+            product_data: { name: "Havenly Professional Membership" },
+          },
+          quantity: 1,
+        },
+        {
+          price_data: {
+            currency: "gbp",
+            unit_amount: HAVENLY_SETUP_FEE_PENCE,
+            product_data: { name: "Havenly Professional Setup Fee" },
+          },
+          quantity: 1,
+        },
+      ],
+      success_url: `${origin}/professional-dashboard?subscription=success`,
+      cancel_url: `${origin}/professional-dashboard?subscription=cancelled`,
+      metadata: { havenly_user_id: user.id, plan: "professional_monthly" },
+      subscription_data: { metadata: { havenly_user_id: user.id, plan: "professional_monthly" } },
+    });
+
+    await db.from("professional_subscriptions").upsert({
+      professional_id: user.id,
+      stripe_customer_id: customerId,
+      status: "checkout_pending",
+      plan_code: "professional_monthly",
+      monthly_amount: HAVENLY_MONTHLY_PRICE_PENCE,
+      currency: "gbp",
+    }, { onConflict: "professional_id" });
+
+    return NextResponse.json({ url: session.url });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Unable to start subscription checkout.";
+    return NextResponse.json({ error: message }, { status: message === "UNAUTHORIZED" ? 401 : 500 });
+  }
+}
