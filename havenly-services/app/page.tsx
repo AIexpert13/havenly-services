@@ -76,7 +76,7 @@ export default async function Home() {
           <span className="havenly-eyebrow">HOME SERVICES, CONSIDERED</span>
           <h1>Make yourself at home. We’ll take care of the rest.</h1>
           <p>
-            From everyday upkeep to the finishing touches, find trusted help
+            From everyday upkeep to the finishing touches, find local professionals
             for the home you love.
           </p>
           <div className="home-hero-actions">
