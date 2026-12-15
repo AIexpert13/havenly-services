@@ -14,7 +14,8 @@ export async function POST() {
       db.from("profiles").select("role, full_name").eq("id", user.id).maybeSingle(),
       db.from("professional_applications").select("status").eq("user_id", user.id).maybeSingle(),
       db.from("professional_subscriptions").select("stripe_customer_id, status").eq("professional_id", user.id).maybeSingle(),
-      db.from("professional_setup_payments").select("status").eq("professional_id", user.id).maybeSingle(),\n      db.from("havenly_pricing_settings").select("setup_fee_pence, monthly_subscription_pence").eq("id", true).maybeSingle(),
+      db.from("professional_setup_payments").select("status").eq("professional_id", user.id).maybeSingle(),
+      db.from("havenly_pricing_settings").select("setup_fee_pence, monthly_subscription_pence").eq("id", true).maybeSingle(),
     ]);
 
     if (profile?.role !== "professional" || application?.status !== "approved") {
@@ -24,7 +25,9 @@ export async function POST() {
       return NextResponse.json({ error: "Your Havenly subscription is already active." }, { status: 409 });
     }
 
-    const includeSetupFee = setupPayment?.status !== "paid";\n    const monthlyPricePence = pricing?.monthly_subscription_pence ?? 1999;\n    const setupFeePence = pricing?.setup_fee_pence ?? 4900;
+    const includeSetupFee = setupPayment?.status !== "paid";
+    const monthlyPricePence = pricing?.monthly_subscription_pence ?? 1999;
+    const setupFeePence = pricing?.setup_fee_pence ?? 4900;
     const stripe = getStripe();
     let customerId = existing?.stripe_customer_id;
     if (!customerId) {
