@@ -15,6 +15,16 @@ const services = [
   "Gardening",
 ];
 
+type MatchingProfessional = {
+  id: string;
+  full_name: string;
+  trade: string;
+  services: string[];
+  postcode: string;
+  experience: string | null;
+  availability: Record<string, { start: string; end: string }>;
+};
+
 export default function BookServicePage() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
@@ -25,6 +35,11 @@ export default function BookServicePage() {
   const [address, setAddress] = useState("");
   const [description, setDescription] = useState("");
   const [preferredDate, setPreferredDate] = useState("");
+  const [preferredTime, setPreferredTime] = useState("");
+  const [professionals, setProfessionals] = useState<MatchingProfessional[]>([]);
+  const [selectedProfessionalId, setSelectedProfessionalId] = useState("");
+  const [searchingProfessionals, setSearchingProfessionals] = useState(false);
+  const [professionalSearchError, setProfessionalSearchError] = useState("");
   const [paymentMethod, setPaymentMethod] = useState("cash");
 
   useEffect(() => {
@@ -50,9 +65,45 @@ export default function BookServicePage() {
     checkUser();
   }, [router]);
 
+
+  useEffect(() => {
+    setSelectedProfessionalId("");
+    setProfessionals([]);
+    setProfessionalSearchError("");
+
+    if (!service || !preferredDate || !preferredTime) return;
+
+    let active = true;
+    setSearchingProfessionals(true);
+
+    async function findProfessionals() {
+      const supabase = createClient();
+      const { data, error: searchError } = await supabase.rpc(
+        "find_available_professionals",
+        { p_service: service, p_date: preferredDate, p_time: preferredTime }
+      );
+
+      if (!active) return;
+      if (searchError) {
+        setProfessionalSearchError("We couldn't check professional availability. Please try again.");
+        setProfessionals([]);
+      } else {
+        setProfessionals((data || []) as MatchingProfessional[]);
+      }
+      setSearchingProfessionals(false);
+    }
+
+    findProfessionals();
+    return () => { active = false; };
+  }, [service, preferredDate, preferredTime]);
+
   async function handleBooking(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setError("");
+    if (professionals.length > 0 && !selectedProfessionalId) {
+      setError("Please choose one of the available professionals before submitting.");
+      return;
+    }
     setLoading(true);
 
     const supabase = createClient();
@@ -75,6 +126,8 @@ export default function BookServicePage() {
         postcode: postcode.trim(),
         description: description.trim(),
         preferred_date: preferredDate,
+        preferred_time: preferredTime || null,
+        professional_id: selectedProfessionalId || null,
         payment_method: paymentMethod,
         status: "requested",
       });
@@ -160,6 +213,48 @@ export default function BookServicePage() {
             required
           />
 
+          <label>Preferred start time</label>
+          <input
+            type="time"
+            value={preferredTime}
+            onChange={(e) => setPreferredTime(e.target.value)}
+            required
+          />
+
+          <section className="booking-professional-matches" aria-live="polite">
+            <h2>Available professionals</h2>
+            <p>We only show approved professionals who provide {service} and have listed availability for your selected day and time.</p>
+            {!preferredDate || !preferredTime ? (
+              <p className="booking-match-hint">Choose your preferred date and time to see matching professionals.</p>
+            ) : searchingProfessionals ? (
+              <p className="booking-match-hint">Checking professional availability...</p>
+            ) : professionalSearchError ? (
+              <p className="havenly-auth-error">{professionalSearchError}</p>
+            ) : professionals.length === 0 ? (
+              <p className="booking-match-hint">No approved {service.toLowerCase()} professionals have listed availability at this time. You can still submit your request and Havenly can follow up with you.</p>
+            ) : (
+              <div className="booking-professional-list">
+                {professionals.map((professional) => (
+                  <button
+                    type="button"
+                    key={professional.id}
+                    className={"booking-professional-card" + (selectedProfessionalId === professional.id ? " is-selected" : "")}
+                    aria-pressed={selectedProfessionalId === professional.id}
+                    onClick={() => setSelectedProfessionalId(professional.id)}
+                  >
+                    <span className="booking-professional-avatar">{professional.full_name.trim().charAt(0).toUpperCase()}</span>
+                    <span className="booking-professional-details">
+                      <strong>{professional.full_name}</strong>
+                      <small>{professional.services?.length ? professional.services.join(" · ") : professional.trade}</small>
+                      <small>{professional.postcode} · {professional.experience || "Experience not listed"}</small>
+                    </span>
+                    <span className="booking-professional-choice">{selectedProfessionalId === professional.id ? "Selected ✓" : "Select"}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </section>
+
           <label>Payment method</label>
           <select
             value={paymentMethod}
@@ -185,7 +280,7 @@ export default function BookServicePage() {
         </form>
 
         <p className="booking-footer">
-          Your booking will be submitted with requested status.
+          Your booking will be submitted as a request. If you select a professional, Havenly will include that preference with your booking.
         </p>
       </div>
     </main>
