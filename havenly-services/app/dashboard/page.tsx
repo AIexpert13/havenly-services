@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import AppointmentManager from "@/components/AppointmentManager";
 
 type Booking = {
   id: string;
@@ -151,62 +152,7 @@ export default function DashboardPage() {
         </div>
       </section>
 
-      <section className="dashboard-section" id="my-bookings">
-        <div className="dashboard-section-heading">
-          <div>
-            <span className="dashboard-eyebrow">YOUR ACTIVITY</span>
-            <h2>My bookings</h2>
-          </div>
-
-          <span className="dashboard-booking-count">
-            {bookings.length} {bookings.length === 1 ? "booking" : "bookings"}
-          </span>
-        </div>
-
-        {loading ? (
-          <div className="dashboard-empty">Loading your bookings...</div>
-        ) : error ? (
-          <div className="dashboard-empty">{error}</div>
-        ) : bookings.length === 0 ? (
-          <div className="dashboard-empty">
-            <span>🏡</span>
-            <h3>Your home journey starts here.</h3>
-            <p>You haven't made any bookings yet.</p>
-            <Link href="/book-service" className="dashboard-book-button">
-              Book your first service
-            </Link>
-          </div>
-        ) : (
-          <div className="dashboard-bookings">
-            {bookings.map((booking) => (
-              <article className="dashboard-booking-card" key={booking.id}>
-                <div className="dashboard-booking-main">
-                  <div>
-                    <h3>{booking.service}</h3>
-                    <p>{booking.postcode}</p>
-                    {booking.description && (
-                      <p>{booking.description}</p>
-                    )}
-                  </div>
-
-                  <span
-                    className={`dashboard-status ${statusClass(booking.status)}`}
-                  >
-                    {booking.status}
-                  </span>
-                </div>
-
-                <div className="dashboard-booking-details">
-                  <span>📅 {formatDate(booking.preferred_date)}</span>
-                  <span>
-                    💳 {booking.payment_method || "Not specified"}
-                  </span>
-                </div>
-              </article>
-            ))}
-          </div>
-        )}
-      </section>
+      <AppointmentManager role="customer" />
 
       <footer className="dashboard-footer">
         <Link href="/">havenly.</Link>
