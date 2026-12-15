@@ -312,5 +312,7 @@ grant execute on function public.admin_update_professional_status(uuid,text) to 
 drop policy if exists "Authenticated users can read Havenly pricing" on public.havenly_pricing_settings;
 create policy "Authenticated users can read Havenly pricing"
 on public.havenly_pricing_settings
-for select to authenticated
+for select to anon, authenticated
 using (true);
+
+grant select on public.havenly_pricing_settings to anon, authenticated;
