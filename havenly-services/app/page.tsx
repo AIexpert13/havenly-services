@@ -25,33 +25,6 @@ const services = [
   { icon: "06", title: "Gardening", description: "Make more of your outdoor space." },
 ];
 
-const accessLinks = [
-  {
-    number: "01",
-    icon: "⌂",
-    title: "Customer area",
-    description: "Create an account, request a home service and keep track of your bookings.",
-    primary: { label: "Register as a customer", href: "/signup" },
-    secondary: { label: "Customer dashboard", href: "/dashboard" },
-  },
-  {
-    number: "02",
-    icon: "✳",
-    title: "Professional area",
-    description: "Apply to join the Havenly network and manage your professional application.",
-    primary: { label: "Register as a professional", href: "/professional-signup" },
-    secondary: { label: "Professional dashboard", href: "/professional-dashboard" },
-  },
-  {
-    number: "03",
-    icon: "▦",
-    title: "Administration",
-    description: "Review professional applications and manage customer bookings.",
-    primary: { label: "Admin dashboard", href: "/admin" },
-    secondary: { label: "Sign in to your account", href: "/login" },
-  },
-];
-
 export default async function Home() {
   let accountHref = "/login";
   let accountLabel = "Sign in";
@@ -91,7 +64,7 @@ export default async function Home() {
             <a href="#services">Services</a>
             <Link href="/how-it-works">How it works</Link>
             <a href="#professionals">For professionals</a>
-            <a href="#account-links">All pages</a>
+            <Link href="/trust-and-safety">Trust &amp; safety</Link>
             <Link href={accountHref}>{accountLabel}</Link>
           </nav>
           <Link href="/signup" className="home-nav-cta">Get started</Link>
@@ -121,6 +94,27 @@ export default async function Home() {
             <span className="home-art-caption">Thoughtful care for the place you call home.</span>
           </div>
         </div>
+      </section>
+
+      <section className="home-register-band" aria-label="Choose your Havenly account">
+        <div className="home-register-intro">
+          <span className="havenly-eyebrow">GET STARTED</span>
+          <h2>What brings you to Havenly?</h2>
+          <p>Choose the account that fits. Registration is simple and takes just a few minutes.</p>
+        </div>
+        <div className="home-register-options">
+          <Link href="/signup" className="home-register-card">
+            <span className="home-register-number">01 · CUSTOMER</span>
+            <strong>I need help at home</strong>
+            <span>Create a free customer account <b>→</b></span>
+          </Link>
+          <Link href="/professional-signup" className="home-register-card">
+            <span className="home-register-number">02 · PROFESSIONAL</span>
+            <strong>I provide home services</strong>
+            <span>Apply to join the network <b>→</b></span>
+          </Link>
+        </div>
+        <p className="home-register-signin">Already registered? <Link href="/login">Sign in to your account</Link></p>
       </section>
 
       <section className="home-explainer home-explainer-compact" id="how-it-works">
@@ -158,6 +152,20 @@ export default async function Home() {
         </p>
       </section>
 
+      <section className="home-trust-section">
+        <div className="home-section-heading">
+          <span className="havenly-eyebrow">A CLEARER WAY TO BOOK</span>
+          <h2>A few things worth knowing.</h2>
+          <p>We want every booking to start with clear expectations.</p>
+        </div>
+        <div className="home-trust-grid">
+          <article><span>01</span><h3>Know who does the work</h3><p>Home services are carried out by the independent professional you choose. Check their profile and ask about relevant experience before confirming.</p></article>
+          <article><span>02</span><h3>Agree the job and price</h3><p>Displayed hourly estimates are based on the time selected. Confirm the scope, materials, any minimum charge and final price with the professional before work begins.</p></article>
+          <article><span>03</span><h3>Choose safely</h3><p>For gas or electrical work, check the professional’s relevant registration and qualifications. Ask for evidence of appropriate insurance before work starts.</p></article>
+        </div>
+        <Link href="/trust-and-safety" className="home-trust-link">Read important booking and safety information <span>→</span></Link>
+      </section>
+
       <section className="home-professionals" id="professionals">
         <div>
           <span className="havenly-eyebrow">For skilled professionals</span>
@@ -173,41 +181,13 @@ export default async function Home() {
         <div className="home-professional-decoration">H.</div>
       </section>
 
-      <section className="home-access" id="account-links">
-        <div className="home-section-heading">
-          <span className="havenly-eyebrow">Havenly account access</span>
-          <h2>Everything you need, all in one place.</h2>
-          <p>Choose your area below. You can also sign in to access the dashboard linked to your account.</p>
-        </div>
-        <div className="home-access-grid">
-          {accessLinks.map((item) => (
-            <article className="home-access-card" key={item.number}>
-              <div className="home-access-card-top">
-                <span className="home-access-icon">{item.icon}</span>
-                <span className="home-access-number">{item.number}</span>
-              </div>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-              <div className="home-access-actions">
-                <Link href={item.primary.href} className="home-access-primary">{item.primary.label}<span>→</span></Link>
-                <Link href={item.secondary.href} className="home-access-secondary">{item.secondary.label}</Link>
-              </div>
-            </article>
-          ))}
-        </div>
-        <div className="home-access-booking">
-          <div><strong>Already have a customer account?</strong><span>Sign in to request a service or view your bookings.</span></div>
-          <Link href="/login">Sign in to book a service <span>→</span></Link>
-        </div>
-      </section>
-
       <footer className="home-footer">
         <div className="home-footer-main">
           <div><HavenlyLogo /><p>Quality home services. Trusted professionals. On demand.</p></div>
           <div className="home-footer-links">
             <div><strong>Customers</strong><Link href="/signup">Customer registration</Link><Link href="/login">Customer sign in</Link><Link href="/dashboard">Customer dashboard</Link><Link href="/book-service">Book a service</Link></div>
             <div><strong>Professionals</strong><Link href="/professional-signup">Professional registration</Link><Link href="/professional-dashboard">Professional dashboard</Link></div>
-            <div><strong>Administration</strong><Link href="/admin">Admin dashboard</Link></div>
+            <div><strong>Information</strong><Link href="/trust-and-safety">Trust &amp; safety</Link><Link href="/how-it-works">How Havenly works</Link><Link href="/login">Sign in</Link></div>
           </div>
         </div>
         <div className="home-footer-bottom">
