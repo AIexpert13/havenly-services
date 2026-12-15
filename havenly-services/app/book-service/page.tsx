@@ -251,7 +251,7 @@ export default function BookServicePage() {
             ) : professionalSearchError ? (
               <p className="havenly-auth-error">{professionalSearchError}</p>
             ) : professionals.length === 0 ? (
-              <p className="booking-match-hint">No approved {service.toLowerCase()} professionals have listed availability at this time. You can still submit your request and Havenly can follow up with you.</p>
+              <p className="booking-match-hint">No approved {service.toLowerCase()} professionals with a published hourly rate are available for this date, time and duration. You can still submit an unassigned request and Havenly can follow up to agree the price.</p>
             ) : (
               <div className="booking-professional-list">
                 {professionals.map((professional) => (
