@@ -17,6 +17,8 @@ create table if not exists public.professional_applications (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null unique references auth.users(id) on delete cascade,
   trade text not null,
+  services text[] not null default '{}',
+  availability jsonb not null default '{}'::jsonb,
   postcode text not null,
   experience text,
   status text not null default 'pending'
@@ -31,6 +33,9 @@ create table if not exists public.bookings (
   postcode text not null,
   description text,
   preferred_date date,
+  preferred_time time,
+  professional_id uuid references public.profiles(id),
+  assigned_at timestamptz,
   payment_method text not null default 'cash'
     check (payment_method in ('cash', 'online')),
   status text not null default 'requested'
@@ -61,10 +66,16 @@ begin
 
   if new.raw_user_meta_data ->> 'role' = 'professional' then
     insert into public.professional_applications
-      (user_id, trade, postcode, experience)
+      (user_id, trade, services, availability, postcode, experience)
     values (
       new.id,
       coalesce(new.raw_user_meta_data ->> 'trade', 'Not specified'),
+      case
+        when jsonb_typeof(new.raw_user_meta_data -> 'services') = 'array'
+        then array(select jsonb_array_elements_text(new.raw_user_meta_data -> 'services'))
+        else array[coalesce(new.raw_user_meta_data ->> 'trade', 'Not specified')]
+      end,
+      coalesce(new.raw_user_meta_data -> 'availability', '{}'::jsonb),
       coalesce(new.raw_user_meta_data ->> 'postcode', 'Not specified'),
       new.raw_user_meta_data ->> 'experience'
     )
@@ -139,3 +150,99 @@ using (customer_id = (select auth.uid()) or public.is_havenly_admin());
 revoke update on public.profiles from authenticated;
 grant update (full_name, phone)
 on public.profiles to authenticated;
+
+
+-- Search approved professionals by service, selected weekday and working hours.
+create or replace function public.find_available_professionals(
+  p_service text,
+  p_date date,
+  p_time time
+)
+returns table (
+  id uuid,
+  full_name text,
+  trade text,
+  services text[],
+  postcode text,
+  experience text,
+  availability jsonb
+)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select p.id, coalesce(p.full_name, 'Havenly professional'), a.trade,
+         a.services, a.postcode, a.experience, a.availability
+  from public.professional_applications a
+  join public.profiles p on p.id = a.user_id
+  where (select auth.uid()) is not null
+    and a.status = 'approved'
+    and (a.trade = p_service or a.services @> array[p_service]::text[])
+    and a.availability ? (
+      case extract(isodow from p_date)::integer
+        when 1 then 'monday' when 2 then 'tuesday' when 3 then 'wednesday'
+        when 4 then 'thursday' when 5 then 'friday' when 6 then 'saturday'
+        else 'sunday'
+      end
+    )
+    and (a.availability -> (
+      case extract(isodow from p_date)::integer
+        when 1 then 'monday' when 2 then 'tuesday' when 3 then 'wednesday'
+        when 4 then 'thursday' when 5 then 'friday' when 6 then 'saturday'
+        else 'sunday'
+      end
+    ) ->> 'start')::time <= p_time
+    and p_time < (a.availability -> (
+      case extract(isodow from p_date)::integer
+        when 1 then 'monday' when 2 then 'tuesday' when 3 then 'wednesday'
+        when 4 then 'thursday' when 5 then 'friday' when 6 then 'saturday'
+        else 'sunday'
+      end
+    ) ->> 'end')::time
+  order by p.full_name;
+$$;
+
+revoke all on function public.find_available_professionals(text, date, time) from public;
+grant execute on function public.find_available_professionals(text, date, time) to authenticated;
+
+create or replace function public.validate_booking_professional()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  day_key text;
+  professional_is_available boolean;
+begin
+  if new.professional_id is null then return new; end if;
+  if new.preferred_date is null or new.preferred_time is null then
+    raise exception 'Choose a date and time before selecting a professional.';
+  end if;
+  day_key := case extract(isodow from new.preferred_date)::integer
+    when 1 then 'monday' when 2 then 'tuesday' when 3 then 'wednesday'
+    when 4 then 'thursday' when 5 then 'friday' when 6 then 'saturday'
+    else 'sunday'
+  end;
+  select exists (
+    select 1 from public.professional_applications a
+    where a.user_id = new.professional_id
+      and a.status = 'approved'
+      and (a.trade = new.service or a.services @> array[new.service]::text[])
+      and a.availability ? day_key
+      and (a.availability -> day_key ->> 'start')::time <= new.preferred_time
+      and new.preferred_time < (a.availability -> day_key ->> 'end')::time
+  ) into professional_is_available;
+  if not professional_is_available then
+    raise exception 'This professional is not approved or is not available for the selected service and time.';
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists validate_booking_professional_before_write on public.bookings;
+create trigger validate_booking_professional_before_write
+before insert or update of professional_id, service, preferred_date, preferred_time
+on public.bookings for each row
+execute procedure public.validate_booking_professional();
