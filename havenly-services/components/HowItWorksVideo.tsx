@@ -47,7 +47,7 @@ export default function HowItWorksVideo() {
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
 
   useEffect(() => {
-    if (!playing || paused) return;
+    if (!playing) return;
     if (!("speechSynthesis" in window)) {
       const fallback = window.setTimeout(() => {
         if (sceneIndex === scenes.length - 1) setPlaying(false);
@@ -59,14 +59,13 @@ export default function HowItWorksVideo() {
     const synth = window.speechSynthesis;
     const utterance = new SpeechSynthesisUtterance(scenes[sceneIndex].narration);
     const voices = synth.getVoices();
-    const britishVoice = voices.find((voice) => voice.lang.toLowerCase() === "en-gb")
-      || voices.find((voice) => voice.lang.toLowerCase().startsWith("en-gb"))
-      || voices.find((voice) => voice.lang.toLowerCase().startsWith("en"));
+    const britishVoice = voices.find((voice) => voice.lang.toLowerCase().startsWith("en-gb"));
+    utterance.lang = "en-GB";
     if (britishVoice) {
       utterance.voice = britishVoice;
-      setVoiceLabel(britishVoice.lang.toLowerCase().startsWith("en-gb") ? "British English voice" : "English voice available on this device");
+      setVoiceLabel("British English voice");
     } else {
-      setVoiceLabel("British English requested, device voice used");
+      setVoiceLabel("British English requested; browser voice fallback");
     }
     utterance.rate = 0.94;
     utterance.pitch = 1;
@@ -76,16 +75,19 @@ export default function HowItWorksVideo() {
       if (sceneIndex === scenes.length - 1) setPlaying(false);
       else setSceneIndex((current) => current + 1);
     };
-    utterance.onerror = () => {
-      if (sceneIndex === scenes.length - 1) setPlaying(false);
-      else setSceneIndex((current) => current + 1);
-    };
+    utterance.onerror = () => setPlaying(false);
     synth.cancel();
     synth.speak(utterance);
     return () => {
       synth.cancel();
     };
-  }, [playing, paused, sceneIndex]);
+  }, [playing, sceneIndex]);
+
+  useEffect(() => {
+    if (!("speechSynthesis" in window) || !playing) return;
+    if (paused) window.speechSynthesis.pause();
+    else window.speechSynthesis.resume();
+  }, [paused, playing]);
 
   useEffect(() => () => {
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
