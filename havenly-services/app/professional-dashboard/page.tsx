@@ -23,6 +23,7 @@ type Application = {
   trade: string | null;
   services: string[] | null;
   availability: Record<string, { start: string; end: string }> | null;
+  hourly_rates: Record<string, number> | null;
   postcode: string | null;
   experience: string | null;
   status: string | null;
@@ -36,6 +37,9 @@ export default function ProfessionalDashboard() {
   const [availabilityDraft, setAvailabilityDraft] = useState<AvailabilityDraft>({});
   const [savingAvailability, setSavingAvailability] = useState(false);
   const [availabilityMessage, setAvailabilityMessage] = useState("");
+  const [hourlyRates, setHourlyRates] = useState<Record<string, string>>({});
+  const [savingRates, setSavingRates] = useState(false);
+  const [ratesMessage, setRatesMessage] = useState("");
   const [loading, setLoading] = useState(true);
   const [signingOut, setSigningOut] = useState(false);
 
@@ -69,11 +73,12 @@ export default function ProfessionalDashboard() {
 
       const { data: applicationData } = await supabase
         .from("professional_applications")
-        .select("trade, services, availability, postcode, experience, status")
+        .select("trade, services, availability, hourly_rates, postcode, experience, status")
         .eq("user_id", user.id)
         .maybeSingle();
 
       setApplication(applicationData);
+      setHourlyRates(Object.fromEntries((applicationData?.services || []).map((service: string) => [service, applicationData?.hourly_rates?.[service] ? (applicationData.hourly_rates[service] / 100).toFixed(2) : ""])));
       setAvailabilityDraft(Object.fromEntries(dashboardWeekdays.map((day) => [
         day,
         {
@@ -151,6 +156,32 @@ export default function ProfessionalDashboard() {
       setAvailabilityMessage("Availability saved and confirmed. Customers can now see the days and hours you selected.");
     }
     setSavingAvailability(false);
+  }
+
+  async function saveRates() {
+    setRatesMessage("");
+    const serviceList = application?.services || (application?.trade ? [application.trade] : []);
+    const invalid = serviceList.find((service) => !hourlyRates[service] || !Number.isFinite(Number(hourlyRates[service])) || Number(hourlyRates[service]) <= 0);
+    if (invalid) {
+      setRatesMessage("Enter a valid hourly rate for each service you offer.");
+      return;
+    }
+    setSavingRates(true);
+    const nextRates = Object.fromEntries(serviceList.map((service) => [service, Math.round(Number(hourlyRates[service]) * 100)]));
+    const supabase = createClient();
+    const { data: saved, error: saveError } = await supabase
+      .from("professional_applications")
+      .update({ hourly_rates: nextRates })
+      .eq("user_id", (await supabase.auth.getUser()).data.user?.id)
+      .select("hourly_rates")
+      .maybeSingle();
+    if (saveError || !saved) {
+      setRatesMessage(saveError?.message || "Your rates could not be saved. Please check your account permissions.");
+    } else {
+      setApplication((current) => current ? { ...current, hourly_rates: saved.hourly_rates } : current);
+      setRatesMessage("Your hourly rates have been saved.");
+    }
+    setSavingRates(false);
   }
 
   async function handleSignOut() {
@@ -317,6 +348,27 @@ export default function ProfessionalDashboard() {
           <button type="button" className="professional-save-availability" onClick={saveAvailability} disabled={savingAvailability}>
             {savingAvailability ? "Saving..." : "Save availability"}
           </button>
+        </section>
+
+        <section className="professional-availability-profile">
+          <div>
+            <span className="professional-card-label">YOUR SERVICE PRICING</span>
+            <h2>Set your hourly rates</h2>
+            <p>Set the hourly price customers will see for each service. Havenly's commission is deducted from your service earnings. Your current platform fees are £49 one-off setup, £19.99 per month and 12% commission, subject to admin changes.</p>
+          </div>
+          <div className="professional-fields-grid">
+            {(application?.services || (application?.trade ? [application.trade] : [])).map((service) => (
+              <label className="professional-field" key={service}>
+                {service} hourly rate (£)
+                <input type="number" min="1" step="0.50" value={hourlyRates[service] || ""} onChange={(event) => setHourlyRates((current) => ({ ...current, [service]: event.target.value }))} placeholder="e.g. 30.00" />
+              </label>
+            ))}
+          </div>
+          {ratesMessage && <p className="professional-availability-message">{ratesMessage}</p>}
+          <button type="button" className="professional-save-availability" onClick={saveRates} disabled={savingRates || !approved}>
+            {savingRates ? "Saving rates..." : "Save hourly rates"}
+          </button>
+          {!approved && <p>Your rates can be saved once your application is approved.</p>}
         </section>
 
         <section className="professional-next-section">
