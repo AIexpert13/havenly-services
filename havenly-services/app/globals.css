@@ -3272,3 +3272,9 @@ body{margin:0}
 .booking-professional-details small{font-size:10px;color:#77766d;overflow-wrap:anywhere}
 .booking-professional-choice{font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:#82704e;white-space:nowrap}
 @media(max-width:640px){.professional-service-options{grid-template-columns:repeat(2,minmax(0,1fr))}.professional-availability-row{align-items:flex-start;flex-direction:column}.professional-availability-times{width:100%}.professional-availability-times label{flex:1}.professional-availability-times input{width:100%;min-width:0}.professional-availability-profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.booking-professional-card{gap:9px;padding:10px}.booking-professional-choice{font-size:9px}}
+
+/* Refine controls inside the availability form and matching professional cards */
+.professional-service-option input,.professional-availability-day input{width:16px!important;min-width:16px;min-height:16px!important;height:16px;padding:0;margin:0;flex:0 0 16px}
+.havenly-auth-card form button.booking-professional-card{display:flex;align-items:center;justify-content:flex-start;width:100%;min-height:0;padding:13px;border:1px solid #e5ded2;border-radius:0;background:#fffdf9;color:#45483d;font-weight:400;text-transform:none;letter-spacing:normal;text-align:left;box-shadow:none}
+.havenly-auth-card form button.booking-professional-card:hover{background:#fdfcf7;border-color:#8b8e72}
+.havenly-auth-card form button.booking-professional-card.is-selected{background:#fdfcf7;border-color:#8b8e72;box-shadow:inset 0 0 0 1px #8b8e72}
