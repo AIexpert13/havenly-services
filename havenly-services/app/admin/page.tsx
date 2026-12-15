@@ -248,10 +248,7 @@ export default function AdminPage() {
 
     const supabase = createClient();
 
-    const { error: updateError } = await supabase
-      .from("professional_applications")
-      .update({ status })
-      .eq("user_id", userId);
+    const { error: updateError } = await supabase.rpc("admin_update_professional_status", { p_professional_id: userId, p_status: status });
 
     if (updateError) {
       setError(updateError.message);
@@ -640,6 +637,22 @@ export default function AdminPage() {
                   >
                     {application.status}
                   </span>
+                </div>
+
+                <div className="admin-rate-overrides">
+                  <strong>Service rates and admin overrides</strong>
+                  {(application.services?.length ? application.services : [application.trade]).map((service) => {
+                    const key = `${application.user_id}:${service}`;
+                    const baseRate = application.hourly_rates?.[service] ? `£${(application.hourly_rates[service] / 100).toFixed(2)}` : "Not set";
+                    const overrideRate = application.admin_rate_overrides?.[service];
+                    return (
+                      <div className="admin-assignment-controls" key={service}>
+                        <label>{service} · Professional rate: {baseRate} / hour</label>
+                        <input type="number" min="1" step="0.50" placeholder="Admin override (£/hour)" value={overrideDrafts[key] ?? (overrideRate ? (overrideRate / 100).toFixed(2) : "")} onChange={(event) => setOverrideDrafts((current) => ({ ...current, [key]: event.target.value }))} />
+                        <button type="button" className="professional-save-availability" disabled={savingOverride === key} onClick={() => saveRateOverride(application.user_id, service)}>{savingOverride === key ? "Saving..." : "Save override (blank clears)"}</button>
+                      </div>
+                    );
+                  })}
                 </div>
 
                 <div className="admin-application-details">
