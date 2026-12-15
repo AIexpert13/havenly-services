@@ -18,6 +18,8 @@ import { createClient } from "@/lib/supabase/client";
 
 type Application = {
   trade: string | null;
+  services: string[] | null;
+  availability: Record<string, { start: string; end: string }> | null;
   postcode: string | null;
   experience: string | null;
   status: string | null;
@@ -61,7 +63,7 @@ export default function ProfessionalDashboard() {
 
       const { data: applicationData } = await supabase
         .from("professional_applications")
-        .select("trade, postcode, experience, status")
+        .select("trade, services, availability, postcode, experience, status")
         .eq("user_id", user.id)
         .maybeSingle();
 
@@ -189,7 +191,7 @@ export default function ProfessionalDashboard() {
               <BriefcaseBusiness size={21} />
             </div>
             <span className="professional-card-label">SERVICE TRADE</span>
-            <strong>{application?.trade || "Not provided"}</strong>
+            <strong>{application?.services?.length ? application.services.join(", ") : application?.trade || "Not provided"}</strong>
           </div>
 
           <div className="professional-info-card">
@@ -206,6 +208,25 @@ export default function ProfessionalDashboard() {
             </div>
             <span className="professional-card-label">EXPERIENCE</span>
             <strong>{application?.experience || "Not provided"}</strong>
+          </div>
+        </section>
+
+        <section className="professional-availability-profile">
+          <div>
+            <span className="professional-card-label">WEEKLY AVAILABILITY</span>
+            <h2>When customers can book you</h2>
+            <p>Your usual working hours submitted with your application.</p>
+          </div>
+          <div className="professional-availability-profile-grid">
+            {["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"].map((day) => {
+              const hours = application?.availability?.[day];
+              return (
+                <div className={"professional-availability-profile-day" + (hours ? " is-available" : "")} key={day}>
+                  <strong>{day.charAt(0).toUpperCase() + day.slice(1)}</strong>
+                  <span>{hours ? hours.start + " – " + hours.end : "Not available"}</span>
+                </div>
+              );
+            })}
           </div>
         </section>
 
