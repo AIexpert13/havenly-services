@@ -133,6 +133,15 @@ on public.professional_applications for select
 to authenticated
 using (user_id = (select auth.uid()) or public.is_havenly_admin());
 
+
+grant update (availability) on public.professional_applications to authenticated;
+drop policy if exists "Professionals update own availability" on public.professional_applications;
+create policy "Professionals update own availability"
+on public.professional_applications for update
+to authenticated
+using (user_id = (select auth.uid()))
+with check (user_id = (select auth.uid()));
+
 -- Bookings
 drop policy if exists "Customers can create bookings" on public.bookings;
 create policy "Customers can create bookings"
