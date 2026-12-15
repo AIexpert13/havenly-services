@@ -97,7 +97,7 @@ export default function BookServicePage() {
 
     findProfessionals();
     return () => { active = false; };
-  }, [service, preferredDate, preferredTime]);
+  }, [service, preferredDate, preferredTime, durationHours]);
 
   async function handleBooking(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
