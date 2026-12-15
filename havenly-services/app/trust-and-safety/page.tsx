@@ -33,8 +33,8 @@ export default function TrustAndSafetyPage() {
           <span className="trust-index">01</span>
           <div>
             <h2>Havenly’s role</h2>
-            <p>Havenly is being developed as a platform that helps customers discover and book independent home-service professionals. The final booking terms must clearly identify who the customer contracts with, who is responsible for carrying out the work, what support Havenly provides and who handles complaints, refunds and claims.</p>
-            <p><strong>Before launch:</strong> show the legal name and contact details of the contracting service provider before a customer confirms a booking. Do not rely on a general marketplace disclaimer to avoid responsibilities that the law may place on Havenly.</p>
+            <p>Havenly’s intended model is to operate as a marketplace. The customer’s service contract is with the independent professional who accepts the booking, not with Havenly. Havenly provides the online platform and booking tools and may facilitate payment where that option is available. Havenly and the professional have separate responsibilities, which must be explained in the applicable terms.</p>
+            <p><strong>Before launch:</strong> display the professional’s legal or trading identity and contact details before the customer enters the service contract, and make clear when that contract is formed. Do not rely on a general marketplace disclaimer to avoid responsibilities that the law may place on Havenly.</p>
           </div>
         </article>
 
@@ -101,13 +101,13 @@ export default function TrustAndSafetyPage() {
         <ul>
           <li>Confirm the legal entity operating Havenly, registered address and public contact details.</li>
           <li>Obtain solicitor-reviewed customer terms, professional terms, cancellation wording and privacy notice.</li>
-          <li>Decide and document whether Havenly or the professional is the contracting supplier for each service.</li>
+          <li>Make the professional’s identity, service contract formation point and direct service obligations clear before the customer confirms.</li>
           <li>Set minimum qualification, insurance and identity checks, including renewal monitoring.</li>
           <li>Complete a UK GDPR data map, retention schedule, security review and incident response plan.</li>
-          <li>Complete Stripe Connect, payment, refund, chargeback and payout testing before advertising payments as available.</li>
+          <li>Complete Stripe Connect, payment, refund, chargeback and payout testing. Document Havenly’s precise role in taking and passing payment instructions.</li>
           <li>Arrange suitable business insurance, including cover appropriate to a home-services marketplace and its platform activities.</li>
         </ul>
-        <p>These are launch actions, not claims that the checks or protections are already in place.</p>
+        <p>These are launch actions, not claims that the checks or protections are already in place. Havenly’s marketplace model does not exclude liability for Havenly’s own acts, omissions or statutory obligations.</p>
         <Link href="/" className="home-trust-link">Return to Havenly home <span>→</span></Link>
       </section>
 
