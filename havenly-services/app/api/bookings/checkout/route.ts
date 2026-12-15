@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireUser } from "@/lib/payments/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { getStripe, HAVENLY_COMMISSION_BPS } from "@/lib/stripe/server";
+import { getStripe } from "@/lib/stripe/server";
 
 export const runtime = "nodejs";
 
@@ -13,7 +13,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Provide a booking and either a fixed-price offer or a quote." }, { status: 400 });
     }
 
-    const db = createAdminClient();
+    const db = createAdminClient();\n    const { data: pricing } = await db.from("havenly_pricing_settings").select("commission_rate_bps").eq("id", true).maybeSingle();\n    const commissionRateBps = pricing?.commission_rate_bps ?? 1200;
     const { data: booking } = await db.from("bookings")
       .select("id, customer_id, service, professional_id, payment_status")
       .eq("id", body.bookingId).maybeSingle();
@@ -70,7 +70,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "This professional's Havenly subscription is not active." }, { status: 409 });
     }
 
-    const commissionPence = Math.round(amountPence * HAVENLY_COMMISSION_BPS / 10000);
+    const commissionPence = Math.round(amountPence * commissionRateBps / 10000);
     const origin = process.env.NEXT_PUBLIC_APP_URL;
     if (!origin) throw new Error("NEXT_PUBLIC_APP_URL is not configured.");
 
@@ -115,7 +115,7 @@ export async function POST(request: Request) {
       professional_id: professionalId,
       price_amount: amountPence,
       currency: "gbp",
-      commission_rate_bps: HAVENLY_COMMISSION_BPS,
+      commission_rate_bps: commissionRateBps,
       payment_method: "online",
       payment_status: "checkout_pending",
     }).eq("id", booking.id);
