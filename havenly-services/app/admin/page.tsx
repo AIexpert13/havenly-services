@@ -9,6 +9,8 @@ import { createClient } from "@/lib/supabase/client";
 type Application = {
   user_id: string;
   trade: string;
+  services: string[] | null;
+  availability: Record<string, { start: string; end: string }> | null;
   postcode: string;
   experience: string;
   status: string;
@@ -75,7 +77,7 @@ export default function AdminPage() {
       const { data: applicationData, error: applicationError } =
         await supabase
           .from("professional_applications")
-          .select("user_id, trade, postcode, experience, status");
+          .select("user_id, trade, services, availability, postcode, experience, status");
 
       if (applicationError) {
         setError(applicationError.message);
@@ -157,6 +159,7 @@ export default function AdminPage() {
             id: profile.id,
             full_name: profile.full_name || "Professional",
             trade: application?.trade || "General services",
+            services: application?.services?.length ? application.services : [application?.trade || "General services"],
           };
         });
       }
@@ -264,6 +267,7 @@ export default function AdminPage() {
             id: userId,
             full_name: application.full_name || "Professional",
             trade: application.trade || "General services",
+            services: application.services?.length ? application.services : [application.trade || "General services"],
           },
         ]);
       }
@@ -485,7 +489,7 @@ export default function AdminPage() {
                     value={booking.professional_id || ""}
                     disabled={
                       assigning === booking.id ||
-                      professionals.length === 0
+                      professionals.filter((professional) => professional.services.includes(booking.service)).length === 0
                     }
                     onChange={(event) =>
                       assignProfessional(
@@ -495,17 +499,17 @@ export default function AdminPage() {
                     }
                   >
                     <option value="">
-                      {professionals.length === 0
-                        ? "No approved professionals available"
+                      {professionals.filter((professional) => professional.services.includes(booking.service)).length === 0
+                        ? "No approved professionals for this service"
                         : "Choose a professional"}
                     </option>
 
-                    {professionals.map((professional) => (
+                    {professionals.filter((professional) => professional.services.includes(booking.service)).map((professional) => (
                       <option
                         key={professional.id}
                         value={professional.id}
                       >
-                        {professional.full_name} — {professional.trade}
+{professional.full_name} — {professional.services.join(", ")}
                       </option>
                     ))}
                   </select>
@@ -565,7 +569,7 @@ export default function AdminPage() {
 
                     <h3>{application.full_name}</h3>
 
-                    <p>{application.trade}</p>
+                    <p>{application.services?.length ? application.services.join(", ") : application.trade}</p>
                     <p>Phone: {application.phone}</p>
                   </div>
 
