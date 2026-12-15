@@ -15,6 +15,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import AppointmentManager from "@/components/AppointmentManager";
 
 const dashboardWeekdays = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
 type AvailabilityDraft = Record<string, { enabled: boolean; start: string; end: string }>;
@@ -378,57 +379,7 @@ export default function ProfessionalDashboard() {
           {!approved && <p>Your rates can be saved once your application is approved.</p>}
         </section>
 
-        <section className="professional-next-section">
-          <div className="professional-next-heading">
-            <div>
-              <span className="professional-card-label">YOUR WORKSPACE</span>
-              <h2>What's next?</h2>
-            </div>
-            <ShieldCheck size={27} />
-          </div>
-
-          <div className="professional-next-card">
-            <div className="professional-next-icon">
-              <BriefcaseBusiness size={23} />
-            </div>
-            <div>
-              <h3>Job requests</h3>
-              <p>
-                Job requests will appear here once the Havenly job
-                assignment system is connected.
-              </p>
-            </div>
-            <span className="professional-coming-soon">Coming soon</span>
-          </div>
-
-          <div className="professional-next-card">
-            <div className="professional-next-icon">
-              <CalendarDays size={23} />
-            </div>
-            <div>
-              <h3>Upcoming appointments</h3>
-              <p>
-                View and manage customer appointments here once booking
-                assignments are available.
-              </p>
-            </div>
-            <span className="professional-coming-soon">Coming soon</span>
-          </div>
-
-          <div className="professional-next-card">
-            <div className="professional-next-icon">
-              <CheckCircle2 size={23} />
-            </div>
-            <div>
-              <h3>Performance overview</h3>
-              <p>
-                Track completed jobs and customer feedback as these
-                features are introduced.
-              </p>
-            </div>
-            <span className="professional-coming-soon">Coming soon</span>
-          </div>
-        </section>
+        <AppointmentManager role="professional" />
 
         <footer className="professional-dashboard-footer">
           <span>havenly<span className="professional-brand-dot">.</span></span>
