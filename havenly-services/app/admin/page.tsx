@@ -14,6 +14,8 @@ type Application = {
   postcode: string;
   experience: string;
   status: string;
+  hourly_rates?: Record<string, number>;
+  admin_rate_overrides?: Record<string, number>;
   full_name?: string;
   phone?: string;
 };
@@ -50,6 +52,11 @@ export default function AdminPage() {
   const [error, setError] = useState("");
   const [updating, setUpdating] = useState("");
   const [assigning, setAssigning] = useState("");
+  const [pricing, setPricing] = useState({ setup_fee_pence: 4900, monthly_subscription_pence: 1999, commission_rate_bps: 1200 });
+  const [pricingMessage, setPricingMessage] = useState("");
+  const [savingPricing, setSavingPricing] = useState(false);
+  const [overrideDrafts, setOverrideDrafts] = useState<Record<string, string>>({});
+  const [savingOverride, setSavingOverride] = useState("");
 
   useEffect(() => {
     const supabase = createClient();
@@ -79,7 +86,7 @@ export default function AdminPage() {
       const { data: applicationData, error: applicationError } =
         await supabase
           .from("professional_applications")
-          .select("user_id, trade, services, availability, postcode, experience, status");
+          .select("user_id, trade, services, availability, hourly_rates, admin_rate_overrides, postcode, experience, status");
 
       if (applicationError) {
         setError(applicationError.message);
@@ -127,7 +134,7 @@ export default function AdminPage() {
           applicant?.phone || "Not provided";
       });
 
-      setApplications(applicationList);
+      setApplications(applicationList);\n      setOverrideDrafts(Object.fromEntries(applicationList.flatMap((app) => (app.services?.length ? app.services : [app.trade]).map((service) => [`${app.user_id}:${service}`, app.admin_rate_overrides?.[service] ? (app.admin_rate_overrides[service] / 100).toFixed(2) : ""]))));
 
       const approvedApplications = applicationList.filter(
         (application) => application.status === "approved"
@@ -334,6 +341,34 @@ export default function AdminPage() {
     setAssigning("");
   }
 
+  async function savePricingSettings() {
+    setSavingPricing(true);
+    setPricingMessage("");
+    const supabase = createClient();
+    const { error: saveError } = await supabase.from("havenly_pricing_settings").update(pricing).eq("id", true);
+    setPricingMessage(saveError ? saveError.message : "Havenly pricing settings saved.");
+    setSavingPricing(false);
+  }
+
+  async function saveRateOverride(professionalId: string, service: string) {
+    const key = `${professionalId}:${service}`;
+    const raw = overrideDrafts[key]?.trim() || "";
+    const p_rate_pence = raw ? Math.round(Number(raw) * 100) : null;
+    if (raw && (!Number.isFinite(Number(raw)) || Number(raw) <= 0)) {
+      setError("Enter a valid override rate, or leave it blank to use the professional's rate.");
+      return;
+    }
+    setSavingOverride(key);
+    const supabase = createClient();
+    const { error: saveError } = await supabase.rpc("admin_set_professional_rate_override", { p_professional_id: professionalId, p_service: service, p_rate_pence });
+    if (saveError) setError(saveError.message);
+    else {
+      setApplications((current) => current.map((app) => app.user_id === professionalId ? { ...app, admin_rate_overrides: { ...(app.admin_rate_overrides || {}), ...(p_rate_pence === null ? {} : { [service]: p_rate_pence }) } } : app));
+      setPricingMessage(`Rate override saved for ${service}.`);
+    }
+    setSavingOverride("");
+  }
+
   async function handleSignOut() {
     const supabase = createClient();
     await supabase.auth.signOut();
@@ -405,6 +440,27 @@ export default function AdminPage() {
           <span>Customer bookings</span>
           <strong>{bookings.length}</strong>
         </div>
+      </section>
+
+      <section className="dashboard-section">
+        <div className="admin-applications-heading">
+          <span className="dashboard-eyebrow">PLATFORM PRICING</span>
+          <h2>Havenly charges</h2>
+          <p>Set the fees charged to professionals. Changes apply to future subscriptions and bookings; existing Stripe subscriptions are not automatically changed by this screen.</p>
+        </div>
+        <div className="professional-fields-grid">
+          <label className="professional-field">One-off setup fee (£)
+            <input type="number" min="0" step="0.01" value={(pricing.setup_fee_pence / 100).toFixed(2)} onChange={(e) => setPricing((p) => ({ ...p, setup_fee_pence: Math.round(Number(e.target.value) * 100) }))} />
+          </label>
+          <label className="professional-field">Monthly subscription (£)
+            <input type="number" min="0" step="0.01" value={(pricing.monthly_subscription_pence / 100).toFixed(2)} onChange={(e) => setPricing((p) => ({ ...p, monthly_subscription_pence: Math.round(Number(e.target.value) * 100) }))} />
+          </label>
+          <label className="professional-field">Commission (%)
+            <input type="number" min="0" max="100" step="0.25" value={(pricing.commission_rate_bps / 100).toFixed(2)} onChange={(e) => setPricing((p) => ({ ...p, commission_rate_bps: Math.round(Number(e.target.value) * 100) }))} />
+          </label>
+        </div>
+        <button className="professional-save-availability" onClick={savePricingSettings} disabled={savingPricing}>{savingPricing ? "Saving..." : "Save platform charges"}</button>
+        {pricingMessage && <p className="professional-availability-message">{pricingMessage}</p>}
       </section>
 
       {error && (
