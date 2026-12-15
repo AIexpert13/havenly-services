@@ -71,6 +71,29 @@ export default async function Home() {
         </div>
       </header>
 
+      <section className="home-register-band" aria-label="Choose your Havenly account">
+        <div className="home-register-intro">
+          <span className="havenly-eyebrow">GET STARTED</span>
+          <h2>Get started with Havenly</h2>
+          <p>Choose how you would like to use Havenly. It only takes a few minutes to create your account.</p>
+        </div>
+        <div className="home-register-options">
+          <Link href="/signup" className="home-register-card">
+            <span className="home-register-number">FOR CUSTOMERS</span>
+            <strong>Find help for your home</strong>
+            <span>Browse services, request a booking and manage appointments.</span>
+            <em className="home-register-action">Create a free customer account <b>→</b></em>
+          </Link>
+          <Link href="/professional-signup" className="home-register-card">
+            <span className="home-register-number">FOR PROFESSIONALS</span>
+            <strong>Grow your home services business</strong>
+            <span>Showcase your services, set your availability and manage bookings.</span>
+            <em className="home-register-action">Register as a professional <b>→</b></em>
+          </Link>
+        </div>
+        <p className="home-register-signin">Already have an account? <Link href="/login">Sign in here</Link></p>
+      </section>
+
       <section className="home-hero">
         <div className="home-hero-content">
           <span className="havenly-eyebrow">HOME SERVICES, CONSIDERED</span>
@@ -94,27 +117,6 @@ export default async function Home() {
             <span className="home-art-caption">Thoughtful care for the place you call home.</span>
           </div>
         </div>
-      </section>
-
-      <section className="home-register-band" aria-label="Choose your Havenly account">
-        <div className="home-register-intro">
-          <span className="havenly-eyebrow">GET STARTED</span>
-          <h2>What brings you to Havenly?</h2>
-          <p>Choose the account that fits. Registration is simple and takes just a few minutes.</p>
-        </div>
-        <div className="home-register-options">
-          <Link href="/signup" className="home-register-card">
-            <span className="home-register-number">01 · CUSTOMER</span>
-            <strong>I need help at home</strong>
-            <span>Create a free customer account <b>→</b></span>
-          </Link>
-          <Link href="/professional-signup" className="home-register-card">
-            <span className="home-register-number">02 · PROFESSIONAL</span>
-            <strong>I provide home services</strong>
-            <span>Apply to join the network <b>→</b></span>
-          </Link>
-        </div>
-        <p className="home-register-signin">Already registered? <Link href="/login">Sign in to your account</Link></p>
       </section>
 
       <section className="home-explainer home-explainer-compact" id="how-it-works">
