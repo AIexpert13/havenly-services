@@ -16,6 +16,9 @@ import {
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
+const dashboardWeekdays = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
+type AvailabilityDraft = Record<string, { enabled: boolean; start: string; end: string }>;
+
 type Application = {
   trade: string | null;
   services: string[] | null;
@@ -30,6 +33,9 @@ export default function ProfessionalDashboard() {
   const [name, setName] = useState("Professional");
   const [email, setEmail] = useState("");
   const [application, setApplication] = useState<Application | null>(null);
+  const [availabilityDraft, setAvailabilityDraft] = useState<AvailabilityDraft>({});
+  const [savingAvailability, setSavingAvailability] = useState(false);
+  const [availabilityMessage, setAvailabilityMessage] = useState("");
   const [loading, setLoading] = useState(true);
   const [signingOut, setSigningOut] = useState(false);
 
@@ -68,11 +74,58 @@ export default function ProfessionalDashboard() {
         .maybeSingle();
 
       setApplication(applicationData);
+      setAvailabilityDraft(Object.fromEntries(dashboardWeekdays.map((day) => [
+        day,
+        {
+          enabled: Boolean(applicationData?.availability?.[day]),
+          start: applicationData?.availability?.[day]?.start || "09:00",
+          end: applicationData?.availability?.[day]?.end || "17:00",
+        },
+      ])));
       setLoading(false);
     }
 
     loadDashboard();
   }, [router]);
+
+  async function saveAvailability() {
+    setAvailabilityMessage("");
+    const selectedDays = dashboardWeekdays.filter((day) => availabilityDraft[day]?.enabled);
+    if (selectedDays.length === 0) {
+      setAvailabilityMessage("Select at least one day when you are available.");
+      return;
+    }
+    if (selectedDays.some((day) => availabilityDraft[day].start >= availabilityDraft[day].end)) {
+      setAvailabilityMessage("Each finishing time must be later than its start time.");
+      return;
+    }
+
+    setSavingAvailability(true);
+    const supabase = createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) {
+      setAvailabilityMessage("Please sign in again to update your availability.");
+      setSavingAvailability(false);
+      return;
+    }
+
+    const nextAvailability = Object.fromEntries(selectedDays.map((day) => [
+      day,
+      { start: availabilityDraft[day].start, end: availabilityDraft[day].end },
+    ]));
+    const { error: saveError } = await supabase
+      .from("professional_applications")
+      .update({ availability: nextAvailability })
+      .eq("user_id", user.id);
+
+    if (saveError) {
+      setAvailabilityMessage(saveError.message);
+    } else {
+      setApplication((current) => current ? { ...current, availability: nextAvailability } : current);
+      setAvailabilityMessage("Your weekly availability has been saved.");
+    }
+    setSavingAvailability(false);
+  }
 
   async function handleSignOut() {
     setSigningOut(true);
@@ -215,19 +268,29 @@ export default function ProfessionalDashboard() {
           <div>
             <span className="professional-card-label">WEEKLY AVAILABILITY</span>
             <h2>When customers can book you</h2>
-            <p>Your usual working hours submitted with your application.</p>
+            <p>Keep your usual working days and hours up to date. Customers will only see you for services and times listed here.</p>
           </div>
-          <div className="professional-availability-profile-grid">
-            {["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"].map((day) => {
-              const hours = application?.availability?.[day];
-              return (
-                <div className={"professional-availability-profile-day" + (hours ? " is-available" : "")} key={day}>
-                  <strong>{day.charAt(0).toUpperCase() + day.slice(1)}</strong>
-                  <span>{hours ? hours.start + " – " + hours.end : "Not available"}</span>
+          <div className="professional-availability-list">
+            {dashboardWeekdays.map((day) => (
+              <div className={"professional-availability-row " + (availabilityDraft[day]?.enabled ? "is-enabled" : "")} key={day}>
+                <label className="professional-availability-day">
+                  <input type="checkbox" checked={Boolean(availabilityDraft[day]?.enabled)} onChange={(event) => setAvailabilityDraft((current) => ({
+                    ...current,
+                    [day]: { ...(current[day] || { start: "09:00", end: "17:00" }), enabled: event.target.checked },
+                  }))} />
+                  <span>{day.charAt(0).toUpperCase() + day.slice(1)}</span>
+                </label>
+                <div className="professional-availability-times">
+                  <label><span>From</span><input type="time" value={availabilityDraft[day]?.start || "09:00"} disabled={!availabilityDraft[day]?.enabled} onChange={(event) => setAvailabilityDraft((current) => ({ ...current, [day]: { ...current[day], start: event.target.value } }))} /></label>
+                  <label><span>To</span><input type="time" value={availabilityDraft[day]?.end || "17:00"} disabled={!availabilityDraft[day]?.enabled} onChange={(event) => setAvailabilityDraft((current) => ({ ...current, [day]: { ...current[day], end: event.target.value } }))} /></label>
                 </div>
-              );
-            })}
+              </div>
+            ))}
           </div>
+          {availabilityMessage && <p className="professional-availability-message">{availabilityMessage}</p>}
+          <button type="button" className="professional-save-availability" onClick={saveAvailability} disabled={savingAvailability}>
+            {savingAvailability ? "Saving..." : "Save availability"}
+          </button>
         </section>
 
         <section className="professional-next-section">
