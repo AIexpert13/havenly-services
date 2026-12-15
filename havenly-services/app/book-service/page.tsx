@@ -222,8 +222,8 @@ export default function BookServicePage() {
           />
 
           <section className="booking-professional-matches" aria-live="polite">
-            <h2>Available professionals</h2>
-            <p>We only show approved professionals who provide {service} and have listed availability for your selected day and time.</p>
+            <h2>Matching professionals</h2>
+            <p>We show approved professionals who provide {service} and whose listed working hours cover your selected day and time. Your preferred time is a request, not a confirmed appointment.</p>
             {!preferredDate || !preferredTime ? (
               <p className="booking-match-hint">Choose your preferred date and time to see matching professionals.</p>
             ) : searchingProfessionals ? (
