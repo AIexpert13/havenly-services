@@ -18,12 +18,12 @@ type Booking = {
 };
 
 const services = [
-  { name: "Cleaning", icon: "✨" },
-  { name: "Plumbing", icon: "🔧" },
-  { name: "Electrical", icon: "💡" },
-  { name: "Painting", icon: "🎨" },
-  { name: "Handyman", icon: "🛠️" },
-  { name: "Gardening", icon: "🌿" },
+  { name: "Cleaning", icon: "✨", image: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=80", description: "A fresh, welcoming home" },
+  { name: "Plumbing", icon: "🔧", image: "https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=900&q=80", description: "Repairs and installations" },
+  { name: "Electrical", icon: "💡", image: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&q=80", description: "Safe electrical work" },
+  { name: "Painting", icon: "🎨", image: "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=900&q=80", description: "Give your rooms a refresh" },
+  { name: "Handyman", icon: "🛠️", image: "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=900&q=80", description: "Repairs and odd jobs" },
+  { name: "Gardening", icon: "🌿", image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=80", description: "Care for your outdoor space" },
 ];
 
 export default function DashboardPage() {
@@ -144,9 +144,13 @@ export default function DashboardPage() {
               className="dashboard-service-card"
               key={service.name}
             >
-              <span>{service.icon}</span>
-              <strong>{service.name}</strong>
-              <small>Book this service →</small>
+              <img className="dashboard-service-image" src={service.image} alt={service.name + " home service"} loading="lazy" />
+              <div className="dashboard-service-copy">
+                <span className="dashboard-service-icon">{service.icon}</span>
+                <strong>{service.name}</strong>
+                <small>{service.description}</small>
+                <span className="dashboard-service-link">Find a professional →</span>
+              </div>
             </Link>
           ))}
         </div>
