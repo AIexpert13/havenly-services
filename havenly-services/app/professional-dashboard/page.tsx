@@ -24,6 +24,7 @@ type Application = {
   services: string[] | null;
   availability: Record<string, { start: string; end: string }> | null;
   hourly_rates: Record<string, number> | null;
+  admin_rate_overrides: Record<string, number> | null;
   postcode: string | null;
   experience: string | null;
   status: string | null;
@@ -76,7 +77,7 @@ export default function ProfessionalDashboard() {
 
       const { data: applicationData } = await supabase
         .from("professional_applications")
-        .select("trade, services, availability, hourly_rates, postcode, experience, status")
+        .select("trade, services, availability, hourly_rates, admin_rate_overrides, postcode, experience, status")
         .eq("user_id", user.id)
         .maybeSingle();
 
@@ -365,7 +366,8 @@ export default function ProfessionalDashboard() {
               <label className="professional-field" key={service}>
                 {service} hourly rate (£)
                 <input type="number" min="1" step="0.50" value={hourlyRates[service] || ""} onChange={(event) => setHourlyRates((current) => ({ ...current, [service]: event.target.value }))} placeholder="e.g. 30.00" />
-                {hourlyRates[service] && Number(hourlyRates[service]) > 0 && <small>Estimated after commission: £{(Number(hourlyRates[service]) * (1 - platformPricing.commission_rate_bps / 10000)).toFixed(2)} per hour</small> }
+                {hourlyRates[service] && Number(hourlyRates[service]) > 0 && <small>Your rate after commission: £{(Number(hourlyRates[service]) * (1 - platformPricing.commission_rate_bps / 10000)).toFixed(2)} per hour</small>}
+                {application?.admin_rate_overrides?.[service] && <small>Admin override active. Customers are charged £{(application.admin_rate_overrides[service] / 100).toFixed(2)} per hour. Your estimated earnings after commission: £{((application.admin_rate_overrides[service] / 100) * (1 - platformPricing.commission_rate_bps / 10000)).toFixed(2)} per hour. Your saved rate remains below and will apply if the override is removed.</small>}
               </label>
             ))}
           </div>
