@@ -249,3 +249,62 @@ for each row execute procedure public.validate_booking_professional();
 comment on column public.professional_applications.hourly_rates is 'Professional hourly rates in pence, keyed by service.';
 comment on column public.professional_applications.admin_rate_overrides is 'Admin-only hourly rate overrides in pence, keyed by service.';
 comment on column public.bookings.estimated_total_pence is 'Rate and duration snapshot at booking request; final amount may be adjusted by an agreed quote.';
+
+
+-- Restrict direct professional updates to self-service fields only.
+-- Admin-only changes are performed through the guarded RPCs below.
+revoke update on public.professional_applications from authenticated;
+grant update (availability, hourly_rates) on public.professional_applications to authenticated;
+
+create or replace function public.admin_set_professional_rate_override(
+  p_professional_id uuid,
+  p_service text,
+  p_rate_pence integer
+)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if not public.is_havenly_admin() then
+    raise exception 'Only Havenly administrators can change professional rate overrides.';
+  end if;
+  if p_rate_pence is not null and p_rate_pence <= 0 then
+    raise exception 'The override rate must be greater than zero.';
+  end if;
+  update public.professional_applications
+  set admin_rate_overrides = case
+    when p_rate_pence is null then coalesce(admin_rate_overrides, '{}'::jsonb) - p_service
+    else jsonb_set(coalesce(admin_rate_overrides, '{}'::jsonb), array[p_service], to_jsonb(p_rate_pence), true)
+  end
+  where user_id = p_professional_id;
+end;
+$$;
+
+create or replace function public.admin_update_professional_status(
+  p_professional_id uuid,
+  p_status text
+)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if not public.is_havenly_admin() then
+    raise exception 'Only Havenly administrators can update applications.';
+  end if;
+  if p_status not in ('approved','rejected','pending') then
+    raise exception 'Invalid application status.';
+  end if;
+  update public.professional_applications
+  set status = p_status
+  where user_id = p_professional_id;
+end;
+$$;
+
+revoke all on function public.admin_set_professional_rate_override(uuid,text,integer) from public;
+revoke all on function public.admin_update_professional_status(uuid,text) from public;
+grant execute on function public.admin_set_professional_rate_override(uuid,text,integer) to authenticated;
+grant execute on function public.admin_update_professional_status(uuid,text) to authenticated;
