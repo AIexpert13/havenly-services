@@ -89,7 +89,7 @@ export default async function Home() {
           <HavenlyLogo />
           <nav className="home-nav" aria-label="Main navigation">
             <a href="#services">Services</a>
-            <a href="#how-it-works">How it works</a>
+            <Link href="/how-it-works">How it works</Link>
             <a href="#professionals">For professionals</a>
             <a href="#account-links">All pages</a>
             <Link href={accountHref}>{accountLabel}</Link>
@@ -123,32 +123,18 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="home-explainer" aria-labelledby="home-explainer-title">
+      <section className="home-explainer home-explainer-compact" id="how-it-works">
         <div className="home-explainer-copy">
           <span className="havenly-eyebrow">HOW HAVENLY WORKS</span>
-          <h2 id="home-explainer-title">A better way to look after home.</h2>
-          <p>From finding the right service to getting the job taken care of, getting help starts here.</p>
-          <Link href="/book-service" className="home-explainer-link">Explore services <span>→</span></Link>
+          <h2>Home help, without the hassle.</h2>
+          <p>See how to choose a service, send a request and connect with an approved professional in our short narrated guide.</p>
+          <Link href="/how-it-works" className="home-explainer-link">Watch the 2-minute guide <span>▶</span></Link>
         </div>
-        <div className="home-explainer-stage" role="img" aria-label="An animated guide showing how to choose a home service, send a request, connect with a professional and enjoy a cared-for home">
-          <div className="home-explainer-scene">
-            <div className="explainer-window">
-              <div className="explainer-window-top"><span></span><span></span><span></span><b>YOUR HOME, IN GOOD HANDS</b></div>
-              <div className="explainer-home-art">
-                <div className="explainer-sun"></div>
-                <div className="explainer-house"><div className="explainer-roof"></div><div className="explainer-door"></div><div className="explainer-window-left"></div><div className="explainer-window-right"></div></div>
-                <div className="explainer-ground"></div>
-                <div className="explainer-plant">✳</div>
-              </div>
-              <div className="explainer-progress"><i></i><i></i><i></i><i></i></div>
-            </div>
-            <div className="explainer-step-card step-one"><span>01</span><div><strong>Choose a service</strong><small>Cleaning, repairs and more</small></div><b>⌂</b></div>
-            <div className="explainer-step-card step-two"><span>02</span><div><strong>Send your request</strong><small>Tell us what you need</small></div><b>✓</b></div>
-            <div className="explainer-step-card step-three"><span>03</span><div><strong>Meet your professional</strong><small>Take the next step with confidence</small></div><b>✳</b></div>
-            <div className="explainer-step-card step-four"><span>04</span><div><strong>Feel at home</strong><small>Enjoy a little more peace of mind</small></div><b>♡</b></div>
-          </div>
-          <p className="home-explainer-caption"><span className="explainer-live-dot"></span> Four simple steps. A little more ease at home.</p>
-        </div>
+        <Link href="/how-it-works" className="home-explainer-preview" aria-label="Watch the Havenly how it works video">
+          <span className="home-preview-play">▶</span>
+          <span className="home-preview-label">A simpler way to care for home</span>
+          <span className="home-preview-duration">2 MIN · WITH VOICE-OVER</span>
+        </Link>
       </section>
 
       <section className="home-services" id="services">
@@ -170,19 +156,6 @@ export default async function Home() {
         <p className="home-coming-soon">
           Service availability will grow as we welcome professionals to Havenly.
         </p>
-      </section>
-
-      <section className="home-how" id="how-it-works">
-        <div className="home-section-heading">
-          <span className="havenly-eyebrow">Simple by design</span>
-          <h2>A little help, made easy.</h2>
-          <p>Our aim is to make finding home services straightforward.</p>
-        </div>
-        <div className="home-steps">
-          <article><span>01</span><h3>Choose a service</h3><p>Tell us what needs doing around your home.</p></article>
-          <article><span>02</span><h3>Share your details</h3><p>Give us the information needed for your request.</p></article>
-          <article><span>03</span><h3>Take the next step</h3><p>We'll work towards connecting you with the right professional.</p></article>
-        </div>
       </section>
 
       <section className="home-professionals" id="professionals">
