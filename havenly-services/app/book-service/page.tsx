@@ -23,6 +23,7 @@ type MatchingProfessional = {
   postcode: string;
   experience: string | null;
   availability: Record<string, { start: string; end: string }>;
+  hourly_rate_pence: number | null;
 };
 
 export default function BookServicePage() {
@@ -36,6 +37,7 @@ export default function BookServicePage() {
   const [description, setDescription] = useState("");
   const [preferredDate, setPreferredDate] = useState("");
   const [preferredTime, setPreferredTime] = useState("");
+  const [durationHours, setDurationHours] = useState("2");
   const [professionals, setProfessionals] = useState<MatchingProfessional[]>([]);
   const [selectedProfessionalId, setSelectedProfessionalId] = useState("");
   const [searchingProfessionals, setSearchingProfessionals] = useState(false);
@@ -80,7 +82,7 @@ export default function BookServicePage() {
       const supabase = createClient();
       const { data, error: searchError } = await supabase.rpc(
         "find_available_professionals",
-        { p_service: service, p_date: preferredDate, p_time: preferredTime }
+        { p_service: service, p_date: preferredDate, p_time: preferredTime, p_duration_minutes: Math.round(Number(durationHours) * 60) }
       );
 
       if (!active) return;
@@ -88,7 +90,7 @@ export default function BookServicePage() {
         setProfessionalSearchError("We couldn't check professional availability. Please try again.");
         setProfessionals([]);
       } else {
-        setProfessionals((data || []) as MatchingProfessional[]);
+        setProfessionals(((data || []) as MatchingProfessional[]).filter((professional) => Number(professional.hourly_rate_pence) > 0));
       }
       setSearchingProfessionals(false);
     }
@@ -127,6 +129,7 @@ export default function BookServicePage() {
         description: description.trim(),
         preferred_date: preferredDate,
         preferred_time: preferredTime || null,
+        duration_minutes: Math.round(Number(durationHours) * 60),
         professional_id: selectedProfessionalId || null,
         payment_method: paymentMethod,
         status: "requested",
@@ -221,6 +224,20 @@ export default function BookServicePage() {
             required
           />
 
+          <label>Estimated time needed</label>
+          <select value={durationHours} onChange={(e) => setDurationHours(e.target.value)} required>
+            <option value="0.5">30 minutes</option>
+            <option value="1">1 hour</option>
+            <option value="1.5">1.5 hours</option>
+            <option value="2">2 hours</option>
+            <option value="2.5">2.5 hours</option>
+            <option value="3">3 hours</option>
+            <option value="4">4 hours</option>
+            <option value="5">5 hours</option>
+            <option value="6">6 hours</option>
+            <option value="8">8 hours</option>
+          </select>
+
           <section className="booking-professional-matches" aria-live="polite">
             <h2>Matching professionals</h2>
             <p>We show approved professionals who provide {service} and whose listed working hours cover your selected day and time. Your preferred time is a request, not a confirmed appointment.</p>
@@ -247,6 +264,7 @@ export default function BookServicePage() {
                       <strong>{professional.full_name}</strong>
                       <small>{professional.services?.length ? professional.services.join(" · ") : professional.trade}</small>
                       <small>{professional.postcode} · {professional.experience || "Experience not listed"}</small>
+                      <small>£{(professional.hourly_rate_pence! / 100).toFixed(2)} per hour</small>
                     </span>
                     <span className="booking-professional-choice">{selectedProfessionalId === professional.id ? "Selected ✓" : "Select"}</span>
                   </button>
@@ -254,6 +272,20 @@ export default function BookServicePage() {
               </div>
             )}
           </section>
+
+          {(() => {
+            const selected = professionals.find((professional) => professional.id === selectedProfessionalId);
+            if (!selected?.hourly_rate_pence) return null;
+            const total = Math.round(selected.hourly_rate_pence * Number(durationHours));
+            return (
+              <section className="booking-professional-matches">
+                <h2>Estimated price</h2>
+                <p>{durationHours} hour(s) × £{(selected.hourly_rate_pence / 100).toFixed(2)} per hour</p>
+                <strong>Estimated customer total: £{(total / 100).toFixed(2)}</strong>
+                <p className="booking-match-hint">The professional's rate includes Havenly's platform commission. The 12% commission is deducted from the professional's earnings, not added as a separate customer fee. Final cost may change if the agreed work takes longer or a quote is accepted.</p>
+              </section>
+            );
+          })()}
 
           <label>Payment method</label>
           <select
@@ -280,7 +312,7 @@ export default function BookServicePage() {
         </form>
 
         <p className="booking-footer">
-          Your booking will be submitted as a request. If you select a professional, Havenly will include that preference with your booking.
+          Your booking will be submitted as a request. The displayed amount is an estimate based on the selected professional’s hourly rate and requested duration. No online payment is taken at this stage.
         </p>
       </div>
     </main>
