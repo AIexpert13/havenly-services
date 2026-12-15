@@ -83,6 +83,9 @@ export default function AdminPage() {
         return;
       }
 
+      const { data: pricingData } = await supabase.from("havenly_pricing_settings").select("setup_fee_pence, monthly_subscription_pence, commission_rate_bps").eq("id", true).maybeSingle();
+      if (pricingData) setPricing(pricingData);
+
       const { data: applicationData, error: applicationError } =
         await supabase
           .from("professional_applications")
