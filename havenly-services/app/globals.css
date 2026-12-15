@@ -3513,3 +3513,237 @@ body{margin:0}
 .home-register-action b{font-size:19px;line-height:1}
 .home-register-signin{margin:0;align-self:center;font-size:12px}
 @media(max-width:760px){.home-register-band{padding:24px 20px;gap:16px}.home-register-options{grid-template-columns:1fr;gap:12px}.home-register-card{min-height:unset;padding:19px}.home-register-signin{margin-top:0}}
+
+
+/* =========================================
+   MOBILE-FIRST HOMEPAGE REFINEMENT
+   Full-width layout, real service photography,
+   compact cards and thumb-friendly navigation.
+========================================= */
+.havenly-page {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+.havenly-header-inner {
+  width: min(1320px, 94%);
+}
+.home-register-band,
+.home-hero,
+.home-explainer.home-explainer-compact,
+.home-services,
+.home-trust-section,
+.home-professionals,
+.home-footer {
+  width: 100%;
+  max-width: none;
+}
+.home-hero {
+  width: min(1320px, 100%);
+}
+.home-art-photo {
+  background-image:
+    linear-gradient(180deg, rgba(16,38,56,.02) 35%, rgba(16,38,56,.56) 100%),
+    url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85");
+  background-size: cover;
+  background-position: center;
+}
+.home-service-card {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  min-height: 0;
+  text-align: left;
+}
+.home-service-image {
+  flex: 0 0 42%;
+  min-height: 205px;
+  overflow: hidden;
+  background: #e9dfc9;
+}
+.home-service-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 205px;
+  object-fit: cover;
+  transition: transform .35s ease;
+}
+.home-service-card:hover .home-service-image img {
+  transform: scale(1.04);
+}
+.home-service-copy {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  padding: 22px 24px 48px;
+}
+.home-service-copy .home-service-icon {
+  width: auto;
+  height: auto;
+  margin: 0 0 9px;
+  padding: 0;
+  background: transparent;
+  color: #9b804c;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+.home-service-copy h3 { margin-bottom: 7px; }
+.home-service-copy p { font-size: 13px; }
+.home-service-copy .home-service-arrow {
+  right: 22px;
+  bottom: 18px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.home-hero-art { min-width: 0; }
+.home-hero-content { min-width: 0; }
+.home-hero-actions a { min-height: 48px; }
+
+@media (max-width: 768px) {
+  .havenly-page { overflow-x: clip; }
+  .havenly-header-inner {
+    width: 100%;
+    min-height: 68px;
+    padding: 0 16px;
+    gap: 12px;
+  }
+  .havenly-header .havenly-logo { font-size: 25px; }
+  .havenly-header .havenly-logo-mark { width: 34px; height: 34px; }
+  .home-nav { display: none; }
+  .home-nav-cta {
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+  .home-register-band {
+    padding: 22px 16px;
+    gap: 14px;
+  }
+  .home-register-intro h2 { font-size: 27px; }
+  .home-register-card { padding: 17px; }
+  .home-hero {
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 36px 16px 30px;
+    grid-template-columns: minmax(0,1fr);
+    gap: 22px;
+  }
+  .home-hero-content { width: 100%; max-width: none; }
+  .home-hero .havenly-eyebrow { margin-bottom: 13px; }
+  .home-hero h1 {
+    max-width: 15ch;
+    font-size: clamp(36px, 9.5vw, 48px);
+    line-height: 1.08;
+    letter-spacing: -1.2px;
+    overflow-wrap: anywhere;
+  }
+  .home-hero-content > p {
+    max-width: 42ch;
+    margin: 15px 0 20px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .home-hero-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .home-primary, .home-secondary {
+    width: 100%;
+    min-height: 50px;
+  }
+  .home-location { margin-top: 17px; }
+  .home-hero-art {
+    width: 100%;
+    min-height: 0;
+    height: clamp(220px, 62vw, 300px);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+  .home-art-photo {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    border-radius: 18px;
+    background-position: center 55%;
+  }
+  .home-art-caption {
+    max-width: calc(100% - 28px);
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    transform: none;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.4;
+  }
+  .home-explainer.home-explainer-compact {
+    width: 100%;
+    padding: 34px 16px;
+    gap: 18px;
+  }
+  .home-explainer-compact .home-explainer-copy h2 {
+    font-size: 31px;
+    line-height: 1.15;
+  }
+  .home-explainer-preview { min-height: 190px; border-radius: 14px; }
+  .home-services {
+    padding: 42px 16px;
+  }
+  .home-section-heading {
+    margin-bottom: 23px;
+    text-align: left;
+  }
+  .home-section-heading h2 {
+    font-size: 31px;
+    line-height: 1.12;
+  }
+  .home-section-heading p { font-size: 14px; }
+  .home-service-grid {
+    width: 100%;
+    grid-template-columns: minmax(0,1fr);
+    gap: 12px;
+  }
+  .home-service-card {
+    width: 100%;
+    min-height: 0;
+    border-radius: 13px;
+  }
+  .home-service-image { flex-basis: 38%; min-height: 148px; }
+  .home-service-image img { min-height: 148px; }
+  .home-service-copy { padding: 15px 15px 43px; }
+  .home-service-copy h3 { font-size: 19px; }
+  .home-service-copy p { font-size: 12px; line-height: 1.45; }
+  .home-service-copy .home-service-arrow { right: 14px; bottom: 13px; font-size: 11px; }
+  .home-trust-section { padding: 40px 16px; }
+  .home-trust-grid { gap: 11px; }
+  .home-trust-grid article { padding: 19px; }
+  .home-professionals {
+    width: calc(100% - 32px);
+    margin: 24px 16px;
+    padding: 34px 22px;
+    border-radius: 16px;
+  }
+  .home-professionals h2 { font-size: 31px; }
+  .home-footer { padding: 34px 16px 20px; }
+  .home-footer-main { grid-template-columns: 1fr; gap: 25px; }
+  .home-footer-links { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px 14px; }
+  .home-footer-bottom { flex-direction: column; align-items: flex-start; margin-top: 24px; }
+}
+@media (max-width: 380px) {
+  .home-service-image { flex-basis: 34%; }
+  .home-service-copy { padding-left: 12px; padding-right: 12px; }
+  .home-service-copy p { font-size: 11px; }
+  .home-service-copy .home-service-arrow { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-service-image img { transition: none; }
+}
