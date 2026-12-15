@@ -47,14 +47,7 @@ export default function HowItWorksVideo() {
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
 
   useEffect(() => {
-    if (!playing) return;
-    if (!("speechSynthesis" in window)) {
-      const fallback = window.setTimeout(() => {
-        if (sceneIndex === scenes.length - 1) setPlaying(false);
-        else setSceneIndex((current) => current + 1);
-      }, 6500);
-      return () => window.clearTimeout(fallback);
-    }
+    if (!playing || !("speechSynthesis" in window)) return;
 
     const synth = window.speechSynthesis;
     const utterance = new SpeechSynthesisUtterance(scenes[sceneIndex].narration);
@@ -82,6 +75,15 @@ export default function HowItWorksVideo() {
       synth.cancel();
     };
   }, [playing, sceneIndex]);
+
+  useEffect(() => {
+    if (!playing || paused || supported) return;
+    const fallback = window.setTimeout(() => {
+      if (sceneIndex === scenes.length - 1) setPlaying(false);
+      else setSceneIndex((current) => current + 1);
+    }, 6500);
+    return () => window.clearTimeout(fallback);
+  }, [playing, paused, sceneIndex, supported]);
 
   useEffect(() => {
     if (!("speechSynthesis" in window) || !playing) return;
