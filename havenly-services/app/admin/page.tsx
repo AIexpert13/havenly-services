@@ -22,6 +22,7 @@ type Professional = {
   id: string;
   full_name: string;
   trade: string;
+  services: string[];
 };
 
 type Booking = {
@@ -31,6 +32,7 @@ type Booking = {
   postcode: string;
   description: string | null;
   preferred_date: string;
+  preferred_time: string | null;
   status: string;
   professional_id: string | null;
   assigned_at: string | null;
@@ -170,7 +172,7 @@ export default function AdminPage() {
         await supabase
           .from("bookings")
           .select(
-            "id, service, address, postcode, description, preferred_date, status, professional_id, assigned_at"
+            "id, service, address, postcode, description, preferred_date, preferred_time, status, professional_id, assigned_at"
           )
           .order("preferred_date", { ascending: true });
 
@@ -460,6 +462,7 @@ export default function AdminPage() {
 
                     <p>Address: {booking.address || "Not provided"}</p>
                     <p>Postcode: {booking.postcode}</p>
+                    <p>Preferred time: {booking.preferred_time || "Not specified"}</p>
                   </div>
 
                   <span className="admin-application-status">
