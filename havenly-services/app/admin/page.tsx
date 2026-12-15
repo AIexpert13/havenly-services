@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import AppointmentManager from "@/components/AppointmentManager";
 
 type Application = {
   user_id: string;
@@ -583,6 +584,8 @@ export default function AdminPage() {
           </div>
         )}
       </section>
+
+      <AppointmentManager role="admin" />
 
       <section className="dashboard-section">
         <div className="admin-applications-heading">
