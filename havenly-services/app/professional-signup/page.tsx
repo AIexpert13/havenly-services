@@ -22,7 +22,17 @@ export default function ProfessionalSignupPage() {
   const [experience, setExperience] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [success, setSuccess] = useState(false);\n  const [pricing, setPricing] = useState({ setup_fee_pence: 4900, monthly_subscription_pence: 1999, commission_rate_bps: 1200 });\n\n  useEffect(() => {\n    async function loadPricing() {\n      const supabase = createClient();\n      const { data } = await supabase.from("havenly_pricing_settings").select("setup_fee_pence, monthly_subscription_pence, commission_rate_bps").eq("id", true).maybeSingle();\n      if (data) setPricing(data);\n    }\n    loadPricing();\n  }, []);
+  const [success, setSuccess] = useState(false);
+  const [pricing, setPricing] = useState({ setup_fee_pence: 4900, monthly_subscription_pence: 1999, commission_rate_bps: 1200 });
+
+  useEffect(() => {
+    async function loadPricing() {
+      const supabase = createClient();
+      const { data } = await supabase.from("havenly_pricing_settings").select("setup_fee_pence, monthly_subscription_pence, commission_rate_bps").eq("id", true).maybeSingle();
+      if (data) setPricing(data);
+    }
+    loadPricing();
+  }, []);
 
   async function handleSignup(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
