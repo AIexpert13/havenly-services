@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "Havenly",
+    "slug": "havenly",
+    "scheme": "havenly",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "plugins": ["expo-router", "expo-secure-store"],
+    "experiments": { "typedRoutes": true },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "uk.co.havenly.app"
+    },
+    "android": {
+      "package": "uk.co.havenly.app",
+      "adaptiveIcon": { "backgroundColor": "#F4F1EA" }
+    }
+  }
+}
