@@ -43,6 +43,7 @@ export default function BookServicePage() {
   const [searchingProfessionals, setSearchingProfessionals] = useState(false);
   const [professionalSearchError, setProfessionalSearchError] = useState("");
   const [paymentMethod, setPaymentMethod] = useState("cash");
+  const [commissionRateBps, setCommissionRateBps] = useState(1200);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -61,6 +62,8 @@ export default function BookServicePage() {
         return;
       }
 
+      const { data: pricing } = await supabase.from("havenly_pricing_settings").select("commission_rate_bps").eq("id", true).maybeSingle();
+      if (pricing) setCommissionRateBps(pricing.commission_rate_bps);
       setCheckingUser(false);
     }
 
@@ -282,7 +285,7 @@ export default function BookServicePage() {
                 <h2>Estimated price</h2>
                 <p>{durationHours} hour(s) × £{(selected.hourly_rate_pence / 100).toFixed(2)} per hour</p>
                 <strong>Estimated customer total: £{(total / 100).toFixed(2)}</strong>
-                <p className="booking-match-hint">The professional's rate includes Havenly's platform commission. The 12% commission is deducted from the professional's earnings, not added as a separate customer fee. Final cost may change if the agreed work takes longer or a quote is accepted.</p>
+                <p className="booking-match-hint">The professional's rate includes Havenly's platform commission. The {(commissionRateBps / 100).toFixed(2)}% commission is deducted from the professional's earnings, not added as a separate customer fee. Final cost may change if the agreed work takes longer or a quote is accepted.</p>
               </section>
             );
           })()}
