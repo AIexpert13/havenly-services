@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 
@@ -22,7 +22,7 @@ export default function ProfessionalSignupPage() {
   const [experience, setExperience] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [success, setSuccess] = useState(false);
+  const [success, setSuccess] = useState(false);\n  const [pricing, setPricing] = useState({ setup_fee_pence: 4900, monthly_subscription_pence: 1999, commission_rate_bps: 1200 });\n\n  useEffect(() => {\n    async function loadPricing() {\n      const supabase = createClient();\n      const { data } = await supabase.from("havenly_pricing_settings").select("setup_fee_pence, monthly_subscription_pence, commission_rate_bps").eq("id", true).maybeSingle();\n      if (data) setPricing(data);\n    }\n    loadPricing();\n  }, []);
 
   async function handleSignup(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -133,6 +133,13 @@ export default function ProfessionalSignupPage() {
             <p>
               Tell us a little about yourself and your business.
             </p>
+            <div className="professional-pricing-notice">
+              <strong>Havenly professional fees</strong>
+              <p>One-off setup: £{(pricing.setup_fee_pence / 100).toFixed(2)}</p>
+              <p>Monthly subscription: £{(pricing.monthly_subscription_pence / 100).toFixed(2)}</p>
+              <p>Platform commission: {(pricing.commission_rate_bps / 100).toFixed(2)}% of each service booking</p>
+              <small>These are the current charges and may be changed by Havenly administration. The commission is deducted from your service earnings.</small>
+            </div>
           </div>
 
           {success ? (
