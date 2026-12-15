@@ -137,7 +137,8 @@ export default function AdminPage() {
           applicant?.phone || "Not provided";
       });
 
-      setApplications(applicationList);\n      setOverrideDrafts(Object.fromEntries(applicationList.flatMap((app) => (app.services?.length ? app.services : [app.trade]).map((service) => [`${app.user_id}:${service}`, app.admin_rate_overrides?.[service] ? (app.admin_rate_overrides[service] / 100).toFixed(2) : ""]))));
+      setApplications(applicationList);
+      setOverrideDrafts(Object.fromEntries(applicationList.flatMap((app) => (app.services?.length ? app.services : [app.trade]).map((service) => [`${app.user_id}:${service}`, app.admin_rate_overrides?.[service] ? (app.admin_rate_overrides[service] / 100).toFixed(2) : ""]))));
 
       const approvedApplications = applicationList.filter(
         (application) => application.status === "approved"
