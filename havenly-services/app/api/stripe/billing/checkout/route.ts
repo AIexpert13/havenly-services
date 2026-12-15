@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { requireUser } from "@/lib/payments/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { getStripe, HAVENLY_MONTHLY_PRICE_PENCE, HAVENLY_SETUP_FEE_PENCE } from "@/lib/stripe/server";
+import { getStripe } from "@/lib/stripe/server";
 
 export const runtime = "nodejs";
 
@@ -10,11 +10,11 @@ export async function POST() {
   try {
     const user = await requireUser();
     const db = createAdminClient();
-    const [{ data: profile }, { data: application }, { data: existing }, { data: setupPayment }] = await Promise.all([
+    const [{ data: profile }, { data: application }, { data: existing }, { data: setupPayment }, { data: pricing }] = await Promise.all([
       db.from("profiles").select("role, full_name").eq("id", user.id).maybeSingle(),
       db.from("professional_applications").select("status").eq("user_id", user.id).maybeSingle(),
       db.from("professional_subscriptions").select("stripe_customer_id, status").eq("professional_id", user.id).maybeSingle(),
-      db.from("professional_setup_payments").select("status").eq("professional_id", user.id).maybeSingle(),
+      db.from("professional_setup_payments").select("status").eq("professional_id", user.id).maybeSingle(),\n      db.from("havenly_pricing_settings").select("setup_fee_pence, monthly_subscription_pence").eq("id", true).maybeSingle(),
     ]);
 
     if (profile?.role !== "professional" || application?.status !== "approved") {
@@ -24,7 +24,7 @@ export async function POST() {
       return NextResponse.json({ error: "Your Havenly subscription is already active." }, { status: 409 });
     }
 
-    const includeSetupFee = setupPayment?.status !== "paid";
+    const includeSetupFee = setupPayment?.status !== "paid";\n    const monthlyPricePence = pricing?.monthly_subscription_pence ?? 1999;\n    const setupFeePence = pricing?.setup_fee_pence ?? 4900;
     const stripe = getStripe();
     let customerId = existing?.stripe_customer_id;
     if (!customerId) {
@@ -42,7 +42,7 @@ export async function POST() {
     const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = [{
       price_data: {
         currency: "gbp",
-        unit_amount: HAVENLY_MONTHLY_PRICE_PENCE,
+        unit_amount: monthlyPricePence,
         recurring: { interval: "month" as const },
         product_data: { name: "Havenly Professional Membership" },
       },
@@ -52,7 +52,7 @@ export async function POST() {
       lineItems.push({
         price_data: {
           currency: "gbp",
-          unit_amount: HAVENLY_SETUP_FEE_PENCE,
+          unit_amount: setupFeePence,
           product_data: { name: "Havenly Professional Setup Fee" },
         },
         quantity: 1,
@@ -74,7 +74,7 @@ export async function POST() {
       stripe_customer_id: customerId,
       status: "checkout_pending",
       plan_code: "professional_monthly",
-      monthly_amount: HAVENLY_MONTHLY_PRICE_PENCE,
+      monthly_amount: monthlyPricePence,
       currency: "gbp",
     }, { onConflict: "professional_id" });
 
