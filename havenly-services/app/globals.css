@@ -3236,3 +3236,39 @@ body{margin:0}
 @media(max-width:850px){.home-explainer{grid-template-columns:1fr;gap:35px;padding:70px 6%}.home-explainer-copy{max-width:600px}.home-explainer-scene{min-height:360px}}
 @media(max-width:560px){.home-explainer{padding:58px 6%}.home-explainer-scene{min-height:330px}.explainer-window{width:70%;height:250px}.explainer-home-art{height:170px}.explainer-step-card{min-width:174px;padding:9px 10px;gap:7px}.explainer-step-card strong{font-size:11px}.explainer-step-card small{font-size:8px}.step-one{left:2%;top:9%}.step-two{right:2%;top:25%}.step-three{left:2%;bottom:13%}.step-four{right:2%;bottom:8%}}
 @media(prefers-reduced-motion:reduce){.explainer-window,.explainer-progress i,.explainer-step-card{animation:none!important}.explainer-step-card{opacity:1;position:static;transform:none}.home-explainer-scene{display:flex;flex-wrap:wrap;gap:8px;padding:20px}.explainer-window{display:none}.explainer-step-card{min-width:calc(50% - 8px)}}
+
+
+/* Professional services and weekly availability */
+.professional-field-help{margin:8px 0 13px;color:#77766d;font-size:12px;line-height:1.65}
+.professional-service-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.professional-service-option{display:flex;align-items:center;gap:9px;padding:12px 13px;border:1px solid #e5ded2;background:#fbfaf6;color:#45483d;font-size:13px;cursor:pointer}
+.professional-service-option input,.professional-availability-day input{width:16px;height:16px;accent-color:#74785f}
+.professional-availability-list{display:flex;flex-direction:column;gap:8px;margin:18px 0 24px}
+.professional-availability-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 14px;border:1px solid #e8e1d6;background:#fbfaf6}
+.professional-availability-row.is-enabled{border-color:#b9aa8e;background:#fffdf9}
+.professional-availability-day{display:flex;align-items:center;gap:10px;min-width:125px;font-size:13px;color:#45483d}
+.professional-availability-times{display:flex;gap:10px}
+.professional-availability-times label{display:flex;align-items:center;gap:7px;color:#77766d;font-size:10px}
+.professional-availability-times input{width:112px;min-height:38px;padding:7px 9px;border:1px solid #e4ded2;border-radius:2px;background:#fffdf9;color:#45483d}
+.professional-availability-times input:disabled{opacity:.45}
+.professional-availability-profile{margin:28px 0;padding:30px;background:#fffdf9;border:1px solid #e8e1d6}
+.professional-availability-profile h2{margin:10px 0;font:500 27px 'Playfair Display',Georgia,serif}
+.professional-availability-profile p{color:#77766d;font-size:13px}
+.professional-availability-profile-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:20px}
+.professional-availability-profile-day{display:flex;flex-direction:column;gap:6px;padding:13px;background:#f5f1e9;color:#77766d;font-size:11px}
+.professional-availability-profile-day strong{color:#77766d;font-size:12px}
+.professional-availability-profile-day.is-available{background:#eeeee5}
+.professional-availability-profile-day.is-available strong{color:#45483d}
+.booking-professional-matches{margin:14px 0 20px;padding:18px;background:#f5f1e9;border:1px solid #e8e1d6}
+.booking-professional-matches h2{margin:0 0 8px;font:500 23px 'Playfair Display',Georgia,serif;color:#393b33}
+.booking-professional-matches>p{font-size:12px;line-height:1.6;color:#77766d}
+.booking-match-hint{padding:12px;background:#fffdf9}
+.booking-professional-list{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.booking-professional-card{display:flex;align-items:center;gap:12px;width:100%;padding:13px;text-align:left;border:1px solid #e5ded2;background:#fffdf9;color:#45483d;cursor:pointer}
+.booking-professional-card.is-selected{border-color:#8b8e72;box-shadow:inset 0 0 0 1px #8b8e72;background:#fdfcf7}
+.booking-professional-avatar{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:#e8dfd0;color:#565b49;font:500 18px 'Playfair Display',Georgia,serif}
+.booking-professional-details{display:flex;flex:1;flex-direction:column;gap:4px;min-width:0}
+.booking-professional-details strong{font-size:13px}
+.booking-professional-details small{font-size:10px;color:#77766d;overflow-wrap:anywhere}
+.booking-professional-choice{font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:#82704e;white-space:nowrap}
+@media(max-width:640px){.professional-service-options{grid-template-columns:repeat(2,minmax(0,1fr))}.professional-availability-row{align-items:flex-start;flex-direction:column}.professional-availability-times{width:100%}.professional-availability-times label{flex:1}.professional-availability-times input{width:100%;min-width:0}.professional-availability-profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.booking-professional-card{gap:9px;padding:10px}.booking-professional-choice{font-size:9px}}
