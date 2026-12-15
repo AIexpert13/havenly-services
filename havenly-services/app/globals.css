@@ -3497,3 +3497,19 @@ body{margin:0}
 .trust-footer{max-width:1120px;margin:0 auto;padding:22px 28px 35px;border-top:1px solid #e4ded2;display:flex;justify-content:space-between;color:#697783;font-size:13px}
 .trust-footer a{font-weight:700;color:var(--navy)}
 @media(max-width:700px){.trust-hero{padding:42px 20px 26px}.trust-draft-notice{display:block}.trust-draft-notice strong{display:block;margin-bottom:5px}.trust-content{padding:8px 16px 38px}.trust-callout{grid-template-columns:38px minmax(0,1fr);gap:12px;padding:18px}.trust-index{width:34px;height:34px}.trust-callout h2{font-size:20px}.trust-launch-checklist{margin:0 16px 34px;padding:24px 20px}.trust-footer{padding:20px}}
+
+
+/* Prominent registration choices directly below the main navigation */
+.home-register-band{position:relative;z-index:2;max-width:none;padding:27px clamp(22px,7vw,104px) 25px;background:#f1ede4;border-top:1px solid #e4dccd;border-bottom:1px solid #e4dccd;grid-template-columns:minmax(230px,.72fr) minmax(0,1.8fr);gap:30px}
+.home-register-intro .havenly-eyebrow{display:block;margin-bottom:8px}
+.home-register-intro h2{font-size:clamp(25px,2.5vw,32px);margin-bottom:8px}
+.home-register-options{gap:18px}
+.home-register-card{min-height:142px;justify-content:center;padding:22px 24px;background:#fff;border:1px solid #e1d8c8;border-radius:14px;box-shadow:0 5px 18px rgba(48,43,32,.045);gap:8px}
+.home-register-card:hover,.home-register-card:focus-visible{transform:translateY(-3px);border-color:#b99a5b;box-shadow:0 12px 26px rgba(48,43,32,.10);outline:none}
+.home-register-card:focus-visible{outline:3px solid rgba(185,154,91,.35);outline-offset:3px}
+.home-register-card strong{font-size:clamp(19px,2vw,23px)}
+.home-register-card>span:not(.home-register-number){font-size:13px;line-height:1.5;color:#697783}
+.home-register-action{display:flex;align-items:center;justify-content:space-between;margin-top:5px;padding-top:11px;border-top:1px solid #eee8dc;color:#806638;font-size:13px;font-style:normal;font-weight:700}
+.home-register-action b{font-size:19px;line-height:1}
+.home-register-signin{margin:0;align-self:center;font-size:12px}
+@media(max-width:760px){.home-register-band{padding:24px 20px;gap:16px}.home-register-options{grid-template-columns:1fr;gap:12px}.home-register-card{min-height:unset;padding:19px}.home-register-signin{margin-top:0}}
