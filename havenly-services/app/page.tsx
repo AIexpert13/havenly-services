@@ -17,12 +17,12 @@ function HavenlyLogo() {
 }
 
 const services = [
-  { icon: "01", title: "Cleaning", description: "A fresher, calmer space to come home to." },
-  { icon: "02", title: "Plumbing", description: "Careful help with the essentials." },
-  { icon: "03", title: "Electrical", description: "Reliable support for your home." },
-  { icon: "04", title: "Painting", description: "Thoughtful finishing touches." },
-  { icon: "05", title: "Handyman", description: "The little jobs, beautifully handled." },
-  { icon: "06", title: "Gardening", description: "Make more of your outdoor space." },
+  { icon: "01", title: "Cleaning", description: "A fresher, calmer space to come home to.", image: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=80", alt: "Professional cleaner caring for a bright home" },
+  { icon: "02", title: "Plumbing", description: "Careful help with the essentials.", image: "https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=900&q=80", alt: "Plumber working on a home installation" },
+  { icon: "03", title: "Electrical", description: "Reliable support for your home.", image: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&q=80", alt: "Electrician carrying out residential electrical work" },
+  { icon: "04", title: "Painting", description: "Thoughtful finishing touches.", image: "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=900&q=80", alt: "Painter refreshing an interior wall" },
+  { icon: "05", title: "Handyman", description: "The little jobs, beautifully handled.", image: "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=900&q=80", alt: "Tradesperson completing a home repair" },
+  { icon: "06", title: "Gardening", description: "Make more of your outdoor space.", image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=80", alt: "Gardener tending a green residential garden" },
 ];
 
 export default async function Home() {
@@ -142,10 +142,15 @@ export default async function Home() {
         <div className="home-service-grid">
           {services.map((service) => (
             <Link href={`/book-service?service=${encodeURIComponent(service.title)}`} className="home-service-card" key={service.title}>
-              <span className="home-service-icon">{service.icon}</span>
-              <h3>{service.title}</h3>
+              <div className="home-service-image">
+                <img src={service.image} alt={service.alt} loading="lazy" />
+              </div>
+              <div className="home-service-copy">
+                <span className="home-service-icon">{service.icon}</span>
+                <h3>{service.title}</h3>
               <p>{service.description}</p>
-              <span className="home-service-arrow">Explore service →</span>
+                <span className="home-service-arrow">Explore service →</span>
+              </div>
             </Link>
           ))}
         </div>
