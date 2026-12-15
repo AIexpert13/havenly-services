@@ -121,7 +121,7 @@ export default async function Home() {
         <div className="home-explainer-copy">
           <span className="havenly-eyebrow">HOW HAVENLY WORKS</span>
           <h2>Home help, without the hassle.</h2>
-          <p>See how to choose a service, send a request and connect with an approved professional in our short narrated guide.</p>
+          <p>See how to choose a service, send a request and connect with a professional in our short narrated guide.</p>
           <Link href="/how-it-works" className="home-explainer-link">Watch the 2-minute guide <span>▶</span></Link>
         </div>
         <Link href="/how-it-works" className="home-explainer-preview" aria-label="Watch the Havenly how it works video">
@@ -183,7 +183,7 @@ export default async function Home() {
 
       <footer className="home-footer">
         <div className="home-footer-main">
-          <div><HavenlyLogo /><p>Quality home services. Trusted professionals. On demand.</p></div>
+          <div><HavenlyLogo /><p>Home services. Independent professionals. One place to arrange them.</p></div>
           <div className="home-footer-links">
             <div><strong>Customers</strong><Link href="/signup">Customer registration</Link><Link href="/login">Customer sign in</Link><Link href="/dashboard">Customer dashboard</Link><Link href="/book-service">Book a service</Link></div>
             <div><strong>Professionals</strong><Link href="/professional-signup">Professional registration</Link><Link href="/professional-dashboard">Professional dashboard</Link></div>
