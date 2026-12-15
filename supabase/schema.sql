@@ -574,3 +574,13 @@ create policy "Authenticated users can read Havenly pricing"
 on public.havenly_pricing_settings
 for select to authenticated
 using (true);
+
+
+-- Publicly display current Havenly professional fees on the registration page.
+drop policy if exists "Authenticated users can read Havenly pricing" on public.havenly_pricing_settings;
+create policy "Authenticated users can read Havenly pricing"
+on public.havenly_pricing_settings
+for select to anon, authenticated
+using (true);
+grant select on public.havenly_pricing_settings to anon, authenticated;
+grant update on public.havenly_pricing_settings to authenticated;
