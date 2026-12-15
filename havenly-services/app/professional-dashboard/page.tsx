@@ -40,6 +40,7 @@ export default function ProfessionalDashboard() {
   const [hourlyRates, setHourlyRates] = useState<Record<string, string>>({});
   const [savingRates, setSavingRates] = useState(false);
   const [ratesMessage, setRatesMessage] = useState("");
+  const [platformPricing, setPlatformPricing] = useState({ setup_fee_pence: 4900, monthly_subscription_pence: 1999, commission_rate_bps: 1200 });
   const [loading, setLoading] = useState(true);
   const [signingOut, setSigningOut] = useState(false);
 
@@ -70,6 +71,8 @@ export default function ProfessionalDashboard() {
       }
 
       setName(profile.full_name || "Professional");
+      const { data: pricingData } = await supabase.from("havenly_pricing_settings").select("setup_fee_pence, monthly_subscription_pence, commission_rate_bps").eq("id", true).maybeSingle();
+      if (pricingData) setPlatformPricing(pricingData);
 
       const { data: applicationData } = await supabase
         .from("professional_applications")
@@ -354,13 +357,15 @@ export default function ProfessionalDashboard() {
           <div>
             <span className="professional-card-label">YOUR SERVICE PRICING</span>
             <h2>Set your hourly rates</h2>
-            <p>Set the hourly price customers will see for each service. Havenly's commission is deducted from your service earnings. Your current platform fees are £49 one-off setup, £19.99 per month and 12% commission, subject to admin changes.</p>
+            <p>Set the hourly price customers will see for each service. Havenly deducts its commission from your service earnings. Current platform charges: £{(platformPricing.setup_fee_pence / 100).toFixed(2)} one-off setup, £{(platformPricing.monthly_subscription_pence / 100).toFixed(2)} per month and {(platformPricing.commission_rate_bps / 100).toFixed(2)}% commission. These can be changed by Havenly administration.</p>
           </div>
           <div className="professional-fields-grid">
+<p className="professional-field-help">Your estimated earnings after Havenly commission, before any payment processing fees, are shown below for each rate.</p>
             {(application?.services || (application?.trade ? [application.trade] : [])).map((service) => (
               <label className="professional-field" key={service}>
                 {service} hourly rate (£)
                 <input type="number" min="1" step="0.50" value={hourlyRates[service] || ""} onChange={(event) => setHourlyRates((current) => ({ ...current, [service]: event.target.value }))} placeholder="e.g. 30.00" />
+                {hourlyRates[service] && Number(hourlyRates[service]) > 0 && <small>Estimated after commission: £{(Number(hourlyRates[service]) * (1 - platformPricing.commission_rate_bps / 10000)).toFixed(2)} per hour</small> }
               </label>
             ))}
           </div>
