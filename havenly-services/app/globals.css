@@ -3282,3 +3282,42 @@ body{margin:0}
 .professional-save-availability{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 20px;border:0;background:#464a3e;color:#fff;font-size:11px;letter-spacing:.07em;text-transform:uppercase;cursor:pointer}
 .professional-save-availability:disabled{opacity:.55;cursor:wait}
 .professional-availability-message{font-size:12px;color:#77766d}
+
+
+/* Professional pricing and admin controls */
+.professional-pricing-notice,
+.admin-rate-overrides {
+  margin: 22px 0;
+  padding: 20px;
+  border: 1px solid #e6dfd2;
+  border-radius: 14px;
+  background: #f8f5ee;
+}
+.professional-pricing-notice strong,
+.admin-rate-overrides > strong {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--navy);
+}
+.professional-pricing-notice p {
+  margin: 6px 0;
+  font-weight: 600;
+}
+.professional-pricing-notice small {
+  display: block;
+  margin-top: 10px;
+  line-height: 1.5;
+  color: #6c716f;
+}
+.admin-rate-overrides .admin-assignment-controls {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(140px, 220px) auto;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+@media (max-width: 640px) {
+  .admin-rate-overrides .admin-assignment-controls {
+    grid-template-columns: 1fr;
+  }
+}
