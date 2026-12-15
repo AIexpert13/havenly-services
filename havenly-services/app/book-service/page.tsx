@@ -15,6 +15,15 @@ const services = [
   "Gardening",
 ];
 
+const servicePhotos: Record<string, string> = {
+  Cleaning: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=500&q=80",
+  Plumbing: "https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=500&q=80",
+  Electrical: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=500&q=80",
+  Painting: "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=500&q=80",
+  Handyman: "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=500&q=80",
+  Gardening: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=500&q=80",
+};
+
 type MatchingProfessional = {
   id: string;
   full_name: string;
@@ -262,7 +271,7 @@ export default function BookServicePage() {
                     aria-pressed={selectedProfessionalId === professional.id}
                     onClick={() => setSelectedProfessionalId(professional.id)}
                   >
-                    <span className="booking-professional-avatar">{professional.full_name.trim().charAt(0).toUpperCase()}</span>
+                    <img className="booking-professional-photo" src={servicePhotos[service]} alt={service + " professional service"} loading="lazy" />
                     <span className="booking-professional-details">
                       <strong>{professional.full_name}</strong>
                       <small>{professional.services?.length ? professional.services.join(" · ") : professional.trade}</small>
