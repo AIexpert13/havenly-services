@@ -586,6 +586,7 @@ export default function AdminPage() {
                 <div className="admin-application-details">
                   <span>📍 {application.postcode}</span>
                   <span>💼 {application.experience} experience</span>
+                  <span>🕒 {Object.entries(application.availability || {}).map(([day, hours]) => day.charAt(0).toUpperCase() + day.slice(1) + " " + hours.start + "–" + hours.end).join(" · ") || "Availability not provided"}</span>
                 </div>
 
                 {application.status === "pending" && (
