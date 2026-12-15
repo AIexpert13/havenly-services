@@ -3471,3 +3471,29 @@ body{margin:0}
 .home-trust-grid p{font-size:13px;line-height:1.65;color:#697783;margin:0}
 .home-trust-link{display:block;width:max-content;max-width:100%;margin:24px auto 0;font-size:13px}
 @media(max-width:760px){.home-register-band{grid-template-columns:1fr;gap:20px;padding:28px 20px}.home-register-options{grid-template-columns:1fr}.home-register-signin{grid-column:1;margin:0;text-align:left}.home-trust-section{padding:42px 20px}.home-trust-grid{grid-template-columns:1fr}}
+
+
+/* Havenly trust and safety information page */
+.trust-page{min-height:100vh;background:#f7f4ed}
+.trust-hero{max-width:1120px;margin:0 auto;padding:68px 28px 38px}
+.trust-hero h1{max-width:760px;font-family:Georgia,serif;font-size:clamp(36px,5vw,58px);line-height:1.08;margin:12px 0;color:var(--navy)}
+.trust-hero>p{max-width:680px;color:#697783;font-size:17px;line-height:1.65}
+.trust-draft-notice{display:flex;gap:15px;align-items:flex-start;max-width:850px;margin-top:28px;padding:17px 19px;background:#f2ead8;border:1px solid #dfd0ad;border-radius:10px;color:#55482f;font-size:13px;line-height:1.6}
+.trust-draft-notice strong{white-space:nowrap;color:#71592d}
+.trust-content{max-width:1120px;margin:0 auto;padding:12px 28px 56px;display:flex;flex-direction:column;gap:13px}
+.trust-callout{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;padding:25px;background:#fff;border:1px solid #e8e1d5;border-radius:13px}
+.trust-index{display:flex;width:42px;height:42px;align-items:center;justify-content:center;border-radius:50%;background:#f2ead8;color:#8b713b;font-size:12px;font-weight:700}
+.trust-callout h2{font-family:Georgia,serif;font-size:23px;margin:4px 0 10px;color:var(--navy)}
+.trust-callout p{margin:0 0 10px;color:#5f6e79;font-size:14px;line-height:1.72}
+.trust-callout p:last-child{margin-bottom:0}
+.trust-callout strong{color:var(--navy)}
+.trust-launch-checklist{max-width:1064px;margin:0 auto 50px;padding:34px;background:#17334c;color:#fff;border-radius:16px}
+.trust-launch-checklist .havenly-eyebrow{color:#e9dfc9}
+.trust-launch-checklist h2{font-family:Georgia,serif;font-size:clamp(25px,3vw,34px);margin:8px 0 20px}
+.trust-launch-checklist ul{padding-left:21px;margin:0;display:grid;gap:12px}
+.trust-launch-checklist li{padding-left:4px;color:#e8edf0;line-height:1.55;font-size:14px}
+.trust-launch-checklist>p{margin:20px 0 0;color:#d5e0e6;font-size:12px;line-height:1.6}
+.trust-launch-checklist .home-trust-link{color:#f0dcae;margin:22px 0 0}
+.trust-footer{max-width:1120px;margin:0 auto;padding:22px 28px 35px;border-top:1px solid #e4ded2;display:flex;justify-content:space-between;color:#697783;font-size:13px}
+.trust-footer a{font-weight:700;color:var(--navy)}
+@media(max-width:700px){.trust-hero{padding:42px 20px 26px}.trust-draft-notice{display:block}.trust-draft-notice strong{display:block;margin-bottom:5px}.trust-content{padding:8px 16px 38px}.trust-callout{grid-template-columns:38px minmax(0,1fr);gap:12px;padding:18px}.trust-index{width:34px;height:34px}.trust-callout h2{font-size:20px}.trust-launch-checklist{margin:0 16px 34px;padding:24px 20px}.trust-footer{padding:20px}}
