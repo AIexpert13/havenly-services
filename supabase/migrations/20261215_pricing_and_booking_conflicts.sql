@@ -48,7 +48,8 @@ for all to authenticated
 using (public.is_havenly_admin())
 with check (public.is_havenly_admin());
 
-grant select on public.havenly_pricing_settings to anon, authenticated;\ngrant update on public.havenly_pricing_settings to authenticated;
+grant select on public.havenly_pricing_settings to anon, authenticated;
+grant update on public.havenly_pricing_settings to authenticated;
 
 -- Professionals can change their own rate card, while admins retain control.
 grant update (hourly_rates) on public.professional_applications to authenticated;
