@@ -308,3 +308,9 @@ revoke all on function public.admin_set_professional_rate_override(uuid,text,int
 revoke all on function public.admin_update_professional_status(uuid,text) from public;
 grant execute on function public.admin_set_professional_rate_override(uuid,text,integer) to authenticated;
 grant execute on function public.admin_update_professional_status(uuid,text) to authenticated;
+
+drop policy if exists "Authenticated users can read Havenly pricing" on public.havenly_pricing_settings;
+create policy "Authenticated users can read Havenly pricing"
+on public.havenly_pricing_settings
+for select to authenticated
+using (true);
