@@ -113,16 +113,42 @@ export default function ProfessionalDashboard() {
       day,
       { start: availabilityDraft[day].start, end: availabilityDraft[day].end },
     ]));
-    const { error: saveError } = await supabase
+    const { data: savedApplication, error: saveError } = await supabase
       .from("professional_applications")
       .update({ availability: nextAvailability })
-      .eq("user_id", user.id);
+      .eq("user_id", user.id)
+      .select("availability")
+      .maybeSingle();
 
     if (saveError) {
-      setAvailabilityMessage(saveError.message);
+      console.error("Havenly availability save failed:", {
+        code: saveError.code,
+        message: saveError.message,
+        details: saveError.details,
+        hint: saveError.hint,
+      });
+      setAvailabilityMessage(
+        saveError.message.includes("permission") || saveError.code === "42501"
+          ? "Your availability could not be saved because your account does not have permission. Please contact Havenly support."
+          : `We couldn't save your availability: ${saveError.message}`
+      );
+    } else if (!savedApplication) {
+      console.error("Havenly availability update affected no rows. Check the professional_applications UPDATE policy and user_id.");
+      setAvailabilityMessage(
+        "No profile was updated. Please sign out and back in, then try again. If this continues, the Supabase availability update policy needs checking."
+      );
     } else {
-      setApplication((current) => current ? { ...current, availability: nextAvailability } : current);
-      setAvailabilityMessage("Your weekly availability has been saved.");
+      const persistedAvailability = savedApplication.availability || {};
+      setApplication((current) => current ? { ...current, availability: persistedAvailability } : current);
+      setAvailabilityDraft(Object.fromEntries(dashboardWeekdays.map((day) => [
+        day,
+        {
+          enabled: Boolean(persistedAvailability[day]),
+          start: persistedAvailability[day]?.start || "09:00",
+          end: persistedAvailability[day]?.end || "17:00",
+        },
+      ])));
+      setAvailabilityMessage("Availability saved and confirmed. Customers can now see the days and hours you selected.");
     }
     setSavingAvailability(false);
   }
