@@ -584,3 +584,23 @@ for select to anon, authenticated
 using (true);
 grant select on public.havenly_pricing_settings to anon, authenticated;
 grant update on public.havenly_pricing_settings to authenticated;
+
+
+-- A GiST exclusion constraint is the final concurrency-safe guard against
+-- overlapping active bookings for the same professional.
+create extension if not exists btree_gist;
+alter table public.bookings
+  drop constraint if exists bookings_no_professional_overlap;
+alter table public.bookings
+  add constraint bookings_no_professional_overlap
+  exclude using gist (
+    professional_id with =,
+    tsrange(preferred_date + preferred_time, preferred_date + preferred_end_time, '[)') with &&
+  )
+  where (
+    professional_id is not null
+    and preferred_date is not null
+    and preferred_time is not null
+    and preferred_end_time is not null
+    and status in ('requested','accepted')
+  );
