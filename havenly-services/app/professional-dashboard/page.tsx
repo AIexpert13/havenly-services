@@ -217,6 +217,7 @@ export default function ProfessionalDashboard() {
         </Link>
 
         <div className="professional-topbar-actions">
+          <Link href="#professional-appointments" className="professional-account-label">Manage appointments</Link>
           <span className="professional-account-label">
             Professional account
           </span>
@@ -254,6 +255,8 @@ export default function ProfessionalDashboard() {
             <BriefcaseBusiness size={42} strokeWidth={1.3} />
           </div>
         </section>
+
+        <AppointmentManager role="professional" />
 
         <section className="professional-status-card">
           <div className="professional-status-icon">
@@ -385,8 +388,6 @@ export default function ProfessionalDashboard() {
           </button>
           {!approved && <p>Your rates can be saved once your application is approved.</p>}
         </section>
-
-        <AppointmentManager role="professional" />
 
         <footer className="professional-dashboard-footer">
           <span>havenly<span className="professional-brand-dot">.</span></span>
