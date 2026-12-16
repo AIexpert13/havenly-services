@@ -196,7 +196,7 @@ export default async function Home() {
               {service.title === "Window Cleaning" && (
                 <img
                   className="home-service-window-image"
-                  src="/images/window-cleaning.webp"
+                  src="/images/window-cleaning.png"
                   alt="Professional window cleaner washing a home's exterior windows"
                   loading="lazy"
                 />
