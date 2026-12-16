@@ -1,118 +1,215 @@
+
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { createClient } from "../../lib/supabase/client";
+import { useRouter } from "next/navigation";
+import { createClient } from "@/lib/supabase/client";
 
-export default function SignupPage() {
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [message, setMessage] = useState("");
-  const [loading, setLoading] = useState(false);
+type Booking = {
+  id: string;
+  service: string;
+  postcode: string;
+  description: string | null;
+  preferred_date: string;
+  payment_method: string;
+  status: string;
+};
 
-  async function handleSignup(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setLoading(true);
-    setMessage("");
+const services = [
+  { name: "Cleaning", icon: "✨" },
+  { name: "Plumbing", icon: "🔧" },
+  { name: "Electrical", icon: "💡" },
+  { name: "Painting", icon: "🎨" },
+  { name: "Handyman", icon: "🛠️" },
+  { name: "Gardening", icon: "🌿" },
+];
 
-    try {
+export default function DashboardPage() {
+  const router = useRouter();
+
+  const [name, setName] = useState("Customer");
+  const [bookings, setBookings] = useState<Booking[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    async function loadDashboard() {
       const supabase = createClient();
-      const { error } = await supabase.auth.signUp({
-        email,
-        password,
-        options: {
-          emailRedirectTo: `${window.location.origin}/login`,
-          data: { full_name: name, phone, role: "customer", legal_acceptance: { terms_version: "2026-12-16-v1", accepted_at: new Date().toISOString(), terms_url: "/legal#customer-terms", privacy_notice_version: "2026-12-16-v1" } },
-        },
-      });
+      const { data: { user }, error: authError } =
+        await supabase.auth.getUser();
 
-      if (error) throw error;
-      setMessage("Registration successful! Please check your email to confirm your account.");
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Registration failed.");
-    } finally {
+      if (authError || !user) {
+        router.replace("/login");
+        return;
+      }
+
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("full_name")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      if (profile?.full_name) {
+        setName(profile.full_name);
+      }
+
+      const { data, error: bookingError } = await supabase
+        .from("bookings")
+        .select(
+          "id, service, postcode, description, preferred_date, payment_method, status"
+        )
+        .eq("customer_id", user.id)
+        .order("preferred_date", { ascending: false });
+
+      if (bookingError) {
+        setError("We couldn't load your bookings. Please refresh the page.");
+      } else {
+        setBookings((data || []) as Booking[]);
+      }
+
       setLoading(false);
     }
+
+    loadDashboard();
+  }, [router]);
+
+  async function handleSignOut() {
+    const supabase = createClient();
+    await supabase.auth.signOut();
+    router.replace("/login");
+    router.refresh();
+  }
+
+  function formatDate(date: string) {
+    if (!date) return "Date not specified";
+
+    return new Date(date).toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
+  }
+
+  function statusClass(status: string) {
+    const value = status.toLowerCase();
+
+    if (value === "completed") return "completed";
+    if (value === "approved") return "approved";
+    if (value === "rejected" || value === "cancelled") return "rejected";
+
+    return "pending";
   }
 
   return (
-    <main className="customer-signup-page">
-      <header className="customer-signup-topbar">
-        <Link href="/" className="professional-brand">
-          <span className="professional-brand-icon">⌂</span>
-          havenly<span>.</span>
+    <main className="havenly-dashboard">
+      <header className="dashboard-header">
+        <Link href="/" className="dashboard-logo">
+          <span className="dashboard-logo-icon">⌂</span>
+          havenly.
         </Link>
-        <Link href="/login" className="professional-top-login">
-          Already have an account? Sign in
-        </Link>
+
+        <nav>
+          <Link href="/">Home</Link>
+          <a href="#my-bookings">My bookings</a>
+          <button onClick={handleSignOut}>Sign out</button>
+        </nav>
       </header>
 
-      <section className="customer-signup-layout">
-        <aside className="customer-signup-story">
-          <span className="professional-side-label">WELCOME TO HAVENLY</span>
-          <h1>A little more time for the things that feel like <em>home.</em></h1>
-          <p>Create your account to request trusted home services, keep your bookings together and make looking after your home a little easier.</p>
-          <div className="customer-signup-benefits">
-            <div><span>01</span><p>One place for your home service requests</p></div>
-            <div><span>02</span><p>Keep track of upcoming and past bookings</p></div>
-            <div><span>03</span><p>A simple way to connect with local professionals</p></div>
-          </div>
-          <div className="customer-signup-location">✦ &nbsp; Starting in Bedford, England</div>
-        </aside>
+      <section className="dashboard-welcome">
+        <div>
+          <span className="dashboard-eyebrow">YOUR HAVENLY ACCOUNT</span>
+          <h1>Welcome back, {name}.</h1>
+          <p>Your home deserves the best care. What can we help with today?</p>
+        </div>
 
-        <section className="customer-signup-panel">
-          <div className="customer-signup-heading">
-            <span className="professional-form-kicker">CUSTOMER REGISTRATION</span>
-            <h2>Create your account.</h2>
-            <p>Just a few details to get started.</p>
-          </div>
-
-          <form onSubmit={handleSignup} className="customer-signup-form">
-            <div className="customer-signup-field">
-              <label htmlFor="customer-name">Full name</label>
-              <input id="customer-name" type="text" autoComplete="name" placeholder="Your full name" value={name} onChange={(e) => setName(e.target.value)} required />
-            </div>
-            <div className="customer-signup-field">
-              <label htmlFor="customer-phone">Phone number</label>
-              <input id="customer-phone" type="tel" autoComplete="tel" placeholder="Your phone number" value={phone} onChange={(e) => setPhone(e.target.value)} required />
-            </div>
-            <div className="customer-signup-field customer-signup-field-full">
-              <label htmlFor="customer-email">Email address</label>
-              <input id="customer-email" type="email" autoComplete="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
-            </div>
-            <div className="customer-signup-field customer-signup-field-full">
-              <label htmlFor="customer-password">Create a password</label>
-              <input id="customer-password" type="password" autoComplete="new-password" minLength={8} placeholder="At least 8 characters" value={password} onChange={(e) => setPassword(e.target.value)} required />
-              <small>Use at least 8 characters.</small>
-            </div>
-
-            <div className="legal-consent-group">
-              <label className="legal-consent">
-                <input type="checkbox" name="customer-terms" required />
-                <span>I have read and agree to the <Link href="/legal#customer-terms" target="_blank">Customer Terms and Conditions</Link>.</span>
-              </label>
-              <label className="legal-consent">
-                <input type="checkbox" name="customer-privacy" required />
-                <span>I acknowledge the <Link href="/legal#privacy" target="_blank">Privacy Notice</Link> and understand how my information is used to provide the service.</span>
-              </label>
-            </div>
-
-            {message && <p className={message.startsWith("Registration successful") ? "customer-signup-success" : "professional-error-message"} role="status">{message}</p>}
-
-            <button type="submit" className="professional-submit-button" disabled={loading}>
-              {loading ? "Creating your account..." : "Create customer account"} <span>→</span>
-            </button>
-          </form>
-
-          <p className="customer-signup-switch">Are you a service professional? <Link href="/professional-signup">Apply to join Havenly</Link></p>
-          <p className="customer-signup-terms">You can review our <Link href="/legal#cancellations">Cancellation Policy</Link> and <Link href="/legal#complaints">Complaints Process</Link> before making a booking.</p>
-        </section>
+        <Link href="/book-service" className="dashboard-book-button">
+          Book a service
+        </Link>
       </section>
 
-      <footer className="professional-page-footer">
-        <span>© {new Date().getFullYear()} Havenly Services</span>
+      <section className="dashboard-section">
+        <div className="dashboard-section-heading">
+          <div>
+            <span className="dashboard-eyebrow">OUR SERVICES</span>
+            <h2>How can we help?</h2>
+          </div>
+        </div>
+
+        <div className="dashboard-services">
+          {services.map((service) => (
+            <Link
+              href={`/book-service?service=${encodeURIComponent(service.name)}`}
+              className="dashboard-service-card"
+              key={service.name}
+            >
+              <span>{service.icon}</span>
+              <strong>{service.name}</strong>
+              <small>Book this service →</small>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="dashboard-section" id="my-bookings">
+        <div className="dashboard-section-heading">
+          <div>
+            <span className="dashboard-eyebrow">YOUR ACTIVITY</span>
+            <h2>My bookings</h2>
+          </div>
+
+          <span className="dashboard-booking-count">
+            {bookings.length} {bookings.length === 1 ? "booking" : "bookings"}
+          </span>
+        </div>
+
+        {loading ? (
+          <div className="dashboard-empty">Loading your bookings...</div>
+        ) : error ? (
+          <div className="dashboard-empty">{error}</div>
+        ) : bookings.length === 0 ? (
+          <div className="dashboard-empty">
+            <span>🏡</span>
+            <h3>Your home journey starts here.</h3>
+            <p>You haven't made any bookings yet.</p>
+            <Link href="/book-service" className="dashboard-book-button">
+              Book your first service
+            </Link>
+          </div>
+        ) : (
+          <div className="dashboard-bookings">
+            {bookings.map((booking) => (
+              <article className="dashboard-booking-card" key={booking.id}>
+                <div className="dashboard-booking-main">
+                  <div>
+                    <h3>{booking.service}</h3>
+                    <p>{booking.postcode}</p>
+                    {booking.description && (
+                      <p>{booking.description}</p>
+                    )}
+                  </div>
+
+                  <span
+                    className={`dashboard-status ${statusClass(booking.status)}`}
+                  >
+                    {booking.status}
+                  </span>
+                </div>
+
+                <div className="dashboard-booking-details">
+                  <span>📅 {formatDate(booking.preferred_date)}</span>
+                  <span>
+                    💳 {booking.payment_method || "Not specified"}
+                  </span>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <footer className="dashboard-footer">
+        <Link href="/">havenly.</Link>
         <span>Quality home services. Trusted professionals. On demand.</span>
       </footer>
     </main>
