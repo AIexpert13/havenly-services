@@ -24,7 +24,7 @@ export default function SignupPage() {
         password,
         options: {
           emailRedirectTo: `${window.location.origin}/login`,
-          data: { full_name: name, phone, role: "customer", legal_acceptance: { terms_version: "2026-12-16-v2", accepted_at: new Date().toISOString(), terms_url: "/legal#customer-terms", privacy_notice_version: "2026-12-16-v2" } },
+          data: { full_name: name, phone, role: "customer", legal_acceptance: { terms_version: "2026-12-16-v3", accepted_at: new Date().toISOString(), terms_url: "/legal#customer-terms", privacy_notice_version: "2026-12-16-v2" } },
         },
       });
 
@@ -60,7 +60,7 @@ export default function SignupPage() {
             <div><span>03</span><p>A simple way to connect with local professionals</p></div>
           </div>
           <div className="customer-signup-location">✦ &nbsp; Starting in Bedford, England</div>
-          <div className="customer-signup-pricing-note"><strong>Clear booking prices</strong><p>Compare each approved professional’s published hourly rate and see an estimated total before sending a booking request. No online payment is taken at this stage.</p><strong>Manage every appointment</strong><p>Track requests, accept or decline proposed changes, request a new time and cancel appointments from your customer dashboard.</p></div>
+          <div className="customer-signup-pricing-note"><strong>Pay your professional directly</strong><p>You agree the service price with your chosen professional and pay them directly when the service is provided. Havenly does not collect or hold your service payment. Havenly's commission is paid by the professional and is not an extra charge to you.</p><strong>Clear booking prices</strong><p>Compare each approved professional’s published hourly rate and see an estimated total before sending a booking request. No online payment is taken at this stage.</p><strong>Manage every appointment</strong><p>Track requests, accept or decline proposed changes, request a new time and cancel appointments from your customer dashboard.</p></div>
         </aside>
 
         <section className="customer-signup-panel">
