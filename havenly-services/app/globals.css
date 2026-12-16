@@ -3569,3 +3569,20 @@ body{margin:0}
 .professional-dashboard-offer{margin:20px 0 25px}
 
 @media(max-width:640px){.professional-offer-banner{padding:18px 15px;margin:0 0 18px;border-radius:11px}.professional-offer-banner p{font-size:12px}.professional-dashboard-offer{margin:15px 0 20px}}
+
+
+/* Havenly promotional flyer section */
+.home-flyer-promo{max-width:1280px;margin:0 auto;padding:76px 7%;display:grid;grid-template-columns:minmax(0,.8fr) minmax(320px,1fr);align-items:center;gap:clamp(28px,5vw,68px);background:linear-gradient(135deg,#f7f4ed 0%,#fff 55%,#edf3e9 100%)}
+.home-flyer-promo-copy{max-width:480px}
+.home-flyer-promo-copy h2{margin:0;color:#17334c;font:normal clamp(32px,4vw,48px)/1.13 Georgia,serif;letter-spacing:-.6px}
+.home-flyer-promo-copy p{margin:20px 0 25px;color:#697783;font-size:15px;line-height:1.8}
+.home-flyer-promo-copy>small{display:block;margin-top:20px;color:#8a969e;font-size:12px}
+.home-flyer-promo-actions{display:flex;flex-wrap:wrap;gap:11px}
+.home-flyer-primary,.home-flyer-secondary{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:13px 19px;border-radius:7px;font-size:12px;font-weight:700}
+.home-flyer-primary{background:#17334c;color:#fff}
+.home-flyer-secondary{border:1px solid #d7c8a8;color:#17334c}
+.home-flyer-image-link{position:relative;display:block;max-width:570px;margin:0 auto;width:100%;overflow:hidden;border-radius:18px;background:#073d2c;box-shadow:0 22px 55px rgba(16,38,56,.18);transition:transform .2s ease,box-shadow .2s ease}
+.home-flyer-image-link:hover{transform:translateY(-4px);box-shadow:0 28px 65px rgba(16,38,56,.23)}
+.home-flyer-image-link img{display:block;width:100%;height:auto;aspect-ratio:1216/1292;object-fit:contain}
+.home-flyer-image-link>span{position:absolute;right:14px;bottom:14px;padding:10px 14px;border-radius:30px;background:rgba(255,255,255,.95);color:#17334c;font-size:11px;font-weight:700;box-shadow:0 4px 15px rgba(0,0,0,.14)}
+@media(max-width:760px){.home-flyer-promo{grid-template-columns:1fr;padding:48px 6%;gap:26px}.home-flyer-promo-copy{max-width:none}.home-flyer-promo-copy h2{font-size:clamp(30px,8vw,40px)}.home-flyer-promo-copy p{font-size:14px;margin:14px 0 20px}.home-flyer-image-link{max-width:520px;border-radius:12px}.home-flyer-image-link>span{right:9px;bottom:9px;padding:8px 11px;font-size:10px}}
