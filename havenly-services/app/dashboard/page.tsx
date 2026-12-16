@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import AppointmentManager from "@/components/AppointmentManager";
 
 type Booking = {
   id: string;
@@ -207,6 +208,8 @@ export default function DashboardPage() {
           </div>
         )}
       </section>
+
+      <AppointmentManager role="customer" />
 
       <footer className="dashboard-footer">
         <Link href="/">havenly.</Link>
