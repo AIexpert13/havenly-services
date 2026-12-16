@@ -254,8 +254,9 @@ revoke all on function public.havenly_effective_hourly_rate(uuid, text) from pub
 grant execute on function public.havenly_effective_hourly_rate(uuid, text) to authenticated;
 
 -- Replace matching RPC to return rates and exclude already occupied time windows.
+-- CREATE OR REPLACE makes this safe when the four-argument version is already present.
 drop function if exists public.find_available_professionals(text, date, time);
-create function public.find_available_professionals(
+create or replace function public.find_available_professionals(
   p_service text,
   p_date date,
   p_time time,
