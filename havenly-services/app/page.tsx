@@ -71,6 +71,12 @@ export default async function Home() {
         </div>
       </header>
 
+      <section className="home-free-trial" aria-label="Havenly introductory offer">
+        <span className="home-free-trial-star">✦</span>
+        <div><strong>Your first month is free</strong><span> No commitment. Cancel anytime.</span></div>
+        <Link href="/professional-signup">Join Havenly <b>→</b></Link>
+      </section>
+
       <section className="home-register-band" aria-label="Choose your Havenly account">
         <div className="home-register-intro">
           <span className="havenly-eyebrow">GET STARTED</span>
