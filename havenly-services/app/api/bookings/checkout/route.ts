@@ -15,7 +15,7 @@ export async function POST(request: Request) {
 
     const db = createAdminClient();
     const { data: pricing } = await db.from("havenly_pricing_settings").select("commission_rate_bps").eq("id", true).maybeSingle();
-    const commissionRateBps = pricing?.commission_rate_bps ?? 1200;
+    const commissionRateBps = pricing?.commission_rate_bps ?? 799;
     const { data: booking } = await db.from("bookings")
       .select("id, customer_id, service, professional_id, payment_status")
       .eq("id", body.bookingId).maybeSingle();
