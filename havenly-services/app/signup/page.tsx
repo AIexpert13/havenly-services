@@ -24,7 +24,7 @@ export default function SignupPage() {
         password,
         options: {
           emailRedirectTo: `${window.location.origin}/login`,
-          data: { full_name: name, phone, role: "customer", legal_acceptance: { terms_version: "2026-12-16-v1", accepted_at: new Date().toISOString(), terms_url: "/legal#customer-terms", privacy_notice_version: "2026-12-16-v1" } },
+          data: { full_name: name, phone, role: "customer", legal_acceptance: { terms_version: "2026-12-16-v2", accepted_at: new Date().toISOString(), terms_url: "/legal#customer-terms", privacy_notice_version: "2026-12-16-v2" } },
         },
       });
 
