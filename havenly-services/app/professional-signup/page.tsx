@@ -309,8 +309,8 @@ export default function ProfessionalSignupPage() {
       </section>
 
       <footer className="professional-page-footer">
-        <span>© 2026 Havenly Services</span>
-        <span>Bedford, United Kingdom</span>
+        <span>© {new Date().getFullYear()} Havenly Services</span>
+        <span><Link href="/legal#professional-terms">Professional terms</Link> · <Link href="/legal#privacy">Privacy</Link> · <Link href="/legal#cookies">Cookies</Link></span>
       </footer>
 
     </main>
