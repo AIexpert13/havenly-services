@@ -292,7 +292,7 @@ create table if not exists public.havenly_pricing_settings (
   id boolean primary key default true check (id),
   setup_fee_pence integer not null default 2499 check (setup_fee_pence >= 0),
   monthly_subscription_pence integer not null default 999 check (monthly_subscription_pence >= 0),
-  commission_rate_bps integer not null default 1200 check (commission_rate_bps between 0 and 10000),
+  commission_rate_bps integer not null default 799 check (commission_rate_bps between 0 and 10000),
   subscription_free_months integer not null default 1 check (subscription_free_months between 0 and 24),
   updated_at timestamptz not null default now()
 );
@@ -489,7 +489,7 @@ begin
 
   select s.commission_rate_bps into commission_bps
   from public.havenly_pricing_settings s where s.id = true;
-  commission_bps := coalesce(commission_bps, 1200);
+  commission_bps := coalesce(commission_bps, 799);
 
   new.duration_minutes := duration;
   new.preferred_end_time := (new.preferred_time + make_interval(mins => duration))::time;
