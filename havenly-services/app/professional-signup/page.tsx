@@ -86,7 +86,7 @@ export default function ProfessionalSignupPage() {
           experience: applicationExperience,
           dog_walking_profile: dogWalkingProfile,
           window_cleaning_profile: windowCleaningProfile,
-          legal_acceptance: { terms_version: "2026-12-16-v2", accepted_at: new Date().toISOString(), terms_url: "/legal#professional-terms", privacy_notice_version: "2026-12-16-v2", pricing_accepted: { setup_fee_pence: pricing.setup_fee_pence, monthly_subscription_pence: pricing.monthly_subscription_pence, commission_rate_bps: pricing.commission_rate_bps, subscription_free_months: pricing.subscription_free_months } },
+          legal_acceptance: { terms_version: "2026-12-16-v3", accepted_at: new Date().toISOString(), terms_url: "/legal#professional-terms", privacy_notice_version: "2026-12-16-v2", pricing_accepted: { setup_fee_pence: pricing.setup_fee_pence, monthly_subscription_pence: pricing.monthly_subscription_pence, commission_rate_bps: pricing.commission_rate_bps, subscription_free_months: pricing.subscription_free_months } },
         },
       },
     });
@@ -180,8 +180,8 @@ export default function ProfessionalSignupPage() {
               <p>First {pricing.subscription_free_months} {pricing.subscription_free_months === 1 ? "month" : "months"} of membership: free</p>
               <p>One-time setup fee: £{(pricing.setup_fee_pence / 100).toFixed(2)}</p>
               <p>Monthly subscription after the free period: £{(pricing.monthly_subscription_pence / 100).toFixed(2)}</p>
-              <p>Service commission: {(pricing.commission_rate_bps / 100).toFixed(2)}% of each booking</p>
-              <small>Cancel anytime. Commission is deducted from your service earnings. Final charges are shown before you subscribe.</small>
+              <p>Service commission: {(pricing.commission_rate_bps / 100).toFixed(2)}% of the agreed service value</p>
+              <small>Customers pay you directly when you provide the service. Havenly does not collect or hold the customer's service payment. You pay Havenly only the agreed commission on the service value, plus the setup fee and monthly subscription shown above. The commission is not an extra charge to the customer. The commission settlement method and timing will be confirmed before you take bookings.</small>
             </div>
           </div>
 
