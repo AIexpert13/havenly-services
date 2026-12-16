@@ -270,7 +270,7 @@ alter table public.bookings
   add column if not exists preferred_end_time time,
   add column if not exists hourly_rate_pence integer,
   add column if not exists estimated_total_pence integer,
-  add column if not exists commission_rate_bps integer not null default 1200;
+  add column if not exists commission_rate_bps integer not null default 799;
 
 alter table public.bookings
   drop constraint if exists bookings_duration_minutes_check;
@@ -290,9 +290,10 @@ alter table public.bookings
 
 create table if not exists public.havenly_pricing_settings (
   id boolean primary key default true check (id),
-  setup_fee_pence integer not null default 4900 check (setup_fee_pence >= 0),
-  monthly_subscription_pence integer not null default 1999 check (monthly_subscription_pence >= 0),
+  setup_fee_pence integer not null default 2499 check (setup_fee_pence >= 0),
+  monthly_subscription_pence integer not null default 999 check (monthly_subscription_pence >= 0),
   commission_rate_bps integer not null default 1200 check (commission_rate_bps between 0 and 10000),
+  subscription_free_months integer not null default 1 check (subscription_free_months between 0 and 24),
   updated_at timestamptz not null default now()
 );
 
