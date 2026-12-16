@@ -15,7 +15,7 @@ export async function POST() {
       db.from("professional_applications").select("status").eq("user_id", user.id).maybeSingle(),
       db.from("professional_subscriptions").select("stripe_customer_id, status").eq("professional_id", user.id).maybeSingle(),
       db.from("professional_setup_payments").select("status").eq("professional_id", user.id).maybeSingle(),
-      db.from("havenly_pricing_settings").select("setup_fee_pence, monthly_subscription_pence").eq("id", true).maybeSingle(),
+      db.from("havenly_pricing_settings").select("setup_fee_pence, monthly_subscription_pence, subscription_free_months").eq("id", true).maybeSingle(),
     ]);
 
     if (profile?.role !== "professional" || application?.status !== "approved") {
@@ -27,7 +27,9 @@ export async function POST() {
 
     const includeSetupFee = setupPayment?.status !== "paid";
     const monthlyPricePence = pricing?.monthly_subscription_pence ?? 1999;
-    const setupFeePence = pricing?.setup_fee_pence ?? 4900;
+    const setupFeePence = pricing?.setup_fee_pence ?? 2499;
+    const freeMonths = pricing?.subscription_free_months ?? 1;
+    const trialPeriodDays = freeMonths * 30;
     const stripe = getStripe();
     let customerId = existing?.stripe_customer_id;
     if (!customerId) {
@@ -68,8 +70,24 @@ export async function POST() {
       line_items: lineItems,
       success_url: `${origin}/professional-dashboard?subscription=success`,
       cancel_url: `${origin}/professional-dashboard?subscription=cancelled`,
-      metadata: { havenly_user_id: user.id, plan: "professional_monthly", setup_fee_included: String(includeSetupFee) },
-      subscription_data: { metadata: { havenly_user_id: user.id, plan: "professional_monthly", setup_fee_included: String(includeSetupFee) } },
+      metadata: {
+        havenly_user_id: user.id,
+        plan: "professional_monthly",
+        setup_fee_included: String(includeSetupFee),
+        setup_fee_pence: String(includeSetupFee ? setupFeePence : 0),
+        monthly_amount_pence: String(monthlyPricePence),
+        free_months: String(freeMonths),
+      },
+      subscription_data: {
+        ...(trialPeriodDays > 0 ? { trial_period_days: trialPeriodDays } : {}),
+        metadata: {
+          havenly_user_id: user.id,
+          plan: "professional_monthly",
+          setup_fee_included: String(includeSetupFee),
+          monthly_amount_pence: String(monthlyPricePence),
+          free_months: String(freeMonths),
+        },
+      },
     });
 
     await db.from("professional_subscriptions").upsert({
