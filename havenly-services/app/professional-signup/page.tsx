@@ -23,12 +23,12 @@ export default function ProfessionalSignupPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
-  const [pricing, setPricing] = useState({ setup_fee_pence: 4900, monthly_subscription_pence: 1999, commission_rate_bps: 1200 });
+  const [pricing, setPricing] = useState({ setup_fee_pence: 2499, monthly_subscription_pence: 999, commission_rate_bps: 799, subscription_free_months: 1 });
 
   useEffect(() => {
     async function loadPricing() {
       const supabase = createClient();
-      const { data } = await supabase.from("havenly_pricing_settings").select("setup_fee_pence, monthly_subscription_pence, commission_rate_bps").eq("id", true).maybeSingle();
+      const { data } = await supabase.from("havenly_pricing_settings").select("setup_fee_pence, monthly_subscription_pence, commission_rate_bps, subscription_free_months").eq("id", true).maybeSingle();
       if (data) setPricing(data);
     }
     loadPricing();
@@ -89,6 +89,12 @@ export default function ProfessionalSignupPage() {
         </Link>
       </header>
 
+      <section className="professional-offer-banner" aria-label="Professional introductory offer">
+        <span className="professional-offer-tag">INTRODUCTORY OFFER</span>
+        <strong>{pricing.subscription_free_months} {pricing.subscription_free_months === 1 ? "month" : "months"} free. Cancel anytime.</strong>
+        <p>£{(pricing.setup_fee_pence / 100).toFixed(2)} one-off setup, then £{(pricing.monthly_subscription_pence / 100).toFixed(2)} per month after your free period. No long-term commitment.</p>
+      </section>
+
       <section className="professional-layout">
 
         <aside className="professional-side-panel">
@@ -144,11 +150,12 @@ export default function ProfessionalSignupPage() {
               Tell us a little about yourself and your business.
             </p>
             <div className="professional-pricing-notice">
-              <strong>Havenly professional fees</strong>
-              <p>One-off setup: £{(pricing.setup_fee_pence / 100).toFixed(2)}</p>
-              <p>Monthly subscription: £{(pricing.monthly_subscription_pence / 100).toFixed(2)}</p>
-              <p>Platform commission: {(pricing.commission_rate_bps / 100).toFixed(2)}% of each service booking</p>
-              <small>These are the current charges and may be changed by Havenly administration. The commission is deducted from your service earnings.</small>
+              <strong>Your introductory Havenly offer</strong>
+              <p>First {pricing.subscription_free_months} {pricing.subscription_free_months === 1 ? "month" : "months"} of membership: free</p>
+              <p>One-off setup fee: £{(pricing.setup_fee_pence / 100).toFixed(2)} (payable at sign-up)</p>
+              <p>Monthly membership after the free period: £{(pricing.monthly_subscription_pence / 100).toFixed(2)}</p>
+              <p>Service commission: {(pricing.commission_rate_bps / 100).toFixed(2)}% of each booking</p>
+              <small>Cancel anytime. Commission is deducted from your service earnings. Final charges are shown before you subscribe.</small>
             </div>
           </div>
 
