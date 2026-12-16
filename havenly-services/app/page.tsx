@@ -171,7 +171,15 @@ export default async function Home() {
         </div>
         <div className="home-service-grid">
           {services.map((service) => (
-            <Link href={`/book-service?service=${encodeURIComponent(service.title)}`} className="home-service-card" key={service.title}>
+            <Link href={`/book-service?service=${encodeURIComponent(service.title)}`} className={`home-service-card${service.title === "Dog Walking" ? " home-service-card-dog" : ""}`} key={service.title}>
+              {service.title === "Dog Walking" && (
+                <img
+                  className="home-service-dog-image"
+                  src="/images/Dogwalking.png"
+                  alt="Dog walker enjoying an outdoor walk with a happy dog"
+                  loading="lazy"
+                />
+              )}
               <span className="home-service-icon">{service.icon}</span>
               <h3>{service.title}</h3>
               <p>{service.description}</p>
