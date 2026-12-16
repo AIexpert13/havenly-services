@@ -14,10 +14,11 @@ const services = [
   "Handyman",
   "Gardening",
   "Dog Walking",
+  "Window Cleaning",
 ];
 
 const serviceIcons: Record<string, string> = {
-  Cleaning: "✨", Plumbing: "🔧", Electrical: "💡", Painting: "🎨", Handyman: "🛠️", Gardening: "🌿", "Dog Walking": "🐕",
+  Cleaning: "✨", Plumbing: "🔧", Electrical: "💡", Painting: "🎨", Handyman: "🛠️", Gardening: "🌿", "Dog Walking": "🐕", "Window Cleaning": "🪟",
 };
 
 type MatchingProfessional = {
@@ -180,6 +181,15 @@ export default function BookServicePage() {
             <div>
               <strong>Happy walks, caring companions.</strong>
               <span>Tell us about your dog so we can help connect you with a suitable local walker.</span>
+            </div>
+          </div>
+        )}
+        {service === "Window Cleaning" && (
+          <div className="booking-window-feature">
+            <img src="/images/window-cleaning.webp" alt="Professional window cleaner at work" />
+            <div>
+              <strong>Brighter views, beautifully clean windows.</strong>
+              <span>Tell us whether you need an external clean, an internal clean or both, and let us know about access to upper floors.</span>
             </div>
           </div>
         )}
