@@ -112,7 +112,7 @@ export default function DashboardPage() {
 
         <nav>
           <Link href="/">Home</Link>
-          <a href="#my-bookings">My bookings</a>
+          <a href="#my-bookings">Manage appointments</a>
           <button onClick={handleSignOut}>Sign out</button>
         </nav>
       </header>
@@ -128,6 +128,8 @@ export default function DashboardPage() {
           Book a service
         </Link>
       </section>
+
+      <AppointmentManager role="customer" />
 
       <section className="dashboard-section">
         <div className="dashboard-section-heading">
@@ -155,8 +157,6 @@ export default function DashboardPage() {
           ))}
         </div>
       </section>
-
-      <AppointmentManager role="customer" />
 
       <footer className="dashboard-footer">
         <Link href="/">havenly.</Link>
