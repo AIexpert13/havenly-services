@@ -3163,3 +3163,50 @@ body{margin:0}
   border-left: 3px solid #a58b64;
   box-shadow: 0 8px 24px rgba(35, 38, 31, 0.12);
 }
+
+
+/* Havenly original image collection */
+.home-art-photo {
+  background-image: linear-gradient(180deg, rgba(18, 34, 43, .04) 35%, rgba(18, 34, 43, .24) 100%), url('/images/home-hero.webp') !important;
+  background-position: center;
+  background-size: cover;
+}
+.home-service-card:nth-child(1)::before { background-image: url('/images/service-cleaning.webp') !important; }
+.home-service-card:nth-child(2)::before { background-image: url('/images/service-plumbing.webp') !important; }
+.home-service-card:nth-child(3)::before { background-image: url('/images/service-electrical.webp') !important; }
+.home-service-card:nth-child(4)::before { background-image: url('/images/service-painting.webp') !important; }
+.home-service-card:nth-child(5)::before { background-image: url('/images/service-handyman.webp') !important; }
+.home-service-card:nth-child(6)::before { background-image: url('/images/service-gardening.webp') !important; }
+.home-service-card::before { background-size: cover !important; background-position: center !important; }
+.home-how {
+  background-image: linear-gradient(90deg, rgba(247,244,237,.96) 0%, rgba(247,244,237,.88) 52%, rgba(247,244,237,.42) 100%), url('/images/how-it-works.webp') !important;
+  background-position: center;
+  background-size: cover;
+}
+.home-professionals {
+  background-image: linear-gradient(90deg, rgba(16,38,56,.98) 0%, rgba(16,38,56,.91) 48%, rgba(16,38,56,.42) 100%), url('/images/professionals-banner.webp') !important;
+  background-position: center;
+  background-size: cover;
+}
+.home-professional-decoration { display: none; }
+.customer-signup-story {
+  background-image: linear-gradient(135deg, rgba(16,38,56,.94), rgba(16,38,56,.68)), url('/images/customer-registration.webp') !important;
+  background-position: center;
+  background-size: cover;
+}
+.professional-side-panel {
+  background-image: linear-gradient(135deg, rgba(16,38,56,.94), rgba(16,38,56,.68)), url('/images/professional-registration.webp') !important;
+  background-position: center;
+  background-size: cover;
+}
+.havenly-auth-page {
+  background-image: linear-gradient(90deg, rgba(16,38,56,.48), rgba(16,38,56,.16)), url('/images/sign-in.webp') !important;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+@media (max-width: 640px) {
+  .home-how { background-image: linear-gradient(rgba(247,244,237,.9), rgba(247,244,237,.9)), url('/images/how-it-works.webp') !important; }
+  .home-professionals { background-image: linear-gradient(rgba(16,38,56,.82), rgba(16,38,56,.82)), url('/images/professionals-banner.webp') !important; }
+  .havenly-auth-page { background-attachment: scroll; }
+}
