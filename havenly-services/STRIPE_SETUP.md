@@ -33,7 +33,8 @@ The website includes a floating Havenly Assistant widget backed by a simple buil
 2. Enable Connect and Express connected accounts.
 3. Configure the platform branding and support details.
 4. Create a webhook endpoint at `/api/stripe/webhooks`.
-5. Subscribe to `account.updated`, `checkout.session.completed`, `invoice.paid`, `invoice.payment_failed`, `customer.subscription.updated`, `customer.subscription.deleted`, and `charge.refunded`.
+5. In the Stripe Billing customer portal configuration, enable customers to cancel their subscription and review their billing details. This is required for the advertised self-service cancellation option.
+6. Subscribe to `account.updated`, `checkout.session.completed`, `invoice.paid`, `invoice.payment_failed`, `customer.subscription.updated`, `customer.subscription.deleted`, and `charge.refunded`.
 6. Enable Connect events for connected-account activity. Use the webhook signing secret generated for this endpoint.
 
 ## API routes included
@@ -47,7 +48,7 @@ The website includes a floating Havenly Assistant widget backed by a simple buil
 
 ## Database
 
-Review and apply `supabase/migrations/20261214_stripe_connect_marketplace.sql` in Supabase SQL Editor after taking a backup. The migration adds payment tables and booking fields without dropping existing data.
+Review and apply `supabase/migrations/20261214_stripe_connect_marketplace.sql` in Supabase SQL Editor after taking a backup. Then apply `supabase/migrations/20261216_professional_introductory_offer.sql` to set the £24.99 setup fee, £9.99 monthly price, 7.99% commission and one-month free trial. The migrations add or update payment settings without dropping existing booking data.
 
 ## Important before customer-facing launch
 
