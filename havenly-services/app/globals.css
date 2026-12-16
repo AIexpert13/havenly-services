@@ -3844,3 +3844,15 @@ body{margin:0}
   .dashboard-service-copy { padding: 10px; }
   .dashboard-service-copy strong { font-size: 17px; }
 }
+
+
+/* Professional membership introductory offer */
+.professional-offer-banner{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 24px;margin:0 auto 22px;max-width:1180px;text-align:center;background:linear-gradient(120deg,#203d35,#365747);color:#fff;border:1px solid rgba(185,154,91,.55);border-radius:14px;box-shadow:0 12px 28px rgba(32,61,53,.12)}
+.professional-offer-tag{font-size:10px;letter-spacing:.17em;font-weight:800;color:#e9d5a7}
+.professional-offer-banner strong{font-family:Georgia,serif;font-size:clamp(23px,3vw,31px);font-weight:500;color:#fff}
+.professional-offer-banner p{margin:0;max-width:760px;color:#f1eee5;font-size:13px;line-height:1.65}
+.professional-offer-button{margin-top:7px;padding:11px 19px;border:1px solid #e5d3a8;border-radius:8px;background:#f3e8cd;color:#263c32;font:700 13px Arial,Helvetica,sans-serif;cursor:pointer}
+.professional-offer-button:disabled{opacity:.6;cursor:wait}
+.professional-billing-message{color:#fff!important;font-size:12px!important}
+.professional-dashboard-offer{margin:20px 0 25px}
+@media(max-width:640px){.professional-offer-banner{padding:18px 15px;margin:0 0 18px;border-radius:11px}.professional-offer-banner p{font-size:12px}.professional-dashboard-offer{margin:15px 0 20px}}
