@@ -26,7 +26,7 @@ export async function POST() {
     }
 
     const includeSetupFee = setupPayment?.status !== "paid";
-    const monthlyPricePence = pricing?.monthly_subscription_pence ?? 1999;
+    const monthlyPricePence = pricing?.monthly_subscription_pence ?? 999;
     const setupFeePence = pricing?.setup_fee_pence ?? 2499;
     const freeMonths = pricing?.subscription_free_months ?? 1;
     const trialPeriodDays = freeMonths * 30;
