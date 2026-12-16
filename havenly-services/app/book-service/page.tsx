@@ -186,7 +186,7 @@ export default function BookServicePage() {
         )}
         {service === "Window Cleaning" && (
           <div className="booking-window-feature">
-            <img src="/images/window-cleaning.webp" alt="Professional window cleaner at work" />
+            <img src="/images/window-cleaning.png" alt="Professional window cleaner at work" />
             <div>
               <strong>Brighter views, beautifully clean windows.</strong>
               <span>Tell us whether you need an external clean, an internal clean or both, and let us know about access to upper floors.</span>
