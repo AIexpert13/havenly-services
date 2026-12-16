@@ -245,6 +245,7 @@ export default function ProfessionalSignupPage() {
                     <option value="Painting">Painting</option>
                     <option value="Handyman">Handyman</option>
                     <option value="Gardening">Gardening</option>
+                    <option value="Dog Walking">Dog Walking</option>
                     <option value="Other">Other</option>
                   </select>
                 </div>
