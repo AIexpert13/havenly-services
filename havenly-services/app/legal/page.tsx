@@ -1,11 +1,12 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 export const metadata = {
   title: "Legal information | Havenly Services",
   description: "Havenly customer and professional terms, privacy, cookies, cancellations and complaints information."
 };
 
-function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
+function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return <section className="legal-document-section" id={id}><h2>{title}</h2>{children}</section>;
 }
 
