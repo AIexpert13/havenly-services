@@ -3210,3 +3210,66 @@ body{margin:0}
   .home-professionals { background-image: linear-gradient(rgba(16,38,56,.82), rgba(16,38,56,.82)), url('/images/professionals-banner.webp') !important; }
   .havenly-auth-page { background-attachment: scroll; }
 }
+
+
+/* Prominent registration actions at the top of the current homepage */
+.home-quick-register {
+  width: min(1280px, calc(100% - 64px));
+  margin: 18px auto 0;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #fffdf8;
+  border: 1px solid #e5ddce;
+  box-shadow: 0 10px 28px rgba(52,55,47,.06);
+}
+.home-quick-register-copy { display: flex; flex-direction: column; gap: 5px; }
+.home-quick-register-kicker {
+  color: #9a805a;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+.home-quick-register-copy strong {
+  color: #34372f;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(16px, 1.8vw, 21px);
+  font-weight: 600;
+}
+.home-quick-register-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.home-quick-register-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 0 18px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.home-quick-register-actions a:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(52,55,47,.12); }
+.home-quick-customer { background: #45483d; color: #fff !important; }
+.home-quick-professional { background: #eee6d7; color: #34372f !important; border: 1px solid #d9cbb2; }
+.home-quick-register-actions a span { font-size: 17px; }
+@media (max-width: 1050px) {
+  .home-nav { gap: 13px; }
+  .home-nav a { font-size: 12px; }
+}
+@media (max-width: 760px) {
+  .home-quick-register {
+    width: calc(100% - 32px);
+    margin-top: 12px;
+    padding: 18px;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .home-quick-register-actions { display: grid; grid-template-columns: 1fr; }
+  .home-quick-register-actions a { width: 100%; min-height: 48px; }
+  .havenly-header-inner { flex-wrap: wrap; gap: 10px; }
+  .home-nav { order: 3; width: 100%; overflow-x: auto; justify-content: flex-start; padding: 8px 0 2px; }
+  .home-nav-cta { margin-left: auto; }
+}

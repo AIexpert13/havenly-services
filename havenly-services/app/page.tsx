@@ -91,12 +91,24 @@ export default async function Home() {
             <a href="#services">Services</a>
             <a href="#how-it-works">How it works</a>
             <a href="#professionals">For professionals</a>
-            <a href="#account-links">All pages</a>
+            <Link href="/signup">Customer registration</Link>
+            <Link href="/professional-signup">Professional registration</Link>
             <Link href={accountHref}>{accountLabel}</Link>
           </nav>
-          <Link href="/signup" className="home-nav-cta">Get started</Link>
+          <Link href="/professional-signup" className="home-nav-cta">Join for free</Link>
         </div>
       </header>
+
+      <section className="home-quick-register" aria-label="Register with Havenly">
+        <div className="home-quick-register-copy">
+          <span className="home-quick-register-kicker">GET STARTED WITH HAVENLY</span>
+          <strong>Join for free. Find help or grow your business.</strong>
+        </div>
+        <div className="home-quick-register-actions">
+          <Link href="/signup" className="home-quick-customer">Register as a customer <span>→</span></Link>
+          <Link href="/professional-signup" className="home-quick-professional">Register as a professional <span>→</span></Link>
+        </div>
+      </section>
 
       <section className="home-hero">
         <div className="home-hero-content">
