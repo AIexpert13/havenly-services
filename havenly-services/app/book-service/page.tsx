@@ -52,7 +52,7 @@ export default function BookServicePage() {
   const [searchingProfessionals, setSearchingProfessionals] = useState(false);
   const [professionalSearchError, setProfessionalSearchError] = useState("");
   const [paymentMethod, setPaymentMethod] = useState("cash");
-  const [commissionRateBps, setCommissionRateBps] = useState(1200);
+  const [commissionRateBps, setCommissionRateBps] = useState(799);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
