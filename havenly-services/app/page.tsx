@@ -114,10 +114,10 @@ export default async function Home() {
       <section className="home-quick-register" aria-label="Register with Havenly">
         <div className="home-quick-register-copy">
           <span className="home-quick-register-kicker">GET STARTED WITH HAVENLY</span>
-          <strong>Join for free. Find help or grow your business.</strong>
+          <strong>Customers use Havenly for free. Professionals can grow their business.</strong>
         </div>
         <div className="home-quick-register-actions">
-          <Link href="/signup" className="home-quick-customer">Register as a customer <span>→</span></Link>
+          <Link href="/signup" className="home-quick-customer">Customer registration is FREE <span>→</span></Link>
           <Link href="/professional-signup" className="home-quick-professional">Register as a professional <span>→</span></Link>
         </div>
       </section>
@@ -127,7 +127,7 @@ export default async function Home() {
           <span className="havenly-eyebrow">HOME SERVICES, CONSIDERED</span>
           <h1>Make yourself at home. We’ll take care of the rest.</h1>
           <p>
-            From everyday upkeep to pet care, find trusted local help for the home and companions you love.
+            From everyday upkeep to pet care, find trusted local help for the home and companions you love. Customer registration and bookings are free.
           </p>
           <div className="home-hero-actions">
             <Link href="/signup" className="havenly-submit home-primary">
@@ -144,6 +144,18 @@ export default async function Home() {
             <span className="home-art-caption">Thoughtful care for the place you call home.</span>
           </div>
         </div>
+      </section>
+
+
+
+      <section className="home-customer-free" aria-label="Free for customers">
+        <div className="home-customer-free-mark">£0</div>
+        <div>
+          <span className="havenly-eyebrow">FOR CUSTOMERS</span>
+          <h2>Havenly is completely free for customers.</h2>
+          <p>No customer subscription, no registration fee and no Havenly booking fee. Create an account and request services at no cost. You only pay the professional for the service you agree with them.</p>
+        </div>
+        <Link href="/signup" className="home-customer-free-cta">Create your free account <span>→</span></Link>
       </section>
 
       <section className="home-flyer-promo" aria-label="Discover Havenly services">
