@@ -211,6 +211,7 @@ export default function DashboardPage() {
       <footer className="dashboard-footer">
         <Link href="/">havenly.</Link>
         <span>Quality home services. Trusted professionals. On demand.</span>
+        <nav className="professional-legal-links"><Link href="/legal#customer-terms">Terms</Link><Link href="/legal#privacy">Privacy</Link><Link href="/legal#cancellations">Cancellations</Link></nav>
       </footer>
     </main>
   );
