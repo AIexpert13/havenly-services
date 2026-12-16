@@ -64,7 +64,7 @@ export async function POST(request: Request) {
           stripe_subscription_id: subscription.id,
           status: subscription.status,
           plan_code: "professional_monthly",
-          monthly_amount: 1999,
+          monthly_amount: Number(object.metadata?.monthly_amount_pence) || 999,
           currency: "gbp",
           // Stripe's newer API versions expose billing periods on subscription items.
           current_period_start: subscription.items.data[0]?.current_period_start
@@ -80,7 +80,7 @@ export async function POST(request: Request) {
           await db.from("professional_setup_payments").upsert({
             professional_id: userId,
             stripe_checkout_session_id: object.id,
-            amount_pence: 4900,
+            amount_pence: Number(object.metadata?.setup_fee_pence) || 2499,
             currency: "gbp",
             status: "paid",
             paid_at: new Date().toISOString(),
