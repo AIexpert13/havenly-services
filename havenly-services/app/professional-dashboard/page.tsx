@@ -198,8 +198,8 @@ export default function ProfessionalDashboard() {
     setBillingBusy(true);
     setBillingMessage("");
     try {
-      const isSubscribed = subscriptionStatus === "active" || subscriptionStatus === "trialing";
-      const endpoint = isSubscribed ? "/api/stripe/billing/portal" : "/api/stripe/billing/checkout";
+      const hasBillingAccount = !["not_started", "canceled", "incomplete_expired"].includes(subscriptionStatus);
+      const endpoint = hasBillingAccount ? "/api/stripe/billing/portal" : "/api/stripe/billing/checkout";
       const response = await fetch(endpoint, { method: "POST" });
       const result = await response.json();
       if (!response.ok || !result.url) throw new Error(result.error || "Unable to open billing.");
@@ -257,7 +257,7 @@ export default function ProfessionalDashboard() {
           <span className="professional-offer-tag">HAVENLY MEMBERSHIP</span>
           <strong>{platformPricing.subscription_free_months} {platformPricing.subscription_free_months === 1 ? "month" : "months"} free. Cancel anytime.</strong>
           <p>£{(platformPricing.setup_fee_pence / 100).toFixed(2)} one-off setup, then £{(platformPricing.monthly_subscription_pence / 100).toFixed(2)} per month. Service commission: {(platformPricing.commission_rate_bps / 100).toFixed(2)}%.</p>
-          {approved && <button type="button" className="professional-offer-button" onClick={handleBilling} disabled={billingBusy}>{billingBusy ? "Opening billing..." : subscriptionStatus === "active" || subscriptionStatus === "trialing" ? "Manage membership and cancel" : "Start membership"}</button>}
+          {approved && <button type="button" className="professional-offer-button" onClick={handleBilling} disabled={billingBusy}>{billingBusy ? "Opening billing..." : !["not_started", "canceled", "incomplete_expired"].includes(subscriptionStatus) ? "Manage membership and cancel" : "Start membership"}</button>}
           {billingMessage && <p className="professional-billing-message">{billingMessage}</p>}
         </section>
 
