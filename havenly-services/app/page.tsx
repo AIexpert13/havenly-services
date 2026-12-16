@@ -158,7 +158,7 @@ export default async function Home() {
           <small>Starting in Bedford, England</small>
         </div>
         <Link href="/book-service" className="home-flyer-image-link" aria-label="View Havenly services and start a booking">
-          <img src="/havenly-marketing-flyer.webp" alt="Havenly Services promotional flyer showing cleaning, electrical, plumbing, dog walking, gardening, painting and handyman services" />
+          <img src="/HavenlyFlyer.webp" alt="Havenly Services promotional flyer showing cleaning, electrical, plumbing, dog walking, gardening, painting and handyman services" />
           <span>Explore Havenly services <span aria-hidden="true">↗</span></span>
         </Link>
       </section>
