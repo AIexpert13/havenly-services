@@ -206,9 +206,9 @@ export default function BookServicePage() {
             required
           />
 
-          <label>Describe the work you need</label>
+          <label>{service === "Dog Walking" ? "Tell us about your dog and walking needs" : "Describe the work you need"}</label>
           <textarea
-            placeholder="Tell us a little about the job..."
+            placeholder={service === "Dog Walking" ? "Please include your dog’s breed and size, number of dogs, temperament, walking preferences and any important care instructions..." : "Tell us a little about the job..."}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             rows={4}
