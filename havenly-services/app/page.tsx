@@ -24,6 +24,7 @@ const services = [
   { icon: "05", title: "Handyman", description: "The little jobs, beautifully handled." },
   { icon: "06", title: "Gardening", description: "Make more of your outdoor space." },
   { icon: "07", title: "Dog Walking", description: "Reliable, caring walks for your four-legged companions." },
+  { icon: "08", title: "Window Cleaning", description: "Streak-free windows that brighten your home." },
 ];
 
 const accessLinks = [
@@ -183,12 +184,20 @@ export default async function Home() {
         </div>
         <div className="home-service-grid">
           {services.map((service) => (
-            <Link href={`/book-service?service=${encodeURIComponent(service.title)}`} className={`home-service-card${service.title === "Dog Walking" ? " home-service-card-dog" : ""}`} key={service.title}>
+            <Link href={`/book-service?service=${encodeURIComponent(service.title)}`} className={`home-service-card${service.title === "Dog Walking" ? " home-service-card-dog" : service.title === "Window Cleaning" ? " home-service-card-window" : ""}`} key={service.title}>
               {service.title === "Dog Walking" && (
                 <img
                   className="home-service-dog-image"
                   src="/images/Dogwalking.png"
                   alt="Dog walker enjoying an outdoor walk with a happy dog"
+                  loading="lazy"
+                />
+              )}
+              {service.title === "Window Cleaning" && (
+                <img
+                  className="home-service-window-image"
+                  src="/images/window-cleaning.webp"
+                  alt="Professional window cleaner washing a home's exterior windows"
                   loading="lazy"
                 />
               )}
