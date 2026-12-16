@@ -86,7 +86,7 @@ export default function ProfessionalSignupPage() {
           experience: applicationExperience,
           dog_walking_profile: dogWalkingProfile,
           window_cleaning_profile: windowCleaningProfile,
-          legal_acceptance: { terms_version: "2026-12-16-v1", accepted_at: new Date().toISOString(), terms_url: "/legal#professional-terms", privacy_notice_version: "2026-12-16-v1", pricing_accepted: { setup_fee_pence: pricing.setup_fee_pence, monthly_subscription_pence: pricing.monthly_subscription_pence, commission_rate_bps: pricing.commission_rate_bps, subscription_free_months: pricing.subscription_free_months } },
+          legal_acceptance: { terms_version: "2026-12-16-v2", accepted_at: new Date().toISOString(), terms_url: "/legal#professional-terms", privacy_notice_version: "2026-12-16-v2", pricing_accepted: { setup_fee_pence: pricing.setup_fee_pence, monthly_subscription_pence: pricing.monthly_subscription_pence, commission_rate_bps: pricing.commission_rate_bps, subscription_free_months: pricing.subscription_free_months } },
         },
       },
     });
