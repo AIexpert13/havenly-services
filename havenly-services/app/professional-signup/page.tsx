@@ -152,7 +152,7 @@ export default function ProfessionalSignupPage() {
             <div className="professional-pricing-notice">
               <strong>Your introductory Havenly offer</strong>
               <p>First {pricing.subscription_free_months} {pricing.subscription_free_months === 1 ? "month" : "months"} of membership: free</p>
-              <p>One-off setup fee: £{(pricing.setup_fee_pence / 100).toFixed(2)} (payable at sign-up)</p>
+              <p>One-off setup fee: £{(pricing.setup_fee_pence / 100).toFixed(2)} (charged when you activate membership)</p>
               <p>Monthly membership after the free period: £{(pricing.monthly_subscription_pence / 100).toFixed(2)}</p>
               <p>Service commission: {(pricing.commission_rate_bps / 100).toFixed(2)}% of each booking</p>
               <small>Cancel anytime. Commission is deducted from your service earnings. Final charges are shown before you subscribe.</small>
