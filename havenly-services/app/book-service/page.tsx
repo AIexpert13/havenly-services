@@ -185,7 +185,7 @@ export default function BookServicePage() {
         </form>
 
         <p className="booking-footer">
-          Your booking will be submitted with requested status.
+          Your booking will be submitted with requested status. Please review our <Link href="/legal#cancellations">cancellation and refund policy</Link> before submitting.
         </p>
       </div>
     </main>
