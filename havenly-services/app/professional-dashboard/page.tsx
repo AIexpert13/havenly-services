@@ -42,7 +42,10 @@ export default function ProfessionalDashboard() {
   const [hourlyRates, setHourlyRates] = useState<Record<string, string>>({});
   const [savingRates, setSavingRates] = useState(false);
   const [ratesMessage, setRatesMessage] = useState("");
-  const [platformPricing, setPlatformPricing] = useState({ setup_fee_pence: 4900, monthly_subscription_pence: 1999, commission_rate_bps: 1200 });
+  const [platformPricing, setPlatformPricing] = useState({ setup_fee_pence: 2499, monthly_subscription_pence: 999, commission_rate_bps: 799, subscription_free_months: 1 });
+  const [subscriptionStatus, setSubscriptionStatus] = useState("not_started");
+  const [billingBusy, setBillingBusy] = useState(false);
+  const [billingMessage, setBillingMessage] = useState("");
   const [loading, setLoading] = useState(true);
   const [signingOut, setSigningOut] = useState(false);
 
@@ -73,8 +76,10 @@ export default function ProfessionalDashboard() {
       }
 
       setName(profile.full_name || "Professional");
-      const { data: pricingData } = await supabase.from("havenly_pricing_settings").select("setup_fee_pence, monthly_subscription_pence, commission_rate_bps").eq("id", true).maybeSingle();
+      const { data: pricingData } = await supabase.from("havenly_pricing_settings").select("setup_fee_pence, monthly_subscription_pence, commission_rate_bps, subscription_free_months").eq("id", true).maybeSingle();
       if (pricingData) setPlatformPricing(pricingData);
+      const { data: subscriptionData } = await supabase.from("professional_subscriptions").select("status").eq("professional_id", user.id).maybeSingle();
+      if (subscriptionData?.status) setSubscriptionStatus(subscriptionData.status);
 
       const { data: applicationData } = await supabase
         .from("professional_applications")
@@ -189,6 +194,22 @@ export default function ProfessionalDashboard() {
     setSavingRates(false);
   }
 
+  async function handleBilling() {
+    setBillingBusy(true);
+    setBillingMessage("");
+    try {
+      const isSubscribed = subscriptionStatus === "active" || subscriptionStatus === "trialing";
+      const endpoint = isSubscribed ? "/api/stripe/billing/portal" : "/api/stripe/billing/checkout";
+      const response = await fetch(endpoint, { method: "POST" });
+      const result = await response.json();
+      if (!response.ok || !result.url) throw new Error(result.error || "Unable to open billing.");
+      window.location.href = result.url;
+    } catch (error) {
+      setBillingMessage(error instanceof Error ? error.message : "Unable to open billing.");
+      setBillingBusy(false);
+    }
+  }
+
   async function handleSignOut() {
     setSigningOut(true);
     const supabase = createClient();
@@ -232,6 +253,14 @@ export default function ProfessionalDashboard() {
       </header>
 
       <div className="professional-dashboard-container">
+        <section className="professional-offer-banner professional-dashboard-offer" aria-label="Professional membership offer">
+          <span className="professional-offer-tag">HAVENLY MEMBERSHIP</span>
+          <strong>{platformPricing.subscription_free_months} {platformPricing.subscription_free_months === 1 ? "month" : "months"} free. Cancel anytime.</strong>
+          <p>£{(platformPricing.setup_fee_pence / 100).toFixed(2)} one-off setup, then £{(platformPricing.monthly_subscription_pence / 100).toFixed(2)} per month. Service commission: {(platformPricing.commission_rate_bps / 100).toFixed(2)}%.</p>
+          {approved && <button type="button" className="professional-offer-button" onClick={handleBilling} disabled={billingBusy}>{billingBusy ? "Opening billing..." : subscriptionStatus === "active" || subscriptionStatus === "trialing" ? "Manage membership and cancel" : "Start membership"}</button>}
+          {billingMessage && <p className="professional-billing-message">{billingMessage}</p>}
+        </section>
+
         <section className="professional-welcome">
           <div className="professional-welcome-content">
             <span className="professional-eyebrow">
@@ -359,7 +388,7 @@ export default function ProfessionalDashboard() {
           <div>
             <span className="professional-card-label">YOUR SERVICE PRICING</span>
             <h2>Set your hourly rates</h2>
-            <p>Set the hourly price customers will see for each service. Havenly deducts its commission from your service earnings. Current platform charges: £{(platformPricing.setup_fee_pence / 100).toFixed(2)} one-off setup, £{(platformPricing.monthly_subscription_pence / 100).toFixed(2)} per month and {(platformPricing.commission_rate_bps / 100).toFixed(2)}% commission. These can be changed by Havenly administration.</p>
+            <p>Set the hourly price customers will see for each service. Havenly deducts its commission from your service earnings. Current platform charges: £{(platformPricing.setup_fee_pence / 100).toFixed(2)} one-off setup, {platformPricing.subscription_free_months} {platformPricing.subscription_free_months === 1 ? "month" : "months"} free, then £{(platformPricing.monthly_subscription_pence / 100).toFixed(2)} per month and {(platformPricing.commission_rate_bps / 100).toFixed(2)}% commission. You can cancel anytime through membership billing.</p>
           </div>
           <div className="professional-fields-grid">
 <p className="professional-field-help">Your estimated earnings after Havenly commission, before any payment processing fees, are shown below for each rate.</p>
