@@ -24,7 +24,7 @@ export default function SignupPage() {
         password,
         options: {
           emailRedirectTo: `${window.location.origin}/login`,
-          data: { full_name: name, phone, role: "customer" },
+          data: { full_name: name, phone, role: "customer", legal_acceptance: { terms_version: "2026-12-16-v1", accepted_at: new Date().toISOString(), terms_url: "/legal#customer-terms", privacy_notice_version: "2026-12-16-v1" } },
         },
       });
 
@@ -88,6 +88,17 @@ export default function SignupPage() {
               <small>Use at least 8 characters.</small>
             </div>
 
+            <div className="legal-consent-group">
+              <label className="legal-consent">
+                <input type="checkbox" name="customer-terms" required />
+                <span>I have read and agree to the <Link href="/legal#customer-terms" target="_blank">Customer Terms and Conditions</Link>.</span>
+              </label>
+              <label className="legal-consent">
+                <input type="checkbox" name="customer-privacy" required />
+                <span>I acknowledge the <Link href="/legal#privacy" target="_blank">Privacy Notice</Link> and understand how my information is used to provide the service.</span>
+              </label>
+            </div>
+
             {message && <p className={message.startsWith("Registration successful") ? "customer-signup-success" : "professional-error-message"} role="status">{message}</p>}
 
             <button type="submit" className="professional-submit-button" disabled={loading}>
@@ -96,7 +107,7 @@ export default function SignupPage() {
           </form>
 
           <p className="customer-signup-switch">Are you a service professional? <Link href="/professional-signup">Apply to join Havenly</Link></p>
-          <p className="customer-signup-terms">By creating an account, you agree to be contacted by Havenly about your service requests.</p>
+          <p className="customer-signup-terms">You can review our <Link href="/legal#cancellations">Cancellation Policy</Link> and <Link href="/legal#complaints">Complaints Process</Link> before making a booking.</p>
         </section>
       </section>
 
