@@ -24,6 +24,8 @@ const services = [
   { name: "Painting", icon: "🎨", description: "Give your rooms a refresh" },
   { name: "Handyman", icon: "🛠️", description: "Repairs and odd jobs" },
   { name: "Gardening", icon: "🌿", description: "Care for your outdoor space" },
+  { name: "Dog Walking", icon: "🐕", description: "Reliable, caring walks for your dog" },
+  { name: "Window Cleaning", icon: "🪟", description: "Streak-free windows, inside and out" },
 ];
 
 export default function DashboardPage() {
