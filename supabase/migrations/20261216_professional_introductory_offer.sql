@@ -25,12 +25,6 @@ set setup_fee_pence = 2499,
     updated_at = now()
 where id = true;
 
--- Align defaults used by Stripe billing records for future subscriptions.
-alter table public.professional_setup_payments
-  alter column amount_pence set default 2499;
-alter table public.professional_subscriptions
-  alter column monthly_amount set default 999;
-
 -- New bookings snapshot the updated commission rate by default.
 alter table public.bookings
   alter column commission_rate_bps set default 799;
