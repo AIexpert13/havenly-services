@@ -23,6 +23,7 @@ const services = [
   { icon: "04", title: "Painting", description: "Thoughtful finishing touches." },
   { icon: "05", title: "Handyman", description: "The little jobs, beautifully handled." },
   { icon: "06", title: "Gardening", description: "Make more of your outdoor space." },
+  { icon: "07", title: "Dog Walking", description: "Reliable, caring walks for your four-legged companions." },
 ];
 
 const accessLinks = [
@@ -126,8 +127,7 @@ export default async function Home() {
           <span className="havenly-eyebrow">HOME SERVICES, CONSIDERED</span>
           <h1>Make yourself at home. We’ll take care of the rest.</h1>
           <p>
-            From everyday upkeep to the finishing touches, find trusted help
-            for the home you love.
+            From everyday upkeep to pet care, find trusted local help for the home and companions you love.
           </p>
           <div className="home-hero-actions">
             <Link href="/signup" className="havenly-submit home-primary">
