@@ -392,6 +392,7 @@ export default function AdminPage() {
         </Link>
 
         <nav>
+          <Link href="#admin-appointments">Manage appointments</Link>
           <Link href="/">View website</Link>
           <button onClick={handleSignOut}>Sign out</button>
         </nav>
@@ -431,6 +432,8 @@ export default function AdminPage() {
           <strong>{bookings.length}</strong>
         </div>
       </section>
+
+      <AppointmentManager role="admin" />
 
       <section className="dashboard-section admin-pricing-section">
         <div className="admin-applications-heading">
@@ -674,8 +677,6 @@ export default function AdminPage() {
           </div>
         )}
       </section>
-
-      <AppointmentManager role="admin" />
 
       <footer className="dashboard-footer">
         <Link href="/">havenly.</Link>
