@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import AppointmentManager from "@/components/AppointmentManager";
 
 type Application = {
   user_id: string;
@@ -247,10 +248,10 @@ export default function AdminPage() {
 
     const supabase = createClient();
 
-    const { error: updateError } = await supabase
-      .from("professional_applications")
-      .update({ status })
-      .eq("user_id", userId);
+    const { error: updateError } = await supabase.rpc("admin_update_professional_status", {
+      p_professional_id: userId,
+      p_status: status,
+    });
 
     if (updateError) {
       setError(updateError.message);
@@ -673,6 +674,8 @@ export default function AdminPage() {
           </div>
         )}
       </section>
+
+      <AppointmentManager role="admin" />
 
       <footer className="dashboard-footer">
         <Link href="/">havenly.</Link>
