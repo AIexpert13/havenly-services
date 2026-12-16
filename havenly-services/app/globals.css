@@ -3543,8 +3543,8 @@ body{margin:0}
 }
 .home-art-photo {
   background-image:
-    linear-gradient(180deg, rgba(16,38,56,.02) 35%, rgba(16,38,56,.56) 100%),
-    url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85");
+    radial-gradient(ellipse at 72% 24%, rgba(233,223,201,.95) 0 12%, transparent 12.5%),
+    linear-gradient(135deg, #d9d2c2 0%, #b9c1b2 48%, #788c7c 100%);
   background-size: cover;
   background-position: center;
 }
@@ -3903,3 +3903,19 @@ body{margin:0}
   .home-register-card { min-height:unset; }
   .home-free-trial>a { font-size:8px; }
 }
+
+
+/* Original, locally rendered service visuals. No third-party stock photography. */
+.home-service-image,
+.dashboard-service-image.dashboard-service-symbol,
+.booking-professional-photo.booking-professional-symbol {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(145deg,#e9dfc9,#d7ded3 55%,#b9c7ba);
+  color:#17334c;
+}
+.home-service-image span { font-size:clamp(34px,4vw,52px); filter:drop-shadow(0 4px 8px rgba(23,51,76,.12)); }
+.dashboard-service-image.dashboard-service-symbol { font-size:42px; }
+.booking-professional-photo.booking-professional-symbol { font-size:30px; flex:0 0 88px; }
+@media(max-width:768px){.booking-professional-photo.booking-professional-symbol{flex-basis:70px}}
