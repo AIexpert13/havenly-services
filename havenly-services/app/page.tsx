@@ -246,6 +246,7 @@ export default async function Home() {
             <div><strong>Customers</strong><Link href="/signup">Customer registration</Link><Link href="/login">Customer sign in</Link><Link href="/dashboard">Customer dashboard</Link><Link href="/book-service">Book a service</Link></div>
             <div><strong>Professionals</strong><Link href="/professional-signup">Professional registration</Link><Link href="/professional-dashboard">Professional dashboard</Link></div>
             <div><strong>Administration</strong><Link href="/admin">Admin dashboard</Link></div>
+            <div><strong>Legal</strong><Link href="/legal#customer-terms">Customer terms</Link><Link href="/legal#professional-terms">Professional terms</Link><Link href="/legal#privacy">Privacy notice</Link><Link href="/legal#cookies">Cookie policy</Link><Link href="/legal#cancellations">Cancellations & refunds</Link><Link href="/legal#complaints">Complaints</Link></div>
           </div>
         </div>
         <div className="home-footer-bottom">
