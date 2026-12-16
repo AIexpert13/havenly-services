@@ -49,6 +49,7 @@ export default function ProfessionalSignupPage() {
           trade,
           postcode,
           experience,
+          legal_acceptance: { terms_version: "2026-12-16-v1", accepted_at: new Date().toISOString(), terms_url: "/legal#professional-terms", privacy_notice_version: "2026-12-16-v1", pricing_accepted: { setup_fee_pence: pricing.setup_fee_pence, monthly_subscription_pence: pricing.monthly_subscription_pence, commission_rate_bps: pricing.commission_rate_bps, subscription_free_months: pricing.subscription_free_months } },
         },
       },
     });
@@ -283,6 +284,11 @@ export default function ProfessionalSignupPage() {
                 </div>
               )}
 
+              <div className="legal-consent-group">
+                <label className="legal-consent"><input type="checkbox" name="professional-terms" required /><span>I have read and agree to the <Link href="/legal#professional-terms" target="_blank">Professional Terms and Conditions</Link>, including the fees shown above.</span></label>
+                <label className="legal-consent"><input type="checkbox" name="professional-privacy" required /><span>I acknowledge the <Link href="/legal#privacy" target="_blank">Privacy Notice</Link>.</span></label>
+              </div>
+
               <button
                 type="submit"
                 className="professional-submit-button"
@@ -292,10 +298,7 @@ export default function ProfessionalSignupPage() {
                 <span>→</span>
               </button>
 
-              <p className="professional-form-note">
-                By registering, you agree to be contacted by Havenly
-                regarding your professional application.
-              </p>
+              <p className="professional-form-note">Your application will be reviewed before your professional profile is made available. Please ensure the information you provide is accurate.</p>
 
             </form>
 
