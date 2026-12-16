@@ -93,7 +93,7 @@ export default function AppointmentManager({ role }: { role: Role }) {
   const heading = role === "customer" ? "My appointments" : role === "professional" ? "Customer appointments" : "All appointments";
 
   return (
-    <section className="appointment-manager" id={role === "customer" ? "my-bookings" : undefined}>
+    <section className="appointment-manager" id={role === "customer" ? "my-bookings" : role === "professional" ? "professional-appointments" : "admin-appointments"}>
       <div className="appointment-manager-heading">
         <div>
           <span className="dashboard-eyebrow">APPOINTMENT MANAGEMENT</span>
