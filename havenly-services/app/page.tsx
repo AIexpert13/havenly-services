@@ -146,6 +146,23 @@ export default async function Home() {
         </div>
       </section>
 
+      <section className="home-flyer-promo" aria-label="Discover Havenly services">
+        <div className="home-flyer-promo-copy">
+          <span className="havenly-eyebrow">YOUR HOME, OUR TRUSTED NETWORK</span>
+          <h2>One place for the help your home needs.</h2>
+          <p>From cleaning and repairs to gardening and dog walking, discover local services and request the help you need through Havenly.</p>
+          <div className="home-flyer-promo-actions">
+            <Link href="/book-service" className="home-flyer-primary">Browse services <span>→</span></Link>
+            <Link href="/professional-signup" className="home-flyer-secondary">Join as a professional</Link>
+          </div>
+          <small>Starting in Bedford, England</small>
+        </div>
+        <Link href="/book-service" className="home-flyer-image-link" aria-label="View Havenly services and start a booking">
+          <img src="/havenly-marketing-flyer.webp" alt="Havenly Services promotional flyer showing cleaning, electrical, plumbing, dog walking, gardening, painting and handyman services" />
+          <span>Explore Havenly services <span aria-hidden="true">↗</span></span>
+        </Link>
+      </section>
+
       <section className="home-services" id="services">
         <div className="home-section-heading">
           <span className="havenly-eyebrow">THE HAVENLY EDIT</span>
