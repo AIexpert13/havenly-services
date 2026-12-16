@@ -3602,3 +3602,21 @@ body{margin:0}
 .booking-dog-feature strong{color:#17334c;font-size:14px}
 .booking-dog-feature span{color:#78848d;font-size:12px;line-height:1.6}
 @media(max-width:480px){.booking-dog-feature{grid-template-columns:92px 1fr;gap:11px;padding:9px}.booking-dog-feature img{width:92px;height:90px}}
+
+
+/* Make the Dog Walking photo visible above the service-card background overlays */
+.home-service-card-dog{isolation:isolate;min-height:290px;padding:28px;justify-content:flex-end}
+.home-service-card-dog .home-service-dog-image{position:absolute;inset:0;width:100%;height:100%;margin:0;max-width:none;object-fit:cover;object-position:center 42%;z-index:0;border-radius:0}
+.home-service-card-dog::before{content:none!important}
+.home-service-card-dog::after{z-index:1;background:linear-gradient(0deg,rgba(25,27,22,.82),rgba(25,27,22,.05) 78%)}
+.home-service-card-dog .home-service-icon,.home-service-card-dog h3,.home-service-card-dog p,.home-service-card-dog .home-service-arrow{position:relative;z-index:2;color:#fff}
+.home-service-card-dog .home-service-icon{background:rgba(25,27,22,.28);color:#fff}
+
+/* State the customer-free offer clearly near the top of the homepage */
+.home-customer-free{max-width:1280px;margin:0 auto;padding:34px 7%;display:grid;grid-template-columns:86px minmax(0,1fr) auto;align-items:center;gap:24px;background:#fff;border-top:1px solid #e8e1d6;border-bottom:1px solid #e8e1d6}
+.home-customer-free-mark{width:76px;height:76px;display:grid;place-items:center;border-radius:50%;background:#edf2e9;color:#405b43;font:600 25px Georgia,serif}
+.home-customer-free .havenly-eyebrow{display:block;margin-bottom:7px}
+.home-customer-free h2{margin:0 0 7px;color:#17334c;font:600 clamp(22px,2.7vw,30px)/1.2 'Playfair Display',Georgia,serif}
+.home-customer-free p{max-width:760px;margin:0;color:#697783;font-size:13px;line-height:1.7}
+.home-customer-free-cta{display:inline-flex;align-items:center;gap:12px;padding:14px 18px;background:#17334c;color:#fff;border-radius:6px;font-size:12px;font-weight:700;white-space:nowrap}
+@media(max-width:760px){.home-customer-free{grid-template-columns:58px minmax(0,1fr);gap:14px;padding:26px 6%}.home-customer-free-mark{width:56px;height:56px;font-size:20px}.home-customer-free-cta{grid-column:1/-1;justify-content:center}.home-service-card-dog{min-height:290px}}
