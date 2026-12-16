@@ -3919,3 +3919,25 @@ body{margin:0}
 .dashboard-service-image.dashboard-service-symbol { font-size:42px; }
 .booking-professional-photo.booking-professional-symbol { font-size:30px; flex:0 0 88px; }
 @media(max-width:768px){.booking-professional-photo.booking-professional-symbol{flex-basis:70px}}
+
+
+/* Licence-safe visual overrides: remove all externally hosted stock photography. */
+.home-art-photo,
+.home-explainer-preview {
+  background-image: linear-gradient(135deg, #d9d2c2 0%, #b9c1b2 52%, #788c7c 100%);
+}
+.home-service-card:before {
+  background-image: none !important;
+  background: linear-gradient(135deg, #d9d2c2, #b9c7ba);
+}
+.home-professionals,
+.customer-signup-story,
+.professional-side-panel,
+.havenly-auth-page,
+.dashboard-welcome,
+.admin-dashboard-hero,
+.professional-welcome {
+  background-image: linear-gradient(135deg, #263d39 0%, #536b5a 55%, #87927a 100%);
+  background-color: #263d39;
+  background-attachment: scroll;
+}
