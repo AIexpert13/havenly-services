@@ -31,12 +31,20 @@ export default function ProfessionalSignupPage() {
   const [dogSizes, setDogSizes] = useState<string[]>(["Small", "Medium"]);
   const [handlingExperience, setHandlingExperience] = useState("");
   const [reactiveDogs, setReactiveDogs] = useState("No");
+  const [windowTypes, setWindowTypes] = useState<string[]>(["External"]);
+  const [windowAccess, setWindowAccess] = useState("Ground and first floor");
+  const [windowEquipment, setWindowEquipment] = useState("Water-fed pole system");
+  const [windowInsurance, setWindowInsurance] = useState("Yes");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
 
   async function handleSignup(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (trade === "Window Cleaning" && windowTypes.length === 0) {
+      setError("Select at least one type of window cleaning you offer.");
+      return;
+    }
     if (trade === "Dog Walking" && (walkTypes.length === 0 || dogSizes.length === 0)) {
       setError("Select at least one walk type and one dog size.");
       return;
@@ -52,9 +60,17 @@ export default function ProfessionalSignupPage() {
       handling_experience: handlingExperience.trim(),
       reactive_dogs: reactiveDogs,
     } : null;
+    const windowCleaningProfile = trade === "Window Cleaning" ? {
+      cleaning_types: windowTypes,
+      access_levels: windowAccess,
+      equipment: windowEquipment,
+      public_liability_insurance: windowInsurance,
+    } : null;
     const applicationExperience = trade === "Dog Walking"
       ? `${experience} | Dog walking profile: ${walkTypes.join(", ")}; ${walkDuration}; dog sizes: ${dogSizes.join(", ")}; handling experience: ${handlingExperience.trim() || "Not provided"}; reactive dogs: ${reactiveDogs}.`
-      : experience;
+      : trade === "Window Cleaning"
+        ? `${experience} | Window cleaning profile: ${windowTypes.join(", ")}; access: ${windowAccess}; equipment: ${windowEquipment}; public liability insurance: ${windowInsurance}.`
+        : experience;
 
     const { error: signupError } = await supabase.auth.signUp({
       email,
@@ -69,6 +85,7 @@ export default function ProfessionalSignupPage() {
           postcode,
           experience: applicationExperience,
           dog_walking_profile: dogWalkingProfile,
+          window_cleaning_profile: windowCleaningProfile,
           legal_acceptance: { terms_version: "2026-12-16-v1", accepted_at: new Date().toISOString(), terms_url: "/legal#professional-terms", privacy_notice_version: "2026-12-16-v1", pricing_accepted: { setup_fee_pence: pricing.setup_fee_pence, monthly_subscription_pence: pricing.monthly_subscription_pence, commission_rate_bps: pricing.commission_rate_bps, subscription_free_months: pricing.subscription_free_months } },
         },
       },
@@ -266,6 +283,7 @@ export default function ProfessionalSignupPage() {
                     <option value="Handyman">Handyman</option>
                     <option value="Gardening">Gardening</option>
                     <option value="Dog Walking">Dog Walking</option>
+                    <option value="Window Cleaning">Window Cleaning</option>
                     <option value="Other">Other</option>
                   </select>
                 </div>
@@ -298,6 +316,39 @@ export default function ProfessionalSignupPage() {
                 </div>
 
               </div>
+
+              {trade === "Window Cleaning" && (
+                <section className="professional-availability-profile" aria-label="Window cleaning profile details">
+                  <div>
+                    <span className="professional-card-label">WINDOW CLEANING PROFILE</span>
+                    <h3>Show customers what you can take on</h3>
+                    <p>Share the types of cleans, access and equipment you can support. These details help customers understand your service and help Havenly review your application.</p>
+                  </div>
+                  <div className="professional-fields-grid">
+                    <fieldset className="professional-field professional-field-full">
+                      <legend>Types of window cleaning offered</legend>
+                      {["External", "Internal", "Frames and sills", "Conservatories", "Commercial premises"].map((item) => (
+                        <label key={item} className="legal-consent"><input type="checkbox" checked={windowTypes.includes(item)} onChange={(event) => setWindowTypes((current) => event.target.checked ? [...current, item] : current.filter((value) => value !== item))} /> <span>{item}</span></label>
+                      ))}
+                    </fieldset>
+                    <label className="professional-field">Typical access supported
+                      <select value={windowAccess} onChange={(event) => setWindowAccess(event.target.value)}>
+                        <option>Ground floor only</option><option>Ground and first floor</option><option>Up to three storeys</option><option>Commercial / specialist access (details in experience)</option>
+                      </select>
+                    </label>
+                    <label className="professional-field">Equipment used
+                      <select value={windowEquipment} onChange={(event) => setWindowEquipment(event.target.value)}>
+                        <option>Water-fed pole system</option><option>Traditional squeegee and applicator</option><option>Both water-fed pole and traditional methods</option><option>Other professional equipment</option>
+                      </select>
+                    </label>
+                    <label className="professional-field">Public liability insurance
+                      <select value={windowInsurance} onChange={(event) => setWindowInsurance(event.target.value)}>
+                        <option>Yes</option><option>No</option><option>Application in progress</option>
+                      </select>
+                    </label>
+                  </div>
+                </section>
+              )}
 
               {trade === "Dog Walking" && (
                 <section className="professional-availability-profile" aria-label="Dog walking profile details">
