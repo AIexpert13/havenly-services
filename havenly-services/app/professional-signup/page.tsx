@@ -26,16 +26,35 @@ export default function ProfessionalSignupPage() {
   const [trade, setTrade] = useState("Cleaning");
   const [postcode, setPostcode] = useState("");
   const [experience, setExperience] = useState("");
+  const [walkTypes, setWalkTypes] = useState<string[]>(["Solo walks"]);
+  const [walkDuration, setWalkDuration] = useState("30 minutes");
+  const [dogSizes, setDogSizes] = useState<string[]>(["Small", "Medium"]);
+  const [handlingExperience, setHandlingExperience] = useState("");
+  const [reactiveDogs, setReactiveDogs] = useState("No");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
 
   async function handleSignup(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (trade === "Dog Walking" && (walkTypes.length === 0 || dogSizes.length === 0)) {
+      setError("Select at least one walk type and one dog size.");
+      return;
+    }
     setLoading(true);
     setError("");
 
     const supabase = createClient();
+    const dogWalkingProfile = trade === "Dog Walking" ? {
+      walk_types: walkTypes,
+      preferred_duration: walkDuration,
+      dog_sizes: dogSizes,
+      handling_experience: handlingExperience.trim(),
+      reactive_dogs: reactiveDogs,
+    } : null;
+    const applicationExperience = trade === "Dog Walking"
+      ? `${experience} | Dog walking profile: ${walkTypes.join(", ")}; ${walkDuration}; dog sizes: ${dogSizes.join(", ")}; handling experience: ${handlingExperience.trim() || "Not provided"}; reactive dogs: ${reactiveDogs}.`
+      : experience;
 
     const { error: signupError } = await supabase.auth.signUp({
       email,
@@ -48,7 +67,8 @@ export default function ProfessionalSignupPage() {
           role: "professional",
           trade,
           postcode,
-          experience,
+          experience: applicationExperience,
+          dog_walking_profile: dogWalkingProfile,
           legal_acceptance: { terms_version: "2026-12-16-v1", accepted_at: new Date().toISOString(), terms_url: "/legal#professional-terms", privacy_notice_version: "2026-12-16-v1", pricing_accepted: { setup_fee_pence: pricing.setup_fee_pence, monthly_subscription_pence: pricing.monthly_subscription_pence, commission_rate_bps: pricing.commission_rate_bps, subscription_free_months: pricing.subscription_free_months } },
         },
       },
@@ -278,6 +298,42 @@ export default function ProfessionalSignupPage() {
                 </div>
 
               </div>
+
+              {trade === "Dog Walking" && (
+                <section className="professional-availability-profile" aria-label="Dog walking profile details">
+                  <div>
+                    <span className="professional-card-label">DOG WALKING PROFILE</span>
+                    <h3>Tell customers about your walks</h3>
+                    <p>These details help Havenly understand the dog-walking services you offer. Your application will be reviewed before your profile is listed.</p>
+                  </div>
+                  <div className="professional-fields-grid">
+                    <fieldset className="professional-field professional-field-full">
+                      <legend>Types of walks offered</legend>
+                      {["Solo walks", "Group walks", "Puppy walks", "Drop-in visits"].map((item) => (
+                        <label key={item} className="legal-consent"><input type="checkbox" checked={walkTypes.includes(item)} onChange={(event) => setWalkTypes((current) => event.target.checked ? [...current, item] : current.filter((value) => value !== item))} /> <span>{item}</span></label>
+                      ))}
+                    </fieldset>
+                    <label className="professional-field">Preferred walk duration
+                      <select value={walkDuration} onChange={(event) => setWalkDuration(event.target.value)}>
+                        <option>30 minutes</option><option>45 minutes</option><option>60 minutes</option><option>90 minutes</option><option>2 hours</option>
+                      </select>
+                    </label>
+                    <fieldset className="professional-field professional-field-full">
+                      <legend>Dog sizes you are comfortable handling</legend>
+                      {["Small", "Medium", "Large", "Giant"].map((item) => (
+                        <label key={item} className="legal-consent"><input type="checkbox" checked={dogSizes.includes(item)} onChange={(event) => setDogSizes((current) => event.target.checked ? [...current, item] : current.filter((value) => value !== item))} /> <span>{item}</span></label>
+                      ))}
+                    </fieldset>
+                    <label className="professional-field professional-field-full">Dog-handling experience
+                      <textarea value={handlingExperience} onChange={(event) => setHandlingExperience(event.target.value)} rows={3} maxLength={1000} placeholder="Describe your experience with different breeds, ages, training needs and group walks." />
+                    </label>
+                    <label className="professional-field">Are you comfortable walking reactive or nervous dogs?
+                      <select value={reactiveDogs} onChange={(event) => setReactiveDogs(event.target.value)}><option>No</option><option>Yes, with suitable assessment</option><option>Yes, experienced</option></select>
+                    </label>
+                  </div>
+                  {(walkTypes.length === 0 || dogSizes.length === 0) && <p className="professional-error-message">Select at least one walk type and one dog size.</p>}
+                </section>
+              )}
 
               {error && (
                 <div className="professional-error-message">
