@@ -13,10 +13,11 @@ const services = [
   "Painting",
   "Handyman",
   "Gardening",
+  "Dog Walking",
 ];
 
 const serviceIcons: Record<string, string> = {
-  Cleaning: "✨", Plumbing: "🔧", Electrical: "💡", Painting: "🎨", Handyman: "🛠️", Gardening: "🌿",
+  Cleaning: "✨", Plumbing: "🔧", Electrical: "💡", Painting: "🎨", Handyman: "🛠️", Gardening: "🌿", "Dog Walking": "🐕",
 };
 
 type MatchingProfessional = {
