@@ -18,12 +18,12 @@ type Booking = {
 };
 
 const services = [
-  { name: "Cleaning", icon: "✨" },
-  { name: "Plumbing", icon: "🔧" },
-  { name: "Electrical", icon: "💡" },
-  { name: "Painting", icon: "🎨" },
-  { name: "Handyman", icon: "🛠️" },
-  { name: "Gardening", icon: "🌿" },
+  { name: "Cleaning", icon: "✨", description: "A fresh, welcoming home" },
+  { name: "Plumbing", icon: "🔧", description: "Repairs and installations" },
+  { name: "Electrical", icon: "💡", description: "Safe electrical work" },
+  { name: "Painting", icon: "🎨", description: "Give your rooms a refresh" },
+  { name: "Handyman", icon: "🛠️", description: "Repairs and odd jobs" },
+  { name: "Gardening", icon: "🌿", description: "Care for your outdoor space" },
 ];
 
 export default function DashboardPage() {
@@ -144,69 +144,16 @@ export default function DashboardPage() {
               className="dashboard-service-card"
               key={service.name}
             >
-              <span>{service.icon}</span>
-              <strong>{service.name}</strong>
-              <small>Book this service →</small>
+              <div className="dashboard-service-image dashboard-service-symbol" aria-hidden="true">{service.icon}</div>
+              <div className="dashboard-service-copy">
+                <span className="dashboard-service-icon">{service.icon}</span>
+                <strong>{service.name}</strong>
+                <small>{service.description}</small>
+                <span className="dashboard-service-link">Find a professional →</span>
+              </div>
             </Link>
           ))}
         </div>
-      </section>
-
-      <section className="dashboard-section" id="my-bookings">
-        <div className="dashboard-section-heading">
-          <div>
-            <span className="dashboard-eyebrow">YOUR ACTIVITY</span>
-            <h2>My bookings</h2>
-          </div>
-
-          <span className="dashboard-booking-count">
-            {bookings.length} {bookings.length === 1 ? "booking" : "bookings"}
-          </span>
-        </div>
-
-        {loading ? (
-          <div className="dashboard-empty">Loading your bookings...</div>
-        ) : error ? (
-          <div className="dashboard-empty">{error}</div>
-        ) : bookings.length === 0 ? (
-          <div className="dashboard-empty">
-            <span>🏡</span>
-            <h3>Your home journey starts here.</h3>
-            <p>You haven't made any bookings yet.</p>
-            <Link href="/book-service" className="dashboard-book-button">
-              Book your first service
-            </Link>
-          </div>
-        ) : (
-          <div className="dashboard-bookings">
-            {bookings.map((booking) => (
-              <article className="dashboard-booking-card" key={booking.id}>
-                <div className="dashboard-booking-main">
-                  <div>
-                    <h3>{booking.service}</h3>
-                    <p>{booking.postcode}</p>
-                    {booking.description && (
-                      <p>{booking.description}</p>
-                    )}
-                  </div>
-
-                  <span
-                    className={`dashboard-status ${statusClass(booking.status)}`}
-                  >
-                    {booking.status}
-                  </span>
-                </div>
-
-                <div className="dashboard-booking-details">
-                  <span>📅 {formatDate(booking.preferred_date)}</span>
-                  <span>
-                    💳 {booking.payment_method || "Not specified"}
-                  </span>
-                </div>
-              </article>
-            ))}
-          </div>
-        )}
       </section>
 
       <AppointmentManager role="customer" />
