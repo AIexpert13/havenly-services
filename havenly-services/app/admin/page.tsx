@@ -53,7 +53,7 @@ export default function AdminPage() {
   const [error, setError] = useState("");
   const [updating, setUpdating] = useState("");
   const [assigning, setAssigning] = useState("");
-  const [pricing, setPricing] = useState({ setup_fee_pence: 4900, monthly_subscription_pence: 1999, commission_rate_bps: 1200 });
+  const [pricing, setPricing] = useState({ setup_fee_pence: 2499, monthly_subscription_pence: 999, commission_rate_bps: 799, subscription_free_months: 1 });
   const [pricingMessage, setPricingMessage] = useState("");
   const [savingPricing, setSavingPricing] = useState(false);
   const [overrideDrafts, setOverrideDrafts] = useState<Record<string, string>>({});
@@ -84,7 +84,7 @@ export default function AdminPage() {
         return;
       }
 
-      const { data: pricingData } = await supabase.from("havenly_pricing_settings").select("setup_fee_pence, monthly_subscription_pence, commission_rate_bps").eq("id", true).maybeSingle();
+      const { data: pricingData } = await supabase.from("havenly_pricing_settings").select("setup_fee_pence, monthly_subscription_pence, commission_rate_bps, subscription_free_months").eq("id", true).maybeSingle();
       if (pricingData) setPricing(pricingData);
 
       const { data: applicationData, error: applicationError } =
@@ -448,7 +448,7 @@ export default function AdminPage() {
         <div className="admin-applications-heading">
           <span className="dashboard-eyebrow">PLATFORM PRICING</span>
           <h2>Havenly charges</h2>
-          <p>Set the fees charged to professionals. Changes apply to future subscriptions and bookings; existing Stripe subscriptions are not automatically changed by this screen.</p>
+          <p>Set the introductory offer and fees shown to professionals. Changes apply to new checkouts and future bookings. Existing Stripe subscriptions are not automatically changed.</p>
         </div>
         <div className="professional-fields-grid">
           <label className="professional-field">One-off setup fee (£)
@@ -457,8 +457,11 @@ export default function AdminPage() {
           <label className="professional-field">Monthly subscription (£)
             <input type="number" min="0" step="0.01" value={(pricing.monthly_subscription_pence / 100).toFixed(2)} onChange={(e) => setPricing((p) => ({ ...p, monthly_subscription_pence: Math.round(Number(e.target.value) * 100) }))} />
           </label>
-          <label className="professional-field">Commission (%)
-            <input type="number" min="0" max="100" step="0.25" value={(pricing.commission_rate_bps / 100).toFixed(2)} onChange={(e) => setPricing((p) => ({ ...p, commission_rate_bps: Math.round(Number(e.target.value) * 100) }))} />
+          <label className="professional-field">Service commission (%)
+            <input type="number" min="0" max="100" step="0.01" value={(pricing.commission_rate_bps / 100).toFixed(2)} onChange={(e) => setPricing((p) => ({ ...p, commission_rate_bps: Math.round(Number(e.target.value) * 100) }))} />
+          </label>
+          <label className="professional-field">Free membership period (months)
+            <input type="number" min="0" max="24" step="1" value={pricing.subscription_free_months} onChange={(e) => setPricing((p) => ({ ...p, subscription_free_months: Math.max(0, Math.min(24, Math.round(Number(e.target.value) || 0))) }))} />
           </label>
         </div>
         <button className="professional-save-availability" onClick={savePricingSettings} disabled={savingPricing}>{savingPricing ? "Saving..." : "Save platform charges"}</button>
