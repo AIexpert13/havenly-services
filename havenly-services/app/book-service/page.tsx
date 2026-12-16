@@ -174,6 +174,16 @@ export default function BookServicePage() {
           Tell us what you need and where you need it. You will see the professional’s hourly rate and estimated total before submitting your request.
         </p>
 
+        {service === "Dog Walking" && (
+          <div className="booking-dog-feature">
+            <img src="/images/Dogwalking.png" alt="Havenly dog walking service" />
+            <div>
+              <strong>Happy walks, caring companions.</strong>
+              <span>Tell us about your dog so we can help connect you with a suitable local walker.</span>
+            </div>
+          </div>
+        )}
+
         <form onSubmit={handleBooking}>
           <label>Choose a service</label>
           <select
