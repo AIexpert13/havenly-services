@@ -2,9 +2,10 @@
 
 ## Commercial configuration
 
-- Professional setup fee: GBP 49.00, charged once at first subscription checkout.
-- Professional subscription: GBP 19.99 per month.
-- Booking commission: 12% (1200 basis points).
+- Professional setup fee: GBP 24.99, charged once at first subscription checkout.
+- Professional subscription: GBP 9.99 per month.
+- Booking commission: 7.99% (799 basis points).
+- Introductory offer: first 30 days of the recurring membership are free; the setup fee remains payable at checkout.
 - Customer booking: full amount paid online before confirmation.
 - Fixed-price offers and professional quotes are both supported by the payment API.
 - Connected account country is currently GB. International onboarding is deliberately not enabled yet.
@@ -39,10 +40,10 @@ The website includes a floating Havenly Assistant widget backed by a simple buil
 
 - `POST /api/stripe/connect/account`: create a GB Express connected account for an approved professional.
 - `POST /api/stripe/connect/onboarding-link`: create a Stripe-hosted onboarding link.
-- `POST /api/stripe/billing/checkout`: create a Checkout subscription with the £49 one-time setup item and £19.99 recurring monthly item.
+- `POST /api/stripe/billing/checkout`: create a Checkout subscription with the £24.99 one-time setup item and £9.99 recurring monthly item.
 - `POST /api/stripe/billing/portal`: open Stripe's customer billing portal.
 - `POST /api/bookings/quote`: create a quote for a booking assigned to the authenticated professional.
-- `POST /api/bookings/checkout`: create a full-payment Checkout Session for a fixed-price offer or a pending quote. The direct charge is created in the connected professional account and includes a 12% application fee.
+- `POST /api/bookings/checkout`: create a full-payment Checkout Session for a fixed-price offer or a pending quote. The direct charge is created in the connected professional account and includes a 7.99% application fee.
 
 ## Database
 
