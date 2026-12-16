@@ -3004,7 +3004,6 @@ html { scroll-padding-top: 95px; }
 }
 
 /* HAVENLY EDITORIAL INTERIOR DESIGN SYSTEM */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
 :root{--navy:#34372f;--dark-navy:#242820;--ivory:#f5f1e9;--gold:#a58b64;--gold-light:#e8dfd0;--white:#fffdf9;--havenly-ink:#34372f;--havenly-muted:#77766d;--havenly-line:#e6e0d6}
 body{font-family:'DM Sans',Arial,sans-serif;color:var(--havenly-ink);background:#f7f4ee}
 h1,h2,h3,.havenly-logo,.dashboard-logo{font-family:'Playfair Display',Georgia,serif}
