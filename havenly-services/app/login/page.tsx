@@ -139,6 +139,7 @@ export default function LoginPage() {
         </p>
         <p className="havenly-auth-bottom"><Link href="/">← Back to Havenly home</Link></p>
       </div>
+    <footer className="auth-legal-links"><Link href="/legal#customer-terms">Terms</Link><Link href="/legal#privacy">Privacy</Link><Link href="/legal#cookies">Cookies</Link></footer>
     </main>
   );
 }
