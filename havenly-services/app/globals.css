@@ -3029,7 +3029,7 @@ h1,h2,h3,.havenly-logo,.dashboard-logo{font-family:'Playfair Display',Georgia,se
 .home-secondary{font-size:12px;color:#4b4d43;border-bottom:1px solid #a58b64;padding:12px 0}
 .home-location{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#77766d;margin-top:42px}
 .home-hero-art{min-height:560px;position:relative;background:transparent;display:block}
-.home-art-photo{position:absolute;inset:0;background-image:linear-gradient(0deg,rgba(26,29,23,.35),transparent 48%),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=88');background-size:cover;background-position:center;border-radius:2px;box-shadow:0 24px 55px rgba(45,42,34,.12)}
+.home-art-photo{position:absolute;inset:0;background-image:linear-gradient(0deg,rgba(26,29,23,.35),transparent 48%),linear-gradient(135deg,#d9d2c2,#b9c7ba);background-size:cover;background-position:center;border-radius:2px;box-shadow:0 24px 55px rgba(45,42,34,.12)}
 .home-art-caption{position:absolute;left:32px;bottom:30px;color:#fff;font-family:'Playfair Display',serif;font-size:22px}
 .home-services,.home-how,.home-access{padding:100px 7%;max-width:1440px;margin:0 auto}
 .home-section-heading{max-width:650px;margin:0 auto 48px;text-align:center}
@@ -3039,12 +3039,12 @@ h1,h2,h3,.havenly-logo,.dashboard-logo{font-family:'Playfair Display',Georgia,se
 .home-service-card{position:relative;min-height:270px;padding:28px;background:#e9e3d8;border:0;border-radius:2px;overflow:hidden;justify-content:flex-end;box-shadow:none}
 .home-service-card:before{content:"";position:absolute;inset:0;background-size:cover;background-position:center;opacity:.88;transition:transform .5s}
 .home-service-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(25,27,22,.78),rgba(25,27,22,.02) 76%)}
-.home-service-card:nth-child(1):before{background-image:url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=80')}
-.home-service-card:nth-child(2):before{background-image:url('https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80')}
-.home-service-card:nth-child(3):before{background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80')}
-.home-service-card:nth-child(4):before{background-image:url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80')}
-.home-service-card:nth-child(5):before{background-image:url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80')}
-.home-service-card:nth-child(6):before{background-image:url('https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=80')}
+.home-service-card:nth-child(1):before{background-image:linear-gradient(135deg,#d9d2c2,#b9c7ba)}
+.home-service-card:nth-child(2):before{background-image:linear-gradient(135deg,#d9d2c2,#b9c7ba)}
+.home-service-card:nth-child(3):before{background-image:linear-gradient(135deg,#d9d2c2,#b9c7ba)}
+.home-service-card:nth-child(4):before{background-image:linear-gradient(135deg,#d9d2c2,#b9c7ba)}
+.home-service-card:nth-child(5):before{background-image:linear-gradient(135deg,#d9d2c2,#b9c7ba)}
+.home-service-card:nth-child(6):before{background-image:linear-gradient(135deg,#d9d2c2,#b9c7ba)}
 .home-service-card:hover:before{transform:scale(1.04)}
 .home-service-icon,.home-service-card h3,.home-service-card p,.home-service-arrow{position:relative;z-index:1;color:#fff}
 .home-service-icon{font-size:11px;letter-spacing:.15em;color:#e7d7ba}
@@ -3058,7 +3058,7 @@ h1,h2,h3,.havenly-logo,.dashboard-logo{font-family:'Playfair Display',Georgia,se
 .home-steps article>span{font-size:11px;color:#a58b64;letter-spacing:.12em}
 .home-steps h3{font-size:25px;font-weight:500}
 .home-steps p{font-size:13px;line-height:1.8;color:#77766d}
-.home-professionals{margin:90px 7%;padding:75px 8%;background:linear-gradient(90deg,rgba(36,39,31,.88),rgba(36,39,31,.48)),url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=85') center/cover;color:#fff}
+.home-professionals{margin:90px 7%;padding:75px 8%;background:linear-gradient(90deg,rgba(36,39,31,.88),rgba(36,39,31,.48)),linear-gradient(135deg,#d9d2c2,#b9c7ba) center/cover;color:#fff}
 .home-professionals h2{font-family:'Playfair Display',serif;font-size:clamp(36px,4vw,52px);max-width:560px}
 .home-professionals p{max-width:480px;color:rgba(255,255,255,.82);line-height:1.8}
 .home-professional-link{display:inline-block;margin-top:22px;border-bottom:1px solid #d4c2a4;padding-bottom:10px;color:#f0e4d1;font-size:12px}
@@ -3079,7 +3079,7 @@ h1,h2,h3,.havenly-logo,.dashboard-logo{font-family:'Playfair Display',Georgia,se
 .havenly-auth-card input,.havenly-auth-card select,.havenly-auth-card textarea{border-radius:2px;background:#fbfaf6;border-color:#e4ded2;padding:15px}
 .havenly-auth-card form button,.professional-submit-button{background:#464a3e;border-radius:2px;text-transform:uppercase;letter-spacing:.08em;font-size:11px;padding:17px}
 .customer-signup-topbar,.professional-topbar{background:#f9f7f1;border-bottom:1px solid #e8e1d6}
-.customer-signup-story,.professional-side-panel{background:linear-gradient(0deg,rgba(34,37,30,.78),rgba(34,37,30,.42)),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85') center/cover;color:#fff}
+.customer-signup-story,.professional-side-panel{background:linear-gradient(0deg,rgba(34,37,30,.78),rgba(34,37,30,.42)),linear-gradient(135deg,#d9d2c2,#b9c7ba) center/cover;color:#fff}
 .customer-signup-story h1,.professional-side-panel h1{font-family:'Playfair Display',serif;font-size:clamp(40px,4vw,58px);line-height:1.12}
 .customer-signup-story p,.professional-side-panel p{color:rgba(255,255,255,.83)}
 .professional-layout,.customer-signup-layout{max-width:1240px;box-shadow:0 20px 70px rgba(47,43,34,.07);border:1px solid #e8e1d6}
@@ -3087,13 +3087,13 @@ h1,h2,h3,.havenly-logo,.dashboard-logo{font-family:'Playfair Display',Georgia,se
 .professional-form-panel h2,.customer-signup-form h2{font-family:'Playfair Display',serif}
 .professional-form-panel input,.professional-form-panel select,.customer-signup-form input,.customer-signup-form select{border-radius:2px;background:#fbfaf6;border-color:#e4ded2;min-height:48px}
 .professional-page-footer{color:#858177}
-.havenly-auth-page{background:linear-gradient(90deg,rgba(35,38,31,.48),rgba(35,38,31,.12)),url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=85') center/cover fixed}
+.havenly-auth-page{background:linear-gradient(90deg,rgba(35,38,31,.48),rgba(35,38,31,.12)),linear-gradient(135deg,#d9d2c2,#b9c7ba) center/cover fixed}
 .havenly-auth-card{backdrop-filter:blur(8px);background:rgba(255,253,249,.96)}
 .booking-card{max-width:720px}
 .havenly-dashboard{background:#f7f4ee;padding:0 7%}
 .dashboard-header{border-color:#e4ded2}
 .dashboard-logo{font-family:'Playfair Display',serif}
-.dashboard-welcome{position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(39,42,34,.86),rgba(39,42,34,.25)),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85') center/cover;color:#fff;padding:72px 6%;margin:36px 0;border-radius:2px;min-height:330px}
+.dashboard-welcome{position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(39,42,34,.86),rgba(39,42,34,.25)),linear-gradient(135deg,#d9d2c2,#b9c7ba) center/cover;color:#fff;padding:72px 6%;margin:36px 0;border-radius:2px;min-height:330px}
 .dashboard-welcome h1,.dashboard-welcome p{color:#fff}
 .dashboard-welcome p{max-width:520px;opacity:.85}
 .dashboard-welcome .dashboard-eyebrow{color:#e7d7ba}
@@ -3102,7 +3102,7 @@ h1,h2,h3,.havenly-logo,.dashboard-logo{font-family:'Playfair Display',Georgia,se
 .dashboard-service-card{background:#fffdf9}
 .dashboard-service-card strong,.dashboard-section-heading h2{font-family:'Playfair Display',serif}
 .dashboard-empty{background:#fffdf9;border:1px solid #e8e1d6;border-radius:2px}
-.admin-dashboard-hero{background:linear-gradient(90deg,rgba(38,41,33,.88),rgba(38,41,33,.48)),url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=85') center/cover;border-radius:2px}
+.admin-dashboard-hero{background:linear-gradient(90deg,rgba(38,41,33,.88),rgba(38,41,33,.48)),linear-gradient(135deg,#d9d2c2,#b9c7ba) center/cover;border-radius:2px}
 .admin-stat-card{background:#fffdf9}
 .professional-dashboard{background:#f7f4ee}
 .professional-dashboard-hero,.professional-welcome,.professional-dashboard-header{border-radius:2px}
@@ -3118,7 +3118,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(165,139,100,.25);
 .professional-brand{font-family:'Playfair Display',Georgia,serif;color:#393b33}
 .professional-brand-icon{background:#45483d;color:#e8dfd0;border-radius:50%}
 .professional-dashboard-container{max-width:1280px}
-.professional-welcome{position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(39,42,34,.88),rgba(39,42,34,.25)),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85') center/cover;color:#fff;padding:68px 6%;min-height:320px}
+.professional-welcome{position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(39,42,34,.88),rgba(39,42,34,.25)),linear-gradient(135deg,#d9d2c2,#b9c7ba) center/cover;color:#fff;padding:68px 6%;min-height:320px}
 .professional-welcome h1,.professional-welcome p{color:#fff}
 .professional-welcome .professional-eyebrow{color:#e8dfd0}
 .professional-status-card,.professional-info-card,.professional-next-card{background:#fffdf9;border:1px solid #e8e1d6;border-radius:2px;box-shadow:0 10px 30px rgba(54,48,38,.04)}
@@ -3382,7 +3382,7 @@ body{margin:0}
 .home-explainer.home-explainer-compact{grid-template-columns:minmax(280px,.78fr) minmax(320px,1.22fr);gap:6%;padding:58px 7%;background:#f3efe6}
 .home-explainer-compact .home-explainer-copy h2{font-size:clamp(32px,3.5vw,44px);margin:13px 0}
 .home-explainer-compact .home-explainer-copy>p{max-width:430px}
-.home-explainer-preview{position:relative;display:flex;min-height:245px;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(0deg,rgba(31,35,28,.64),rgba(31,35,28,.08)),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85') center/cover;color:#fff;box-shadow:0 18px 40px rgba(45,42,34,.12);transition:transform .25s ease}
+.home-explainer-preview{position:relative;display:flex;min-height:245px;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(0deg,rgba(31,35,28,.64),rgba(31,35,28,.08)),linear-gradient(135deg,#d9d2c2,#b9c7ba) center/cover;color:#fff;box-shadow:0 18px 40px rgba(45,42,34,.12);transition:transform .25s ease}
 .home-explainer-preview:hover{transform:translateY(-3px)}
 .home-preview-play{display:grid;place-items:center;width:64px;height:64px;border:1px solid rgba(255,255,255,.8);border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(5px);font-size:20px;padding-left:4px}
 .home-preview-label{position:absolute;left:24px;bottom:38px;font:500 20px 'Playfair Display',Georgia,serif}
