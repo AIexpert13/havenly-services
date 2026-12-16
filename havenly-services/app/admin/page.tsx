@@ -46,6 +46,9 @@ export default function AdminPage() {
   const [error, setError] = useState("");
   const [updating, setUpdating] = useState("");
   const [assigning, setAssigning] = useState("");
+  const [pricing, setPricing] = useState({ setup_fee_pence: 2499, monthly_subscription_pence: 999, commission_rate_bps: 799, subscription_free_months: 1 });
+  const [pricingMessage, setPricingMessage] = useState("");
+  const [savingPricing, setSavingPricing] = useState(false);
 
   useEffect(() => {
     const supabase = createClient();
@@ -70,6 +73,17 @@ export default function AdminPage() {
       if (profileError || profile?.role !== "admin") {
         router.replace("/dashboard");
         return;
+      }
+
+      const { data: pricingData, error: pricingError } = await supabase
+        .from("havenly_pricing_settings")
+        .select("setup_fee_pence, monthly_subscription_pence, commission_rate_bps, subscription_free_months")
+        .eq("id", true)
+        .maybeSingle();
+      if (pricingError) {
+        setError(pricingError.message);
+      } else if (pricingData) {
+        setPricing(pricingData);
       }
 
       const { data: applicationData, error: applicationError } =
@@ -328,6 +342,22 @@ export default function AdminPage() {
     setAssigning("");
   }
 
+  async function savePricingSettings() {
+    setSavingPricing(true);
+    setPricingMessage("");
+    const supabase = createClient();
+    const { error: saveError } = await supabase
+      .from("havenly_pricing_settings")
+      .update({ ...pricing, updated_at: new Date().toISOString() })
+      .eq("id", true);
+    if (saveError) {
+      setPricingMessage("Could not save pricing: " + saveError.message);
+    } else {
+      setPricingMessage("Pricing settings saved successfully.");
+    }
+    setSavingPricing(false);
+  }
+
   async function handleSignOut() {
     const supabase = createClient();
     await supabase.auth.signOut();
@@ -399,6 +429,32 @@ export default function AdminPage() {
           <span>Customer bookings</span>
           <strong>{bookings.length}</strong>
         </div>
+      </section>
+
+      <section className="dashboard-section admin-pricing-section">
+        <div className="admin-applications-heading">
+          <span className="dashboard-eyebrow">PLATFORM PRICING</span>
+          <h2>Professional subscription and charges</h2>
+          <p>These prices are shown during professional registration. Update them here whenever your pricing changes.</p>
+        </div>
+        <div className="admin-pricing-grid">
+          <label>One-time setup fee (£)
+            <input type="number" min="0" step="0.01" value={(pricing.setup_fee_pence / 100).toFixed(2)} onChange={(e) => setPricing((p) => ({ ...p, setup_fee_pence: Math.round(Number(e.target.value || 0) * 100) }))} />
+          </label>
+          <label>Monthly subscription (£)
+            <input type="number" min="0" step="0.01" value={(pricing.monthly_subscription_pence / 100).toFixed(2)} onChange={(e) => setPricing((p) => ({ ...p, monthly_subscription_pence: Math.round(Number(e.target.value || 0) * 100) }))} />
+          </label>
+          <label>Service commission (%)
+            <input type="number" min="0" max="100" step="0.01" value={(pricing.commission_rate_bps / 100).toFixed(2)} onChange={(e) => setPricing((p) => ({ ...p, commission_rate_bps: Math.round(Number(e.target.value || 0) * 100) }))} />
+          </label>
+          <label>Free membership period (months)
+            <input type="number" min="0" max="24" step="1" value={pricing.subscription_free_months} onChange={(e) => setPricing((p) => ({ ...p, subscription_free_months: Math.max(0, Math.min(24, Math.round(Number(e.target.value || 0)))) }))} />
+          </label>
+        </div>
+        <button className="professional-save-availability" onClick={savePricingSettings} disabled={savingPricing}>
+          {savingPricing ? "Saving..." : "Save pricing settings"}
+        </button>
+        {pricingMessage && <p className="professional-availability-message" role="status">{pricingMessage}</p>}
       </section>
 
       {error && (

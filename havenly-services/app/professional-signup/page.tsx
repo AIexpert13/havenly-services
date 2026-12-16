@@ -1,11 +1,24 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 
+
 export default function ProfessionalSignupPage() {
+  const [pricing, setPricing] = useState({ setup_fee_pence: 2499, monthly_subscription_pence: 999, commission_rate_bps: 799, subscription_free_months: 1 });
+  useEffect(() => {
+    async function loadPricing() {
+      const supabase = createClient();
+      const { data } = await supabase.from("havenly_pricing_settings")
+        .select("setup_fee_pence, monthly_subscription_pence, commission_rate_bps, subscription_free_months")
+        .eq("id", true).maybeSingle();
+      if (data) setPricing(data);
+    }
+    loadPricing();
+  }, []);
+
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -64,6 +77,12 @@ export default function ProfessionalSignupPage() {
         </Link>
       </header>
 
+      <section className="professional-offer-banner" aria-label="Professional introductory offer">
+        <span className="professional-offer-tag">INTRODUCTORY OFFER</span>
+        <strong>{pricing.subscription_free_months} {pricing.subscription_free_months === 1 ? "month" : "months"} free. Cancel anytime.</strong>
+        <p>£{(pricing.setup_fee_pence / 100).toFixed(2)} one-off setup, then £{(pricing.monthly_subscription_pence / 100).toFixed(2)} per month after your free period.</p>
+      </section>
+
       <section className="professional-layout">
 
         <aside className="professional-side-panel">
@@ -118,6 +137,14 @@ export default function ProfessionalSignupPage() {
             <p>
               Tell us a little about yourself and your business.
             </p>
+            <div className="professional-pricing-notice">
+              <strong>Your Havenly professional fees</strong>
+              <p>First {pricing.subscription_free_months} {pricing.subscription_free_months === 1 ? "month" : "months"} of membership: free</p>
+              <p>One-time setup fee: £{(pricing.setup_fee_pence / 100).toFixed(2)}</p>
+              <p>Monthly subscription after the free period: £{(pricing.monthly_subscription_pence / 100).toFixed(2)}</p>
+              <p>Service commission: {(pricing.commission_rate_bps / 100).toFixed(2)}% of each booking</p>
+              <small>Cancel anytime. Commission is deducted from your service earnings. Final charges are shown before you subscribe.</small>
+            </div>
           </div>
 
           {success ? (

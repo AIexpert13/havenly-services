@@ -53,6 +53,17 @@ const accessLinks = [
 ];
 
 export default async function Home() {
+  let pricing = { setup_fee_pence: 2499, monthly_subscription_pence: 999, commission_rate_bps: 799, subscription_free_months: 1 };
+  try {
+    const supabase = await createServerClient();
+    const { data } = await supabase.from("havenly_pricing_settings")
+      .select("setup_fee_pence, monthly_subscription_pence, commission_rate_bps, subscription_free_months")
+      .eq("id", true).maybeSingle();
+    if (data) pricing = data;
+  } catch {
+    // Keep the published introductory offer visible if pricing is temporarily unavailable.
+  }
+
   let accountHref = "/login";
   let accountLabel = "Sign in";
 
@@ -182,6 +193,22 @@ export default async function Home() {
           </Link>
         </div>
         <div className="home-professional-decoration">H.</div>
+      </section>
+
+      <section className="home-public-pricing" id="professional-pricing">
+        <div className="home-public-pricing-heading">
+          <span className="havenly-eyebrow">A clear, simple offer</span>
+          <h2>Join Havenly as a professional.</h2>
+          <p>Start with an introductory free month. Cancel anytime.</p>
+        </div>
+        <div className="home-public-pricing-grid">
+          <article><span>INTRODUCTORY OFFER</span><strong>{pricing.subscription_free_months} {pricing.subscription_free_months === 1 ? "month" : "months"} free</strong><small>Membership trial</small></article>
+          <article><span>ONE-TIME</span><strong>£{(pricing.setup_fee_pence / 100).toFixed(2)}</strong><small>Setup fee</small></article>
+          <article><span>AFTER YOUR FREE PERIOD</span><strong>£{(pricing.monthly_subscription_pence / 100).toFixed(2)}</strong><small>Monthly subscription</small></article>
+          <article><span>PER COMPLETED BOOKING</span><strong>{(pricing.commission_rate_bps / 100).toFixed(2)}%</strong><small>Service commission</small></article>
+        </div>
+        <p className="home-public-pricing-note">No long-term commitment. Commission is deducted from your service earnings.</p>
+        <Link href="/professional-signup" className="home-public-pricing-cta">Join for free <span>→</span></Link>
       </section>
 
       <section className="home-access" id="account-links">
