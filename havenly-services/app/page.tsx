@@ -17,39 +17,12 @@ function HavenlyLogo() {
 }
 
 const services = [
-  { icon: "01", title: "Cleaning", description: "A fresher, calmer space to come home to." },
-  { icon: "02", title: "Plumbing", description: "Careful help with the essentials." },
-  { icon: "03", title: "Electrical", description: "Reliable support for your home." },
-  { icon: "04", title: "Painting", description: "Thoughtful finishing touches." },
-  { icon: "05", title: "Handyman", description: "The little jobs, beautifully handled." },
-  { icon: "06", title: "Gardening", description: "Make more of your outdoor space." },
-];
-
-const accessLinks = [
-  {
-    number: "01",
-    icon: "⌂",
-    title: "Customer area",
-    description: "Create an account, request a home service and keep track of your bookings.",
-    primary: { label: "Register as a customer", href: "/signup" },
-    secondary: { label: "Customer dashboard", href: "/dashboard" },
-  },
-  {
-    number: "02",
-    icon: "✳",
-    title: "Professional area",
-    description: "Apply to join the Havenly network and manage your professional application.",
-    primary: { label: "Register as a professional", href: "/professional-signup" },
-    secondary: { label: "Professional dashboard", href: "/professional-dashboard" },
-  },
-  {
-    number: "03",
-    icon: "▦",
-    title: "Administration",
-    description: "Review professional applications and manage customer bookings.",
-    primary: { label: "Admin dashboard", href: "/admin" },
-    secondary: { label: "Sign in to your account", href: "/login" },
-  },
+  { icon: "01", title: "Cleaning", description: "A fresher, calmer space to come home to.", image: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=80", alt: "Professional cleaner caring for a bright home" },
+  { icon: "02", title: "Plumbing", description: "Careful help with the essentials.", image: "https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=900&q=80", alt: "Plumber working on a home installation" },
+  { icon: "03", title: "Electrical", description: "Reliable support for your home.", image: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&q=80", alt: "Electrician carrying out residential electrical work" },
+  { icon: "04", title: "Painting", description: "Thoughtful finishing touches.", image: "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=900&q=80", alt: "Painter refreshing an interior wall" },
+  { icon: "05", title: "Handyman", description: "The little jobs, beautifully handled.", image: "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=900&q=80", alt: "Tradesperson completing a home repair" },
+  { icon: "06", title: "Gardening", description: "Make more of your outdoor space.", image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=80", alt: "Gardener tending a green residential garden" },
 ];
 
 export default async function Home() {
@@ -89,21 +62,44 @@ export default async function Home() {
           <HavenlyLogo />
           <nav className="home-nav" aria-label="Main navigation">
             <a href="#services">Services</a>
-            <a href="#how-it-works">How it works</a>
+            <Link href="/how-it-works">How it works</Link>
             <a href="#professionals">For professionals</a>
-            <a href="#account-links">All pages</a>
+            <Link href="/trust-and-safety">Trust &amp; safety</Link>
             <Link href={accountHref}>{accountLabel}</Link>
           </nav>
           <Link href="/signup" className="home-nav-cta">Get started</Link>
         </div>
       </header>
 
+      <section className="home-register-band" aria-label="Choose your Havenly account">
+        <div className="home-register-intro">
+          <span className="havenly-eyebrow">GET STARTED</span>
+          <h2>Get started with Havenly</h2>
+          <p>Choose how you would like to use Havenly. It only takes a few minutes to create your account.</p>
+        </div>
+        <div className="home-register-options">
+          <Link href="/signup" className="home-register-card">
+            <span className="home-register-number">FOR CUSTOMERS</span>
+            <strong>Find help for your home</strong>
+            <span>Browse services, request a booking and manage appointments.</span>
+            <em className="home-register-action">Create a free customer account <b>→</b></em>
+          </Link>
+          <Link href="/professional-signup" className="home-register-card">
+            <span className="home-register-number">FOR PROFESSIONALS</span>
+            <strong>Grow your home services business</strong>
+            <span>Showcase your services, set your availability and manage bookings.</span>
+            <em className="home-register-action">Register as a professional <b>→</b></em>
+          </Link>
+        </div>
+        <p className="home-register-signin">Already have an account? <Link href="/login">Sign in here</Link></p>
+      </section>
+
       <section className="home-hero">
         <div className="home-hero-content">
           <span className="havenly-eyebrow">HOME SERVICES, CONSIDERED</span>
           <h1>Make yourself at home. We’ll take care of the rest.</h1>
           <p>
-            From everyday upkeep to the finishing touches, find trusted help
+            From everyday upkeep to the finishing touches, find local professionals
             for the home you love.
           </p>
           <div className="home-hero-actions">
@@ -123,6 +119,20 @@ export default async function Home() {
         </div>
       </section>
 
+      <section className="home-explainer home-explainer-compact" id="how-it-works">
+        <div className="home-explainer-copy">
+          <span className="havenly-eyebrow">HOW HAVENLY WORKS</span>
+          <h2>Home help, without the hassle.</h2>
+          <p>See how to choose a service, send a request and connect with a professional in our short narrated guide.</p>
+          <Link href="/how-it-works" className="home-explainer-link">Watch the 2-minute guide <span>▶</span></Link>
+        </div>
+        <Link href="/how-it-works" className="home-explainer-preview" aria-label="Watch the Havenly how it works video">
+          <span className="home-preview-play">▶</span>
+          <span className="home-preview-label">A simpler way to care for home</span>
+          <span className="home-preview-duration">2 MIN · WITH VOICE-OVER</span>
+        </Link>
+      </section>
+
       <section className="home-services" id="services">
         <div className="home-section-heading">
           <span className="havenly-eyebrow">THE HAVENLY EDIT</span>
@@ -132,10 +142,15 @@ export default async function Home() {
         <div className="home-service-grid">
           {services.map((service) => (
             <Link href={`/book-service?service=${encodeURIComponent(service.title)}`} className="home-service-card" key={service.title}>
-              <span className="home-service-icon">{service.icon}</span>
-              <h3>{service.title}</h3>
+              <div className="home-service-image">
+                <img src={service.image} alt={service.alt} loading="lazy" />
+              </div>
+              <div className="home-service-copy">
+                <span className="home-service-icon">{service.icon}</span>
+                <h3>{service.title}</h3>
               <p>{service.description}</p>
-              <span className="home-service-arrow">Explore service →</span>
+                <span className="home-service-arrow">Explore service →</span>
+              </div>
             </Link>
           ))}
         </div>
@@ -144,17 +159,18 @@ export default async function Home() {
         </p>
       </section>
 
-      <section className="home-how" id="how-it-works">
+      <section className="home-trust-section">
         <div className="home-section-heading">
-          <span className="havenly-eyebrow">Simple by design</span>
-          <h2>A little help, made easy.</h2>
-          <p>Our aim is to make finding home services straightforward.</p>
+          <span className="havenly-eyebrow">A CLEARER WAY TO BOOK</span>
+          <h2>A few things worth knowing.</h2>
+          <p>We want every booking to start with clear expectations.</p>
         </div>
-        <div className="home-steps">
-          <article><span>01</span><h3>Choose a service</h3><p>Tell us what needs doing around your home.</p></article>
-          <article><span>02</span><h3>Share your details</h3><p>Give us the information needed for your request.</p></article>
-          <article><span>03</span><h3>Take the next step</h3><p>We'll work towards connecting you with the right professional.</p></article>
+        <div className="home-trust-grid">
+          <article><span>01</span><h3>Know who does the work</h3><p>Home services are carried out by the independent professional you choose. Check their profile and ask about relevant experience before confirming.</p></article>
+          <article><span>02</span><h3>Agree the job and price</h3><p>Displayed hourly estimates are based on the time selected. Confirm the scope, materials, any minimum charge and final price with the professional before work begins.</p></article>
+          <article><span>03</span><h3>Choose safely</h3><p>For gas or electrical work, check the professional’s relevant registration and qualifications. Ask for evidence of appropriate insurance before work starts.</p></article>
         </div>
+        <Link href="/trust-and-safety" className="home-trust-link">Read important booking and safety information <span>→</span></Link>
       </section>
 
       <section className="home-professionals" id="professionals">
@@ -172,41 +188,13 @@ export default async function Home() {
         <div className="home-professional-decoration">H.</div>
       </section>
 
-      <section className="home-access" id="account-links">
-        <div className="home-section-heading">
-          <span className="havenly-eyebrow">Havenly account access</span>
-          <h2>Everything you need, all in one place.</h2>
-          <p>Choose your area below. You can also sign in to access the dashboard linked to your account.</p>
-        </div>
-        <div className="home-access-grid">
-          {accessLinks.map((item) => (
-            <article className="home-access-card" key={item.number}>
-              <div className="home-access-card-top">
-                <span className="home-access-icon">{item.icon}</span>
-                <span className="home-access-number">{item.number}</span>
-              </div>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-              <div className="home-access-actions">
-                <Link href={item.primary.href} className="home-access-primary">{item.primary.label}<span>→</span></Link>
-                <Link href={item.secondary.href} className="home-access-secondary">{item.secondary.label}</Link>
-              </div>
-            </article>
-          ))}
-        </div>
-        <div className="home-access-booking">
-          <div><strong>Already have a customer account?</strong><span>Sign in to request a service or view your bookings.</span></div>
-          <Link href="/login">Sign in to book a service <span>→</span></Link>
-        </div>
-      </section>
-
       <footer className="home-footer">
         <div className="home-footer-main">
-          <div><HavenlyLogo /><p>Quality home services. Trusted professionals. On demand.</p></div>
+          <div><HavenlyLogo /><p>Home services. Independent professionals. One place to arrange them.</p></div>
           <div className="home-footer-links">
             <div><strong>Customers</strong><Link href="/signup">Customer registration</Link><Link href="/login">Customer sign in</Link><Link href="/dashboard">Customer dashboard</Link><Link href="/book-service">Book a service</Link></div>
             <div><strong>Professionals</strong><Link href="/professional-signup">Professional registration</Link><Link href="/professional-dashboard">Professional dashboard</Link></div>
-            <div><strong>Administration</strong><Link href="/admin">Admin dashboard</Link></div>
+            <div><strong>Information</strong><Link href="/trust-and-safety">Trust &amp; safety</Link><Link href="/how-it-works">How Havenly works</Link><Link href="/login">Sign in</Link></div>
           </div>
         </div>
         <div className="home-footer-bottom">
