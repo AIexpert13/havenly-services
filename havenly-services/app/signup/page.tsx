@@ -23,13 +23,13 @@ export default function SignupPage() {
         email,
         password,
         options: {
-          emailRedirectTo: `${window.location.origin}/auth/callback?next=/login%3Fconfirmed%3D1`,
+          emailRedirectTo: "https://havenly-services.vercel.app/auth/callback?next=%2Flogin%3Fconfirmed%3D1",
           data: { full_name: name, phone, role: "customer", legal_acceptance: { terms_version: "2026-12-16-v3", accepted_at: new Date().toISOString(), terms_url: "/legal#customer-terms", privacy_notice_version: "2026-12-16-v2" } },
         },
       });
 
       if (error) throw error;
-      setMessage("Your registration is submitted. Please confirm your email, then return to Havenly and sign in.");
+      setMessage("Your registration is submitted. Please check your email and confirm your address. You will then be able to sign in on Havenly.");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Registration failed.");
     } finally {
@@ -100,7 +100,7 @@ export default function SignupPage() {
               </label>
             </div>
 
-            {message && <p className={message.startsWith("Registration successful") ? "customer-signup-success" : "professional-error-message"} role="status">{message}</p>}
+            {message && <div role="status"><p className={message.includes("registration is submitted") ? "customer-signup-success" : "professional-error-message"}>{message}</p>{message.includes("registration is submitted") && <Link className="professional-submit-button" href="/login">Continue to Havenly sign in →</Link>}</div>}
 
             <button type="submit" className="professional-submit-button" disabled={loading}>
               {loading ? "Creating your account..." : "Create customer account"} <span>→</span>
