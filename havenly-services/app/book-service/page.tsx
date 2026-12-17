@@ -27,6 +27,7 @@ type MatchingProfessional = {
   trade: string;
   services: string[];
   postcode: string;
+  city?: string;
   experience: string | null;
   availability: Record<string, { start: string; end: string }>;
   hourly_rate_pence: number | null;
