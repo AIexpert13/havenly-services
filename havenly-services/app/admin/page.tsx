@@ -189,7 +189,7 @@ export default function AdminPage() {
         const { data: professionalProfiles, error: professionalError } =
           await supabase
             .from("profiles")
-            .select("id, full_name")
+            .select("id, full_name, is_active")
             .in("id", approvedIds);
 
         if (professionalError) {
@@ -198,7 +198,7 @@ export default function AdminPage() {
           return;
         }
 
-        professionalList = (professionalProfiles || []).map((profile) => {
+        professionalList = (professionalProfiles || []).filter((profile) => profile.is_active !== false).map((profile) => {
           const application = approvedApplications.find(
             (item) => item.user_id === profile.id
           );
