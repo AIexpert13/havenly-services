@@ -25,6 +25,12 @@ type Professional = {
   trade: string;
 };
 
+type Customer = {
+  id: string;
+  full_name: string;
+  phone: string;
+};
+
 type Booking = {
   id: string;
   service: string;
@@ -44,6 +50,7 @@ export default function AdminPage() {
 
   const [applications, setApplications] = useState<Application[]>([]);
   const [professionals, setProfessionals] = useState<Professional[]>([]);
+  const [customers, setCustomers] = useState<Customer[]>([]);
   const [bookings, setBookings] = useState<Booking[]>([]);
 
   const [loading, setLoading] = useState(true);
@@ -88,6 +95,22 @@ export default function AdminPage() {
         setError(pricingError.message);
       } else if (pricingData) {
         setPricing(pricingData);
+      }
+
+      const { data: customerData, error: customerError } = await supabase
+        .from("profiles")
+        .select("id, full_name, phone")
+        .eq("role", "customer")
+        .order("full_name", { ascending: true });
+
+      if (customerError) {
+        setError("Could not load customer registrations: " + customerError.message);
+      } else {
+        setCustomers((customerData || []).map((item) => ({
+          id: item.id,
+          full_name: item.full_name || "Name not provided",
+          phone: item.phone || "Not provided",
+        })));
       }
 
       const { data: applicationData, error: applicationError } =
@@ -240,6 +263,18 @@ export default function AdminPage() {
     }
 
     loadDashboard();
+
+    // Keep the admin view current when registrations are made in another session.
+    const refreshTimer = window.setInterval(() => {
+      if (document.visibilityState === "visible") loadDashboard();
+    }, 30000);
+    const refreshOnFocus = () => loadDashboard();
+    window.addEventListener("focus", refreshOnFocus);
+
+    return () => {
+      window.clearInterval(refreshTimer);
+      window.removeEventListener("focus", refreshOnFocus);
+    };
   }, [router]);
 
   async function updateStatus(
@@ -395,6 +430,7 @@ export default function AdminPage() {
         </Link>
 
         <nav>
+          <Link href="#professional-applications">Review professional applications</Link>
           <Link href="#admin-appointments">Manage appointments</Link>
           <Link href="/">View website</Link>
           <button onClick={handleSignOut}>Sign out</button>
@@ -416,18 +452,18 @@ export default function AdminPage() {
 
       <section className="admin-stats">
         <div className="admin-stat-card">
-          <span>Total applications</span>
+          <span>Professional applications</span>
           <strong>{applications.length}</strong>
         </div>
 
         <div className="admin-stat-card">
-          <span>Awaiting review</span>
+          <span>Awaiting approval</span>
           <strong>{pending}</strong>
         </div>
 
         <div className="admin-stat-card">
-          <span>Approved professionals</span>
-          <strong>{approved}</strong>
+          <span>Customer accounts</span>
+          <strong>{customers.length}</strong>
         </div>
 
         <div className="admin-stat-card">
@@ -585,6 +621,28 @@ export default function AdminPage() {
 
       <section className="dashboard-section">
         <div className="admin-applications-heading">
+          <span className="dashboard-eyebrow">CUSTOMER ACCOUNTS</span>
+          <h2>Customer registrations</h2>
+          <p>{customers.length} customer accounts currently recorded in Havenly.</p>
+        </div>
+        {customers.length === 0 ? (
+          <div className="dashboard-empty"><h3>No customer accounts found.</h3><p>New customer accounts will appear here once their profiles are created.</p></div>
+        ) : (
+          <div className="admin-application-list">
+            {customers.map((customer) => (
+              <article className="admin-application-card" key={customer.id}>
+                <div className="admin-application-top">
+                  <div><span className="dashboard-eyebrow">CUSTOMER</span><h3>{customer.full_name}</h3><p>Phone: {customer.phone}</p></div>
+                  <span className="admin-application-status approved">Registered</span>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section className="dashboard-section" id="professional-applications">
+        <div className="admin-applications-heading">
           <span className="dashboard-eyebrow">
             PROFESSIONAL NETWORK
           </span>
@@ -592,8 +650,7 @@ export default function AdminPage() {
           <h2>Professional applications</h2>
 
           <p>
-            Review each applicant before granting access to
-            the Havenly professional network.
+            {applications.length} professional applications recorded, including {pending} awaiting approval, {approved} approved and {rejected} rejected.
           </p>
 
           <p>
