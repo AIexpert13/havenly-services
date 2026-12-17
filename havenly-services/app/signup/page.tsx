@@ -7,6 +7,7 @@ import { createClient } from "../../lib/supabase/client";
 export default function SignupPage() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [city, setCity] = useState("Bengaluru");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
@@ -24,7 +25,7 @@ export default function SignupPage() {
         password,
         options: {
           emailRedirectTo: `${window.location.origin}/login`,
-          data: { full_name: name, phone, role: "customer", legal_acceptance: { terms_version: "2026-12-16-v3", accepted_at: new Date().toISOString(), terms_url: "/legal#customer-terms", privacy_notice_version: "2026-12-16-v2" } },
+          data: { full_name: name, phone, role: "customer", city, country_code: "IN", currency_code: "INR", legal_acceptance: { terms_version: "2026-12-16-v3", accepted_at: new Date().toISOString(), terms_url: "/legal#customer-terms", privacy_notice_version: "2026-12-16-v2" } },
         },
       });
 
@@ -59,7 +60,7 @@ export default function SignupPage() {
             <div><span>02</span><p>Keep track of upcoming and past bookings</p></div>
             <div><span>03</span><p>A simple way to connect with local professionals</p></div>
           </div>
-          <div className="customer-signup-location">✦ &nbsp; Starting in Bedford, England</div>
+          <div className="customer-signup-location">✦ &nbsp; Launching across 10 cities in Karnataka, India</div>
           <div className="customer-signup-pricing-note"><strong>Pay your professional directly</strong><p>You agree the service price with your chosen professional and pay them directly when the service is provided. Havenly does not collect or hold your service payment. Havenly's commission is paid by the professional and is not an extra charge to you.</p><strong>Clear booking prices</strong><p>Compare each approved professional’s published hourly rate and see an estimated total before sending a booking request. No online payment is taken at this stage.</p><strong>Manage every appointment</strong><p>Track requests, accept or decline proposed changes, request a new time and cancel appointments from your customer dashboard.</p></div>
         </aside>
 
@@ -74,6 +75,10 @@ export default function SignupPage() {
             <div className="customer-signup-field">
               <label htmlFor="customer-name">Full name</label>
               <input id="customer-name" type="text" autoComplete="name" placeholder="Your full name" value={name} onChange={(e) => setName(e.target.value)} required />
+            </div>
+            <div className="customer-signup-field">
+              <label htmlFor="customer-city">City (Karnataka)</label>
+              <select id="customer-city" value={city} onChange={(e) => setCity(e.target.value)} required><option value="Bengaluru">Bengaluru</option><option value="Mysuru">Mysuru</option><option value="Mangaluru">Mangaluru</option><option value="Hubballi-Dharwad">Hubballi-Dharwad</option><option value="Belagavi">Belagavi</option><option value="Kalaburagi">Kalaburagi</option><option value="Davangere">Davangere</option><option value="Ballari">Ballari</option><option value="Shivamogga">Shivamogga</option><option value="Tumakuru">Tumakuru</option></select>
             </div>
             <div className="customer-signup-field">
               <label htmlFor="customer-phone">Phone number</label>
