@@ -45,7 +45,9 @@ export async function middleware(request: NextRequest) {
         const loginUrl = request.nextUrl.clone();
         loginUrl.pathname = "/login";
         loginUrl.search = "?deactivated=1";
-        return NextResponse.redirect(loginUrl);
+        const redirect = NextResponse.redirect(loginUrl);
+        response.cookies.getAll().forEach((cookie) => redirect.cookies.set(cookie));
+        return redirect;
       }
     }
   } catch (error) {
