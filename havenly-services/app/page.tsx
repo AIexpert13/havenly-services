@@ -55,7 +55,7 @@ const accessLinks = [
 ];
 
 export default async function Home() {
-  let pricing = { setup_fee_pence: 2499, monthly_subscription_pence: 999, commission_rate_bps: 799, subscription_free_months: 1 };
+  let pricing = { setup_fee_pence: 499900, monthly_subscription_pence: 99900, commission_rate_bps: 790, subscription_free_months: 1 };
   try {
     const supabase = await createServerClient();
     const { data } = await supabase.from("havenly_pricing_settings")
@@ -138,7 +138,7 @@ export default async function Home() {
               Join as a professional
             </Link>
           </div>
-          <div className="home-location"><span>✦</span> Starting in Bedford, England</div>
+          <div className="home-location"><span>✦</span> Starting in Karnataka, India</div>
         </div>
         <div className="home-hero-art" aria-label="Illustration of a welcoming home interior">
           <div className="home-art-photo">
@@ -150,7 +150,7 @@ export default async function Home() {
 
 
       <section className="home-customer-free" aria-label="Free for customers">
-        <div className="home-customer-free-mark">£0</div>
+        <div className="home-customer-free-mark">₹0</div>
         <div>
           <span className="havenly-eyebrow">FOR CUSTOMERS</span>
           <h2>Havenly is completely free for customers.</h2>
@@ -168,7 +168,7 @@ export default async function Home() {
             <Link href="/book-service" className="home-flyer-primary">Browse services <span>→</span></Link>
             <Link href="/professional-signup" className="home-flyer-secondary">Join as a professional</Link>
           </div>
-          <small>Starting in Bedford, England</small>
+          <small>Starting in Karnataka, India</small>
         </div>
         <Link href="/book-service" className="home-flyer-image-link" aria-label="View Havenly services and start a booking">
           <img src="/HavenlyFlyer.webp" alt="Havenly Services promotional flyer showing cleaning, electrical, plumbing, dog walking, gardening, painting and handyman services" />
@@ -180,7 +180,7 @@ export default async function Home() {
         <div className="home-section-heading">
           <span className="havenly-eyebrow">THE HAVENLY EDIT</span>
           <h2>Everything your home needs.</h2>
-          <p>Explore the services we're bringing to Bedford.</p>
+          <p>Explore the services we're bringing across Karnataka.</p>
         </div>
         <div className="home-service-grid">
           {services.map((service) => (
@@ -249,8 +249,8 @@ export default async function Home() {
         </div>
         <div className="home-public-pricing-grid">
           <article><span>INTRODUCTORY OFFER</span><strong>{pricing.subscription_free_months} {pricing.subscription_free_months === 1 ? "month" : "months"} free</strong><small>Membership trial</small></article>
-          <article><span>ONE-TIME</span><strong>£{(pricing.setup_fee_pence / 100).toFixed(2)}</strong><small>Setup fee</small></article>
-          <article><span>AFTER YOUR FREE PERIOD</span><strong>£{(pricing.monthly_subscription_pence / 100).toFixed(2)}</strong><small>Monthly subscription</small></article>
+          <article><span>ONE-TIME</span><strong>₹{(pricing.setup_fee_pence / 100).toFixed(2)}</strong><small>Setup fee</small></article>
+          <article><span>AFTER YOUR FREE PERIOD</span><strong>₹{(pricing.monthly_subscription_pence / 100).toFixed(2)}</strong><small>Monthly subscription</small></article>
           <article><span>PER COMPLETED BOOKING</span><strong>{(pricing.commission_rate_bps / 100).toFixed(2)}%</strong><small>Service commission</small></article>
         </div>
         <p className="home-public-pricing-note">No long-term commitment. Commission is deducted from your service earnings.</p>
@@ -296,7 +296,7 @@ export default async function Home() {
           </div>
         </div>
         <div className="home-footer-bottom">
-          <small>© {new Date().getFullYear()} Havenly Services. Bedford launch.</small>
+          <small>© {new Date().getFullYear()} Havenly Services. Karnataka launch.</small>
           <Link href="/">Back to top ↑</Link>
         </div>
       </footer>
