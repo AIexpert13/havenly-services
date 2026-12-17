@@ -39,6 +39,12 @@ type Booking = {
   city?: string | null;
   description: string | null;
   preferred_date: string;
+  preferred_time?: string | null;
+  duration_minutes?: number | null;
+  estimated_total_pence?: number | null;
+  customer_id?: string;
+  customer_name?: string;
+  customer_phone?: string;
   status: string;
   professional_id: string | null;
   assigned_at: string | null;
@@ -208,7 +214,7 @@ export default function AdminPage() {
         await supabase
           .from("bookings")
           .select(
-            "id, service, address, postcode, city, description, preferred_date, status, professional_id, assigned_at"
+            "id, service, address, postcode, city, description, preferred_date, preferred_time, duration_minutes, estimated_total_pence, customer_id, status, professional_id, assigned_at"
           )
           .order("preferred_date", { ascending: true });
 
@@ -219,6 +225,25 @@ export default function AdminPage() {
       }
 
       const bookingList = (bookingData || []) as Booking[];
+      const customerIds = [...new Set(bookingList.map((booking) => booking.customer_id).filter((id): id is string => Boolean(id)))];
+      if (customerIds.length) {
+        const { data: customerProfiles, error: customerProfilesError } = await supabase
+          .from("profiles")
+          .select("id, full_name, phone")
+          .in("id", customerIds);
+        if (customerProfilesError) {
+          setError("Bookings loaded, but customer details could not be loaded: " + customerProfilesError.message);
+        }
+        const customerMap = new Map((customerProfiles || []).map((profile) => [
+          profile.id,
+          { name: profile.full_name || "Name not provided", phone: profile.phone || "Not provided" },
+        ]));
+        bookingList.forEach((booking) => {
+          const customer = booking.customer_id ? customerMap.get(booking.customer_id) : undefined;
+          booking.customer_name = customer?.name || "Customer details unavailable";
+          booking.customer_phone = customer?.phone || "Not provided";
+        });
+      }
 
       const assignedIds = [
         ...new Set(
@@ -547,11 +572,13 @@ export default function AdminPage() {
                     <h3>{booking.service}</h3>
 
                     <p>
-                      Preferred date:{" "}
-                      {new Date(
-                        booking.preferred_date + "T00:00:00"
-                      ).toLocaleDateString("en-GB")}
+                      Date and time:{" "}
+                      {new Date(booking.preferred_date + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })} · {booking.preferred_time?.slice(0, 5) || "Time not specified"}
                     </p>
+                    <p>Requested by: {booking.customer_name || "Customer details unavailable"}</p>
+                    <p>Customer phone: {booking.customer_phone || "Not provided"}</p>
+                    {booking.duration_minutes ? <p>Duration: {booking.duration_minutes / 60} hour(s)</p> : null}
+                    {booking.estimated_total_pence != null ? <p>Estimated total: ₹{(booking.estimated_total_pence / 100).toFixed(2)}</p> : null}
 
                     <p>Address: {booking.address || "Not provided"}</p>
                     <p>City: {booking.city || "Not set"} · PIN: {booking.postcode}</p>
