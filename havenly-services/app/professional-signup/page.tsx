@@ -23,6 +23,7 @@ export default function ProfessionalSignupPage() {
 
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
+  const [smsOptIn, setSmsOptIn] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [trade, setTrade] = useState("Cleaning");
@@ -82,6 +83,7 @@ export default function ProfessionalSignupPage() {
         data: {
           full_name: fullName,
           phone,
+          sms_notifications_opt_in: smsOptIn,
           role: "professional",
           trade,
           postcode,
@@ -395,6 +397,7 @@ export default function ProfessionalSignupPage() {
               <div className="legal-consent-group">
                 <label className="legal-consent"><input type="checkbox" name="professional-terms" required /><span>I have read and agree to the <Link href="/legal#professional-terms" target="_blank">Professional Terms and Conditions</Link>, including the fees shown above.</span></label>
                 <label className="legal-consent"><input type="checkbox" name="professional-privacy" required /><span>I acknowledge the <Link href="/legal#privacy" target="_blank">Privacy Notice</Link>.</span></label>
+                <label className="legal-consent"><input type="checkbox" checked={smsOptIn} onChange={(event) => setSmsOptIn(event.target.checked)} /><span>I agree to receive an SMS from Havenly about my application approval and account access. This is optional and I can change my preference by contacting Havenly.</span></label>
               </div>
 
               <button
