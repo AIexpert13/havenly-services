@@ -76,7 +76,7 @@ export default function ProfessionalSignupPage() {
       email,
       password,
       options: {
-        emailRedirectTo: `${window.location.origin}/auth/callback?next=/login%3Fconfirmed%3D1`,
+        emailRedirectTo: "https://havenly-services.vercel.app/auth/callback?next=%2Flogin%3Fconfirmed%3D1",
         data: {
           full_name: fullName,
           phone,
