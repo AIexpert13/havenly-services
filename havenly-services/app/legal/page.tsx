@@ -39,7 +39,7 @@ export default function LegalPage() {
           <h3>1.8 Quality, damage and safety</h3><p>Professionals are responsible for the standard, safety and lawful performance of their work, including any required qualifications, permissions and insurance. Havenly does not itself perform home repairs, cleaning or other trade services. This wording does not remove any rights you have under applicable consumer law or any responsibility that cannot legally be excluded.</p>
           <h3>1.9 Suspension and termination</h3><p>We may restrict or suspend access where reasonably necessary to investigate suspected fraud, abuse, safety concerns, unlawful activity or a material breach of these terms. We will aim to act fairly and explain the reason where it is appropriate and lawful to do so.</p>
           <h3>1.10 Consumer rights and liability</h3><p>Nothing in these terms limits statutory consumer rights or excludes liability for death or personal injury caused by negligence, fraud, fraudulent misrepresentation or any other liability that cannot lawfully be limited. Any other limitation of liability must be reasonable and permitted by law.</p>
-          <h3>1.11 Changes and governing law</h3><p>We may update these terms and will publish the current version and date here. The laws of England and Wales apply, subject to any mandatory consumer protections that apply where you live.</p>
+          <h3>1.11 Changes and governing law</h3><p>We may update these terms and will publish the current version and date here. These India-specific terms are governed by the laws of India. Courts in Karnataka will have jurisdiction, subject to any mandatory consumer protections that apply where you live. Please obtain independent legal advice before launch.</p>
         </Section>
 
         <Section id="professional-terms" title="2. Professional Terms and Conditions">
@@ -91,7 +91,7 @@ export default function LegalPage() {
 
         <div className="legal-document-end"><p>Last updated: 16 December 2026. Version: 2026-12-16-v3.</p><p>These documents are drafts for review and should not be treated as a substitute for advice on Havenly's final operating model. The marketplace clauses describe the intended allocation of responsibilities but do not exclude any liability or consumer right that cannot legally be excluded.</p><Link href="/">Return to Havenly home</Link></div>
       </article>
-      <footer className="professional-page-footer"><span>© {new Date().getFullYear()} Havenly Services</span><span>Bedford, United Kingdom</span></footer>
+      <footer className="professional-page-footer"><span>© {new Date().getFullYear()} Havenly Services</span><span>Karnataka, India</span></footer>
     </main>
   );
 }
