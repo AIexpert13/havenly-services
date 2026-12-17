@@ -47,7 +47,7 @@ export default function AdminPage() {
   const [error, setError] = useState("");
   const [updating, setUpdating] = useState("");
   const [assigning, setAssigning] = useState("");
-  const [pricing, setPricing] = useState({ setup_fee_pence: 2499, monthly_subscription_pence: 999, commission_rate_bps: 799, subscription_free_months: 1 });
+  const [pricing, setPricing] = useState({ setup_fee_pence: 499900, monthly_subscription_pence: 99900, commission_rate_bps: 790, subscription_free_months: 1 });
   const [pricingMessage, setPricingMessage] = useState("");
   const [savingPricing, setSavingPricing] = useState(false);
 
@@ -90,7 +90,7 @@ export default function AdminPage() {
       const { data: applicationData, error: applicationError } =
         await supabase
           .from("professional_applications")
-          .select("user_id, trade, postcode, experience, status");
+          .select("user_id, trade, postcode, city, experience, status");
 
       if (applicationError) {
         setError(applicationError.message);
@@ -182,7 +182,7 @@ export default function AdminPage() {
         await supabase
           .from("bookings")
           .select(
-            "id, service, address, postcode, description, preferred_date, status, professional_id, assigned_at"
+            "id, service, address, postcode, city, description, preferred_date, status, professional_id, assigned_at"
           )
           .order("preferred_date", { ascending: true });
 
@@ -442,10 +442,10 @@ export default function AdminPage() {
           <p>These prices are shown during professional registration. Update them here whenever your pricing changes.</p>
         </div>
         <div className="admin-pricing-grid">
-          <label>One-time setup fee (£)
+          <label>One-time setup fee (₹)
             <input type="number" min="0" step="0.01" value={(pricing.setup_fee_pence / 100).toFixed(2)} onChange={(e) => setPricing((p) => ({ ...p, setup_fee_pence: Math.round(Number(e.target.value || 0) * 100) }))} />
           </label>
-          <label>Monthly subscription (£)
+          <label>Monthly subscription (₹)
             <input type="number" min="0" step="0.01" value={(pricing.monthly_subscription_pence / 100).toFixed(2)} onChange={(e) => setPricing((p) => ({ ...p, monthly_subscription_pence: Math.round(Number(e.target.value || 0) * 100) }))} />
           </label>
           <label>Service commission (%)
@@ -515,7 +515,7 @@ export default function AdminPage() {
                     </p>
 
                     <p>Address: {booking.address || "Not provided"}</p>
-                    <p>Postcode: {booking.postcode}</p>
+                    <p>City: {booking.city || "Not set"} · PIN: {booking.postcode}</p>
                   </div>
 
                   <span className="admin-application-status">
@@ -637,7 +637,7 @@ export default function AdminPage() {
                 </div>
 
                 <div className="admin-application-details">
-                  <span>📍 {application.postcode}</span>
+                  <span>📍 {application.city || "City not set"} · {application.postcode}</span>
                   <span>💼 {application.experience} experience</span>
                 </div>
 
