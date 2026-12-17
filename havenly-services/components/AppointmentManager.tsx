@@ -9,6 +9,7 @@ type Booking = {
   service: string;
   address: string | null;
   postcode: string;
+  city?: string | null;
   description: string | null;
   preferred_date: string;
   preferred_time: string | null;
@@ -46,7 +47,7 @@ export default function AppointmentManager({ role }: { role: Role }) {
     const supabase = createClient();
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return;
-    let query = supabase.from("bookings").select("id, service, address, postcode, description, preferred_date, preferred_time, duration_minutes, estimated_total_pence, status, customer_id, professional_id, cancellation_reason, late_cancellation, reschedule_requested_date, reschedule_requested_time, reschedule_reason, reschedule_requested_by").order("preferred_date", { ascending: true });
+    let query = supabase.from("bookings").select("id, service, address, postcode, city, description, preferred_date, preferred_time, duration_minutes, estimated_total_pence, status, customer_id, professional_id, cancellation_reason, late_cancellation, reschedule_requested_date, reschedule_requested_time, reschedule_reason, reschedule_requested_by").order("preferred_date", { ascending: true });
     if (role === "customer") query = query.eq("customer_id", user.id);
     if (role === "professional") query = query.eq("professional_id", user.id);
     const { data, error: loadError } = await query;
@@ -122,7 +123,7 @@ export default function AppointmentManager({ role }: { role: Role }) {
                   <div>
                     <span className="appointment-service">{booking.service}</span>
                     <h3>{new Date(booking.preferred_date + "T00:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" })} · {booking.preferred_time?.slice(0,5) || "Time TBC"}</h3>
-                    <p>{booking.address ? booking.address + ", " : ""}{booking.postcode}</p>
+                    <p>{booking.address ? booking.address + ", " : ""}{booking.city ? booking.city + ", " : ""}{booking.postcode}</p>
                   </div>
                   <span className={"appointment-status status-" + booking.status}>{prettyStatus(booking.status)}</span>
                 </div>
