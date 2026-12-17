@@ -14,6 +14,7 @@ type Application = {
   experience: string;
   status: string;
   is_active?: boolean;
+  sms_notifications_opt_in?: boolean;
   full_name?: string;
   phone?: string;
 };
@@ -123,7 +124,7 @@ export default function AdminPage() {
       const { data: applicationData, error: applicationError } =
         await supabase
           .from("professional_applications")
-          .select("user_id, trade, postcode, experience, status");
+          .select("user_id, trade, postcode, experience, status, sms_notifications_opt_in");
 
       if (applicationError) {
         setError(applicationError.message);
@@ -314,6 +315,7 @@ export default function AdminPage() {
   ) {
     setError("");
     setUpdating(userId);
+    const previousApplication = applications.find((application) => application.user_id === userId);
 
     const supabase = createClient();
 
@@ -357,6 +359,24 @@ export default function AdminPage() {
       setProfessionals((current) =>
         current.filter((item) => item.id !== userId)
       );
+    }
+
+    if (status === "approved" && previousApplication?.status !== "approved") {
+      try {
+        const notificationResponse = await fetch("/api/notifications/professional-approved", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ userId }),
+        });
+        const notificationResult = await notificationResponse.json();
+        if (!notificationResponse.ok) {
+          setError("The application was approved, but the notification could not be sent: " + (notificationResult.error || "Please check the notification settings."));
+        } else if (previousApplication?.sms_notifications_opt_in && !notificationResult.smsSent) {
+          setError("The application was approved and the email was sent, but the SMS was not sent. " + (notificationResult.smsSkippedReason || "Check Twilio settings."));
+        }
+      } catch {
+        setError("The application was approved, but Havenly could not contact the notification service. Please check the notification settings.");
+      }
     }
 
     setUpdating("");
