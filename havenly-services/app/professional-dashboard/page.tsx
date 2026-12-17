@@ -26,7 +26,8 @@ type Application = {
   availability: Record<string, { start: string; end: string }> | null;
   hourly_rates: Record<string, number> | null;
   admin_rate_overrides: Record<string, number> | null;
-  postcode: string | null;\n  city?: string | null;
+  postcode: string | null;
+  city?: string | null;
   experience: string | null;
   status: string | null;
 };
