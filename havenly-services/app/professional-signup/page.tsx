@@ -83,6 +83,7 @@ export default function ProfessionalSignupPage() {
         data: {
           full_name: fullName,
           phone,
+          sms_notifications_opt_in: smsOptIn,
           city,
           address: address.trim(),
           country_code: "IN",
