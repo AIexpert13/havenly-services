@@ -12,6 +12,7 @@ type Application = {
   trade: string;
   postcode: string;
   city?: string | null;
+  address?: string | null;
   experience: string;
   status: string;
   full_name?: string;
@@ -92,7 +93,7 @@ export default function AdminPage() {
       const { data: applicationData, error: applicationError } =
         await supabase
           .from("professional_applications")
-          .select("user_id, trade, postcode, city, experience, status");
+          .select("user_id, trade, postcode, city, address, experience, status");
 
       if (applicationError) {
         setError(applicationError.message);
@@ -639,7 +640,7 @@ export default function AdminPage() {
                 </div>
 
                 <div className="admin-application-details">
-                  <span>📍 {application.city || "City not set"} · {application.postcode}</span>
+                  <span>📍 {application.city || "City not set"} · {application.address ? `${application.address} · ` : ""}{application.postcode}</span>
                   <span>💼 {application.experience} experience</span>
                 </div>
 
