@@ -138,7 +138,7 @@ export default async function Home() {
               Join as a professional
             </Link>
           </div>
-          <div className="home-location"><span>✦</span> Starting in Karnataka, India</div>
+          <div className="home-location"><span>✦</span> Serving 10 Karnataka cities: Bengaluru, Mysuru, Mangaluru and more</div>
         </div>
         <div className="home-hero-art" aria-label="Illustration of a welcoming home interior">
           <div className="home-art-photo">
