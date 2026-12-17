@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "../../lib/supabase/client";
 
 export default function SignupPage() {
+  const router = useRouter();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -29,7 +31,7 @@ export default function SignupPage() {
       });
 
       if (error) throw error;
-      setMessage("Your registration is submitted. Please check your email and confirm your address. You will then be able to sign in on Havenly.");
+      router.replace("/login?registered=customer");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Registration failed.");
     } finally {
