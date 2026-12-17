@@ -39,12 +39,19 @@ export default function LoginPage() {
 
       const { data: profile, error: profileError } = await supabase
         .from("profiles")
-        .select("role")
+        .select("role, is_active")
         .eq("id", data.user.id)
         .maybeSingle();
 
       if (profileError) {
         setError("You're signed in, but we couldn't load your account. Please try again.");
+        setLoading(false);
+        return;
+      }
+
+      if (profile?.is_active === false) {
+        await supabase.auth.signOut();
+        setError("This Havenly account has been deactivated. Please contact Havenly support if you believe this is a mistake.");
         setLoading(false);
         return;
       }
