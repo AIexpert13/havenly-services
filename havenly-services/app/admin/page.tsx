@@ -260,6 +260,18 @@ export default function AdminPage() {
     }
 
     loadDashboard();
+
+    // Keep the admin view current when registrations are made in another session.
+    const refreshTimer = window.setInterval(() => {
+      if (document.visibilityState === "visible") loadDashboard();
+    }, 30000);
+    const refreshOnFocus = () => loadDashboard();
+    window.addEventListener("focus", refreshOnFocus);
+
+    return () => {
+      window.clearInterval(refreshTimer);
+      window.removeEventListener("focus", refreshOnFocus);
+    };
   }, [router]);
 
   async function updateStatus(
@@ -437,18 +449,18 @@ export default function AdminPage() {
 
       <section className="admin-stats">
         <div className="admin-stat-card">
-          <span>Total applications</span>
+          <span>Professional applications</span>
           <strong>{applications.length}</strong>
         </div>
 
         <div className="admin-stat-card">
-          <span>Awaiting review</span>
+          <span>Awaiting approval</span>
           <strong>{pending}</strong>
         </div>
 
         <div className="admin-stat-card">
-          <span>Approved professionals</span>
-          <strong>{approved}</strong>
+          <span>Customer accounts</span>
+          <strong>{customers.length}</strong>
         </div>
 
         <div className="admin-stat-card">
@@ -635,8 +647,7 @@ export default function AdminPage() {
           <h2>Professional applications</h2>
 
           <p>
-            Review each applicant before granting access to
-            the Havenly professional network.
+            {applications.length} professional applications recorded, including {pending} awaiting approval, {approved} approved and {rejected} rejected.
           </p>
 
           <p>
