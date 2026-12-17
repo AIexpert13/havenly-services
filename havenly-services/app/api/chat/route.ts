@@ -23,7 +23,7 @@ const FAQS: Array<{ keywords: string[]; answer: string }> = [
   },
   {
     keywords: ["price", "pricing", "cost", "fee", "charge", "commission", "subscription"],
-    answer: "Customers can use Havenly for free. You agree the service price directly with the professional. Professional membership currently includes one month free, then a £24.99 one-off setup fee and £9.99 per month, plus a 7.99% commission on completed bookings. Please check the registration page for the latest terms."
+    answer: "Customers can use Havenly for free. You agree the service price directly with the professional. In Karnataka, professional membership currently includes one month free, then a ₹4,999 one-off setup fee and ₹999 per month, plus a 7.9% commission on completed bookings. Please check the registration page for the latest terms."
   },
   {
     keywords: ["pay", "payment", "card", "stripe", "online payment", "refund"],
