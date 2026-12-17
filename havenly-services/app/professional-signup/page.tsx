@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/client";
 
 
 export default function ProfessionalSignupPage() {
-  const [pricing, setPricing] = useState({ setup_fee_pence: 2499, monthly_subscription_pence: 999, commission_rate_bps: 799, subscription_free_months: 1 });
+  const [pricing, setPricing] = useState({ setup_fee_pence: 499900, monthly_subscription_pence: 99900, commission_rate_bps: 790, subscription_free_months: 1 });
   useEffect(() => {
     async function loadPricing() {
       const supabase = createClient();
@@ -21,6 +21,7 @@ export default function ProfessionalSignupPage() {
 
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
+  const [city, setCity] = useState("Bengaluru");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [trade, setTrade] = useState("Cleaning");
@@ -80,6 +81,9 @@ export default function ProfessionalSignupPage() {
         data: {
           full_name: fullName,
           phone,
+          city,
+          country_code: "IN",
+          currency_code: "INR",
           role: "professional",
           trade,
           postcode,
@@ -118,7 +122,7 @@ export default function ProfessionalSignupPage() {
       <section className="professional-offer-banner" aria-label="Professional introductory offer">
         <span className="professional-offer-tag">INTRODUCTORY OFFER</span>
         <strong>{pricing.subscription_free_months} {pricing.subscription_free_months === 1 ? "month" : "months"} free. Cancel anytime.</strong>
-        <p>£{(pricing.setup_fee_pence / 100).toFixed(2)} one-off setup, then £{(pricing.monthly_subscription_pence / 100).toFixed(2)} per month after your free period.</p>
+        <p>₹{(pricing.setup_fee_pence / 100).toFixed(2)} one-off setup, then ₹{(pricing.monthly_subscription_pence / 100).toFixed(2)} per month after your free period.</p>
       </section>
 
       <section className="professional-layout">
@@ -178,8 +182,8 @@ export default function ProfessionalSignupPage() {
             <div className="professional-pricing-notice">
               <strong>Your Havenly professional fees</strong>
               <p>First {pricing.subscription_free_months} {pricing.subscription_free_months === 1 ? "month" : "months"} of membership: free</p>
-              <p>One-time setup fee: £{(pricing.setup_fee_pence / 100).toFixed(2)}</p>
-              <p>Monthly subscription after the free period: £{(pricing.monthly_subscription_pence / 100).toFixed(2)}</p>
+              <p>One-time setup fee: ₹{(pricing.setup_fee_pence / 100).toFixed(2)}</p>
+              <p>Monthly subscription after the free period: ₹{(pricing.monthly_subscription_pence / 100).toFixed(2)}</p>
               <p>Service commission: {(pricing.commission_rate_bps / 100).toFixed(2)}% of the agreed service value</p>
               <small>Customers pay you directly when you provide the service. Havenly does not collect or hold the customer's service payment. You pay Havenly only the agreed commission on the service value, plus the setup fee and monthly subscription shown above. The commission is not an extra charge to the customer. The commission settlement method and timing will be confirmed before you take bookings.</small>
             </div>
@@ -289,10 +293,14 @@ export default function ProfessionalSignupPage() {
                 </div>
 
                 <div className="professional-field">
-                  <label>Working postcode</label>
+                  <label>City (Karnataka)</label>
+                  <select value={city} onChange={(e) => setCity(e.target.value)} required><option value="Bengaluru">Bengaluru</option><option value="Mysuru">Mysuru</option><option value="Mangaluru">Mangaluru</option><option value="Hubballi-Dharwad">Hubballi-Dharwad</option><option value="Belagavi">Belagavi</option><option value="Kalaburagi">Kalaburagi</option><option value="Davangere">Davangere</option><option value="Ballari">Ballari</option><option value="Shivamogga">Shivamogga</option><option value="Tumakuru">Tumakuru</option></select>
+                </div>
+                <div className="professional-field">
+                  <label>Working PIN code</label>
                   <input
                     type="text"
-                    placeholder="e.g. MK40 1AA"
+                    placeholder="e.g. 560001"
                     value={postcode}
                     onChange={(e) => setPostcode(e.target.value)}
                     required
