@@ -22,6 +22,7 @@ export default function ProfessionalSignupPage() {
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [city, setCity] = useState("Bengaluru");
+  const [address, setAddress] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [trade, setTrade] = useState("Cleaning");
@@ -82,6 +83,7 @@ export default function ProfessionalSignupPage() {
           full_name: fullName,
           phone,
           city,
+          address: address.trim(),
           country_code: "IN",
           currency_code: "INR",
           role: "professional",
@@ -296,6 +298,11 @@ export default function ProfessionalSignupPage() {
                   <label>City (Karnataka)</label>
                   <select value={city} onChange={(e) => setCity(e.target.value)} required><option value="Bengaluru">Bengaluru</option><option value="Mysuru">Mysuru</option><option value="Mangaluru">Mangaluru</option><option value="Hubballi-Dharwad">Hubballi-Dharwad</option><option value="Belagavi">Belagavi</option><option value="Kalaburagi">Kalaburagi</option><option value="Davangere">Davangere</option><option value="Ballari">Ballari</option><option value="Shivamogga">Shivamogga</option><option value="Tumakuru">Tumakuru</option></select>
                 </div>
+                <div className="professional-field professional-field-full">
+                  <label>Business / working address</label>
+                  <input type="text" autoComplete="street-address" placeholder="Shop / house number, street, locality" value={address} onChange={(e) => setAddress(e.target.value)} required />
+                </div>
+
                 <div className="professional-field">
                   <label>Working PIN code</label>
                   <input
