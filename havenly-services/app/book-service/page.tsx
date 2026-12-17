@@ -92,7 +92,7 @@ export default function BookServicePage() {
       const supabase = createClient();
       const { data, error: searchError } = await supabase.rpc(
         "find_available_professionals",
-        { p_service: service, p_date: preferredDate, p_time: preferredTime, p_duration_minutes: Math.round(Number(durationHours) * 60) }
+        { p_service: service, p_date: preferredDate, p_time: preferredTime, p_duration_minutes: Math.round(Number(durationHours) * 60), p_city: city }
       );
 
       if (!active) return;
@@ -107,7 +107,7 @@ export default function BookServicePage() {
 
     findProfessionals();
     return () => { active = false; };
-  }, [service, preferredDate, preferredTime, durationHours]);
+  }, [service, preferredDate, preferredTime, durationHours, city]);
 
   async function handleBooking(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
