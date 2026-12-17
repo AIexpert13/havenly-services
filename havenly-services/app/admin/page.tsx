@@ -13,6 +13,7 @@ type Application = {
   postcode: string;
   experience: string;
   status: string;
+  is_active?: boolean;
   full_name?: string;
   phone?: string;
 };
@@ -27,6 +28,7 @@ type Customer = {
   id: string;
   full_name: string;
   phone: string;
+  is_active: boolean;
 };
 
 type Booking = {
@@ -60,6 +62,7 @@ export default function AdminPage() {
   const [error, setError] = useState("");
   const [updating, setUpdating] = useState("");
   const [assigning, setAssigning] = useState("");
+  const [accountUpdating, setAccountUpdating] = useState("");
   const [pricing, setPricing] = useState({ setup_fee_pence: 2499, monthly_subscription_pence: 999, commission_rate_bps: 799, subscription_free_months: 1 });
   const [pricingMessage, setPricingMessage] = useState("");
   const [savingPricing, setSavingPricing] = useState(false);
@@ -102,7 +105,7 @@ export default function AdminPage() {
 
       const { data: customerData, error: customerError } = await supabase
         .from("profiles")
-        .select("id, full_name, phone")
+        .select("id, full_name, phone, is_active")
         .eq("role", "customer")
         .order("full_name", { ascending: true });
 
@@ -113,6 +116,7 @@ export default function AdminPage() {
           id: item.id,
           full_name: item.full_name || "Name not provided",
           phone: item.phone || "Not provided",
+          is_active: item.is_active !== false,
         })));
       }
 
@@ -132,14 +136,14 @@ export default function AdminPage() {
 
       let profileMap = new Map<
         string,
-        { full_name: string; phone: string }
+        { full_name: string; phone: string; is_active: boolean }
       >();
 
       if (userIds.length > 0) {
         const { data: profiles, error: profilesError } =
           await supabase
             .from("profiles")
-            .select("id, full_name, phone")
+            .select("id, full_name, phone, is_active")
             .in("id", userIds);
 
         if (profilesError) {
@@ -154,6 +158,7 @@ export default function AdminPage() {
             {
               full_name: profile.full_name || "Not provided",
               phone: profile.phone || "Not provided",
+              is_active: profile.is_active !== false,
             },
           ])
         );
@@ -165,6 +170,7 @@ export default function AdminPage() {
           applicant?.full_name || "Not provided";
         application.phone =
           applicant?.phone || "Not provided";
+        application.is_active = applicant?.is_active !== false;
       });
 
       setApplications(applicationList);
@@ -356,6 +362,22 @@ export default function AdminPage() {
     setUpdating("");
   }
 
+  async function toggleAccountActive(userId: string, currentlyActive: boolean, accountName: string) {
+    const reason = currentlyActive ? window.prompt("Why are you deactivating " + accountName + "? (Optional)", "") : "";
+    if (currentlyActive && reason === null) return;
+    if (!window.confirm(currentlyActive ? "Deactivate " + accountName + "? They will be unable to use Havenly, but their booking history will remain." : "Reactivate " + accountName + "? They will be able to use Havenly again.")) return;
+    setAccountUpdating(userId); setError("");
+    const supabase = createClient();
+    const { error: statusError } = await supabase.rpc("admin_set_account_active", { p_user_id: userId, p_is_active: !currentlyActive, p_reason: reason || null });
+    if (statusError) setError("Could not update account status: " + statusError.message);
+    else {
+      setCustomers(items => items.map(item => item.id === userId ? { ...item, is_active: !currentlyActive } : item));
+      setApplications(items => items.map(item => item.user_id === userId ? { ...item, is_active: !currentlyActive } : item));
+      setProfessionals(items => currentlyActive ? items.filter(item => item.id !== userId) : items);
+      if (!currentlyActive) { const application = applications.find(item => item.user_id === userId); if (application?.status === "approved") setProfessionals(items => [...items.filter(item => item.id !== userId), { id: userId, full_name: application.full_name || "Professional", trade: application.trade || "General services" }]); }
+    }
+    setAccountUpdating("");
+  }
   async function assignProfessional(
     bookingId: string,
     professionalId: string
@@ -660,7 +682,8 @@ export default function AdminPage() {
               <article className="admin-application-card" key={customer.id}>
                 <div className="admin-application-top">
                   <div><span className="dashboard-eyebrow">CUSTOMER</span><h3>{customer.full_name}</h3><p>Phone: {customer.phone}</p></div>
-                  <span className="admin-application-status approved">Registered</span>
+                  <span className={`admin-application-status ${customer.is_active ? "approved" : "rejected"}`}>{customer.is_active ? "Active" : "Deactivated"}</span>
+                <div className="admin-actions"><button className={customer.is_active ? "admin-reject" : "admin-approve"} disabled={accountUpdating === customer.id} onClick={() => toggleAccountActive(customer.id, customer.is_active, customer.full_name)}>{accountUpdating === customer.id ? "Updating..." : customer.is_active ? "Deactivate account" : "Reactivate account"}</button></div>
                 </div>
               </article>
             ))}
@@ -724,10 +747,12 @@ export default function AdminPage() {
                 </div>
 
                 <div className="admin-application-details">
+                  <span>Account: {application.is_active === false ? "Deactivated" : "Active"}</span>
                   <span>📍 {application.postcode}</span>
                   <span>💼 {application.experience} experience</span>
                 </div>
 
+                <div className="admin-actions"><button className={application.is_active === false ? "admin-approve" : "admin-reject"} disabled={accountUpdating === application.user_id} onClick={() => toggleAccountActive(application.user_id, application.is_active !== false, application.full_name || "this professional")}>{accountUpdating === application.user_id ? "Updating..." : application.is_active === false ? "Reactivate account" : "Deactivate account"}</button></div>
                 {application.status === "pending" && (
                   <div className="admin-actions">
                     <button
