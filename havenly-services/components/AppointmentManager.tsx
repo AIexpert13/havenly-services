@@ -17,6 +17,8 @@ type Booking = {
   estimated_total_pence: number | null;
   status: string;
   customer_id: string;
+  customer_name?: string;
+  customer_phone?: string;
   professional_id: string | null;
   cancellation_reason: string | null;
   late_cancellation: boolean;
@@ -57,6 +59,25 @@ export default function AppointmentManager({ role }: { role: Role }) {
       return;
     }
     const rows = (data || []) as Booking[];
+    if (role === "admin" && rows.length) {
+      const customerIds = [...new Set(rows.map((booking) => booking.customer_id))];
+      const { data: customerProfiles, error: customerProfilesError } = await supabase
+        .from("profiles")
+        .select("id, full_name, phone")
+        .in("id", customerIds);
+      if (customerProfilesError) {
+        setError("Bookings loaded, but customer details could not be loaded: " + customerProfilesError.message);
+      }
+      const customerMap = new Map((customerProfiles || []).map((profile) => [
+        profile.id,
+        { name: profile.full_name || "Name not provided", phone: profile.phone || "Not provided" },
+      ]));
+      rows.forEach((booking) => {
+        const customer = customerMap.get(booking.customer_id);
+        booking.customer_name = customer?.name || "Customer details unavailable";
+        booking.customer_phone = customer?.phone || "Not provided";
+      });
+    }
     setBookings(rows);
     if (rows.length) {
       const { data: history } = await supabase.from("booking_events").select("booking_id,event_type,created_at,details").in("booking_id", rows.map((item) => item.id)).order("created_at", { ascending: false }).limit(80);
@@ -130,7 +151,7 @@ export default function AppointmentManager({ role }: { role: Role }) {
                 <div className="appointment-meta">
                   {booking.duration_minutes ? <span>{booking.duration_minutes / 60} hour(s)</span> : null}
                   {booking.estimated_total_pence != null ? <span>Estimated ₹{(booking.estimated_total_pence / 100).toFixed(2)}</span> : null}
-                  <span>{role === "admin" ? "Customer " + booking.customer_id.slice(0,8) : "Booking " + booking.id.slice(0,8)}</span>
+                  {role === "admin" ? <span>Customer: {booking.customer_name} · Phone: {booking.customer_phone}</span> : <span>Booking {booking.id.slice(0,8)}</span>}
                 </div>
                 {booking.description && <p className="appointment-description">{booking.description}</p>}
                 {booking.late_cancellation && <p className="appointment-warning">Late cancellation recorded. Please review the cancellation policy before any refund or fee decision.</p>}
