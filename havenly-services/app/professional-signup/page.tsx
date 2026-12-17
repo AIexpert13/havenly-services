@@ -2,11 +2,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 
 
 export default function ProfessionalSignupPage() {
+  const router = useRouter();
   const [pricing, setPricing] = useState({ setup_fee_pence: 2499, monthly_subscription_pence: 999, commission_rate_bps: 799, subscription_free_months: 1 });
   useEffect(() => {
     async function loadPricing() {
@@ -98,7 +100,7 @@ export default function ProfessionalSignupPage() {
       return;
     }
 
-    setSuccess(true);
+    router.replace("/login?registered=professional");
   }
 
   return (
