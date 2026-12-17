@@ -8,6 +8,7 @@ export default function SignupPage() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [city, setCity] = useState("Bengaluru");
+  const [address, setAddress] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
@@ -25,7 +26,7 @@ export default function SignupPage() {
         password,
         options: {
           emailRedirectTo: `${window.location.origin}/login`,
-          data: { full_name: name, phone, role: "customer", city, country_code: "IN", currency_code: "INR", legal_acceptance: { terms_version: "2026-12-16-v3", accepted_at: new Date().toISOString(), terms_url: "/legal#customer-terms", privacy_notice_version: "2026-12-16-v2" } },
+          data: { full_name: name, phone, role: "customer", city, address: address.trim(), country_code: "IN", currency_code: "INR", legal_acceptance: { terms_version: "2026-12-16-v3", accepted_at: new Date().toISOString(), terms_url: "/legal#customer-terms", privacy_notice_version: "2026-12-16-v2" } },
         },
       });
 
@@ -79,6 +80,10 @@ export default function SignupPage() {
             <div className="customer-signup-field">
               <label htmlFor="customer-city">City (Karnataka)</label>
               <select id="customer-city" value={city} onChange={(e) => setCity(e.target.value)} required><option value="Bengaluru">Bengaluru</option><option value="Mysuru">Mysuru</option><option value="Mangaluru">Mangaluru</option><option value="Hubballi-Dharwad">Hubballi-Dharwad</option><option value="Belagavi">Belagavi</option><option value="Kalaburagi">Kalaburagi</option><option value="Davangere">Davangere</option><option value="Ballari">Ballari</option><option value="Shivamogga">Shivamogga</option><option value="Tumakuru">Tumakuru</option></select>
+            </div>
+            <div className="customer-signup-field customer-signup-field-full">
+              <label htmlFor="customer-address">Full address</label>
+              <input id="customer-address" type="text" autoComplete="street-address" placeholder="House / flat number, street, locality" value={address} onChange={(e) => setAddress(e.target.value)} required />
             </div>
             <div className="customer-signup-field">
               <label htmlFor="customer-phone">Phone number</label>
