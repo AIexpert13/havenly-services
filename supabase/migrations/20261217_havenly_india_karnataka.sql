@@ -28,7 +28,8 @@ alter table public.bookings
   add column if not exists country_code text not null default 'IN';
 
 alter table public.havenly_pricing_settings
-  add column if not exists currency_code text not null default 'INR';
+  add column if not exists currency_code text not null default 'INR',
+  add column if not exists subscription_free_months integer not null default 1 check (subscription_free_months >= 0);
 
 -- India launch pricing: INR 4,999 setup, INR 999 monthly, 7.9% commission.
 -- Existing GBP values are not carried into this India-only database.
