@@ -37,7 +37,17 @@ export async function middleware(request: NextRequest) {
       }
     );
 
-    await supabase.auth.getClaims();
+    const { data: { user } } = await supabase.auth.getUser();
+    const protectedPath = ["/admin", "/dashboard", "/professional-dashboard", "/book-service"].some((path) => request.nextUrl.pathname === path || request.nextUrl.pathname.startsWith(path + "/"));
+    if (user && protectedPath) {
+      const { data: profile } = await supabase.from("profiles").select("is_active").eq("id", user.id).maybeSingle();
+      if (profile?.is_active === false) {
+        const loginUrl = request.nextUrl.clone();
+        loginUrl.pathname = "/login";
+        loginUrl.search = "?deactivated=1";
+        return NextResponse.redirect(loginUrl);
+      }
+    }
   } catch (error) {
     console.error("Havenly Supabase middleware error:", error);
   }
