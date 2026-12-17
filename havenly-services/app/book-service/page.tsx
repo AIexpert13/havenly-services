@@ -39,6 +39,7 @@ export default function BookServicePage() {
   const [error, setError] = useState("");
   const [service, setService] = useState("Cleaning");
   const [postcode, setPostcode] = useState("");
+  const [city, setCity] = useState("Bengaluru");
   const [address, setAddress] = useState("");
   const [description, setDescription] = useState("");
   const [preferredDate, setPreferredDate] = useState("");
@@ -49,7 +50,7 @@ export default function BookServicePage() {
   const [searchingProfessionals, setSearchingProfessionals] = useState(false);
   const [professionalSearchError, setProfessionalSearchError] = useState("");
   const [paymentMethod, setPaymentMethod] = useState("cash");
-  const [commissionRateBps, setCommissionRateBps] = useState(799);
+  const [commissionRateBps, setCommissionRateBps] = useState(790);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -134,6 +135,8 @@ export default function BookServicePage() {
         customer_id: userData.user.id,
         service,
         address: address.trim(),
+        city,
+        country_code: "IN",
         postcode: postcode.trim(),
         description: description.trim(),
         preferred_date: preferredDate,
@@ -208,6 +211,9 @@ export default function BookServicePage() {
             ))}
           </select>
 
+          <label>City (Karnataka)</label>
+          <select value={city} onChange={(e) => setCity(e.target.value)} required><option value="Bengaluru">Bengaluru</option><option value="Mysuru">Mysuru</option><option value="Mangaluru">Mangaluru</option><option value="Hubballi-Dharwad">Hubballi-Dharwad</option><option value="Belagavi">Belagavi</option><option value="Kalaburagi">Kalaburagi</option><option value="Davangere">Davangere</option><option value="Ballari">Ballari</option><option value="Shivamogga">Shivamogga</option><option value="Tumakuru">Tumakuru</option></select>
+
           <label>Full home address</label>
           <input
             type="text"
@@ -217,10 +223,10 @@ export default function BookServicePage() {
             required
           />
 
-          <label>Postcode</label>
+          <label>PIN code</label>
           <input
             type="text"
-            placeholder="e.g. MK40 1AA"
+            placeholder="e.g. 560001"
             value={postcode}
             onChange={(e) => setPostcode(e.target.value)}
             required
@@ -292,7 +298,7 @@ export default function BookServicePage() {
                       <strong>{professional.full_name}</strong>
                       <small>{professional.services?.length ? professional.services.join(" · ") : professional.trade}</small>
                       <small>{professional.postcode} · {professional.experience || "Experience not listed"}</small>
-                      <small>£{(professional.hourly_rate_pence! / 100).toFixed(2)} per hour</small>
+                      <small>₹{(professional.hourly_rate_pence! / 100).toFixed(2)} per hour</small>
                     </span>
                     <span className="booking-professional-choice">{selectedProfessionalId === professional.id ? "Selected ✓" : "Select"}</span>
                   </button>
@@ -308,8 +314,8 @@ export default function BookServicePage() {
             return (
               <section className="booking-professional-matches">
                 <h2>Estimated price</h2>
-                <p>{durationHours} hour(s) × £{(selected.hourly_rate_pence / 100).toFixed(2)} per hour</p>
-                <strong>Estimated customer total: £{(total / 100).toFixed(2)}</strong>
+                <p>{durationHours} hour(s) × ₹{(selected.hourly_rate_pence / 100).toFixed(2)} per hour</p>
+                <strong>Estimated customer total: ₹{(total / 100).toFixed(2)}</strong>
                 <p className="booking-match-hint">The professional's rate includes Havenly's platform commission. The {(commissionRateBps / 100).toFixed(2)}% commission is deducted from the professional's earnings, not added as a separate customer fee. Final cost may change if the agreed work takes longer or a quote is accepted.</p>
               </section>
             );
