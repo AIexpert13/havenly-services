@@ -26,7 +26,7 @@ type Application = {
   availability: Record<string, { start: string; end: string }> | null;
   hourly_rates: Record<string, number> | null;
   admin_rate_overrides: Record<string, number> | null;
-  postcode: string | null;
+  postcode: string | null;\n  city?: string | null;
   experience: string | null;
   status: string | null;
 };
@@ -78,7 +78,7 @@ export default function ProfessionalDashboard() {
 
       const { data: applicationData } = await supabase
         .from("professional_applications")
-        .select("trade, services, availability, hourly_rates, admin_rate_overrides, postcode, experience, status")
+        .select("trade, services, availability, hourly_rates, admin_rate_overrides, postcode, city, experience, status")
         .eq("user_id", user.id)
         .maybeSingle();
 
@@ -324,7 +324,7 @@ export default function ProfessionalDashboard() {
               <MapPin size={21} />
             </div>
             <span className="professional-card-label">SERVICE AREA</span>
-            <strong>{application?.postcode || "Not provided"}</strong>
+            <strong>{application?.city ? `${application.city} · ` : ""}{application?.postcode || "PIN not provided"}</strong>
           </div>
 
           <div className="professional-info-card">
