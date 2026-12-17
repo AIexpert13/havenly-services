@@ -49,6 +49,25 @@ export default function LoginPage() {
         return;
       }
 
+      if (profile?.role === "professional") {
+        const { data: application, error: applicationError } = await supabase
+          .from("professional_applications")
+          .select("status")
+          .eq("user_id", data.user.id)
+          .maybeSingle();
+
+        if (applicationError || application?.status !== "approved") {
+          await supabase.auth.signOut();
+          setError(applicationError
+            ? "We could not verify your application status. Please contact Havenly."
+            : application?.status === "rejected"
+              ? "Your professional application has not been approved. Please contact Havenly if you need more information."
+              : "Your professional application is awaiting admin approval. You can sign in once it has been approved.");
+          setLoading(false);
+          return;
+        }
+      }
+
       const roleDestination =
         profile?.role === "admin"
           ? "/admin"
@@ -104,6 +123,8 @@ export default function LoginPage() {
         <span className="professional-form-kicker">YOUR HAVENLY ACCOUNT</span>
         <h1>Welcome back</h1>
         <p>Sign in to manage your home services and bookings.</p>
+        {typeof window !== "undefined" && new URLSearchParams(window.location.search).get("confirmed") === "1" && <p className="customer-signup-success" role="status">Email confirmed. Please sign in to continue.</p>}
+        {typeof window !== "undefined" && new URLSearchParams(window.location.search).get("confirmationError") === "1" && <p className="havenly-auth-error" role="alert">We could not confirm your email. Please use the latest confirmation email or request another one.</p>}
 
         <form onSubmit={handleLogin}>
           <label htmlFor="email">Email address</label>
