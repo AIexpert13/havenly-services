@@ -415,6 +415,7 @@ export default function AdminPage() {
         </Link>
 
         <nav>
+          <Link href="#professional-applications">Review professional applications</Link>
           <Link href="#admin-appointments">Manage appointments</Link>
           <Link href="/">View website</Link>
           <button onClick={handleSignOut}>Sign out</button>
@@ -625,7 +626,7 @@ export default function AdminPage() {
         )}
       </section>
 
-      <section className="dashboard-section">
+      <section className="dashboard-section" id="professional-applications">
         <div className="admin-applications-heading">
           <span className="dashboard-eyebrow">
             PROFESSIONAL NETWORK
