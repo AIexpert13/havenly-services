@@ -130,6 +130,7 @@ export default function LoginPage() {
         <span className="professional-form-kicker">YOUR HAVENLY ACCOUNT</span>
         <h1>Welcome back</h1>
         <p>Sign in to manage your home services and bookings.</p>
+        {typeof window !== "undefined" && new URLSearchParams(window.location.search).get("deactivated") === "1" && <p className="havenly-auth-error" role="alert">This Havenly account has been deactivated. Please contact support if you believe this is a mistake.</p>}
         {typeof window !== "undefined" && new URLSearchParams(window.location.search).get("registered") === "customer" && <p className="customer-signup-success" role="status">Your customer registration has been received. Please check your email and confirm your address, then sign in here.</p>}
         {typeof window !== "undefined" && new URLSearchParams(window.location.search).get("registered") === "professional" && <p className="customer-signup-success" role="status">Your professional application has been received. Please confirm your email. Your account will be available to sign in once Havenly has approved your application.</p>}
         {typeof window !== "undefined" && new URLSearchParams(window.location.search).get("confirmed") === "1" && <p className="customer-signup-success" role="status">Email confirmed. Please sign in to continue.</p>}
