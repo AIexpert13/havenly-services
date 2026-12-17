@@ -42,7 +42,7 @@ export default function ProfessionalDashboard() {
   const [hourlyRates, setHourlyRates] = useState<Record<string, string>>({});
   const [savingRates, setSavingRates] = useState(false);
   const [ratesMessage, setRatesMessage] = useState("");
-  const [platformPricing, setPlatformPricing] = useState({ setup_fee_pence: 2499, monthly_subscription_pence: 999, commission_rate_bps: 799, subscription_free_months: 1 });
+  const [platformPricing, setPlatformPricing] = useState({ setup_fee_pence: 499900, monthly_subscription_pence: 99900, commission_rate_bps: 790, subscription_free_months: 1 });
   const [loading, setLoading] = useState(true);
   const [signingOut, setSigningOut] = useState(false);
 
@@ -236,7 +236,7 @@ export default function ProfessionalDashboard() {
         <section className="professional-offer-banner professional-dashboard-offer" aria-label="Professional membership offer">
           <span className="professional-offer-tag">HAVENLY MEMBERSHIP</span>
           <strong>{platformPricing.subscription_free_months} {platformPricing.subscription_free_months === 1 ? "month" : "months"} free. Cancel anytime.</strong>
-          <p>£{(platformPricing.setup_fee_pence / 100).toFixed(2)} one-off setup, then £{(platformPricing.monthly_subscription_pence / 100).toFixed(2)} per month. Service commission: {(platformPricing.commission_rate_bps / 100).toFixed(2)}%.</p>
+          <p>₹{(platformPricing.setup_fee_pence / 100).toFixed(2)} one-off setup, then ₹{(platformPricing.monthly_subscription_pence / 100).toFixed(2)} per month. Service commission: {(platformPricing.commission_rate_bps / 100).toFixed(2)}%.</p>
           {approved && <span className="professional-offer-button" aria-label="Membership offer details">Membership offer</span>}
         </section>
 
@@ -369,16 +369,16 @@ export default function ProfessionalDashboard() {
           <div>
             <span className="professional-card-label">YOUR SERVICE PRICING</span>
             <h2>Set your hourly rates</h2>
-            <p>Set the hourly price customers will see for each service. Havenly deducts its commission from your service earnings. Current platform charges: £{(platformPricing.setup_fee_pence / 100).toFixed(2)} one-off setup, {platformPricing.subscription_free_months} {platformPricing.subscription_free_months === 1 ? "month" : "months"} free, then £{(platformPricing.monthly_subscription_pence / 100).toFixed(2)} per month and {(platformPricing.commission_rate_bps / 100).toFixed(2)}% commission. You can manage your membership by contacting Havenly until online billing management is enabled.</p>
+            <p>Set the hourly price customers will see for each service. Havenly deducts its commission from your service earnings. Current platform charges: ₹{(platformPricing.setup_fee_pence / 100).toFixed(2)} one-off setup, {platformPricing.subscription_free_months} {platformPricing.subscription_free_months === 1 ? "month" : "months"} free, then ₹{(platformPricing.monthly_subscription_pence / 100).toFixed(2)} per month and {(platformPricing.commission_rate_bps / 100).toFixed(2)}% commission. You can manage your membership by contacting Havenly until online billing management is enabled.</p>
           </div>
           <div className="professional-fields-grid">
 <p className="professional-field-help">Your estimated earnings after Havenly commission, before any payment processing fees, are shown below for each rate.</p>
             {(application?.services || (application?.trade ? [application.trade] : [])).map((service) => (
               <label className="professional-field" key={service}>
-                {service} hourly rate (£)
+                {service} hourly rate (₹)
                 <input type="number" min="1" step="0.50" value={hourlyRates[service] || ""} onChange={(event) => setHourlyRates((current) => ({ ...current, [service]: event.target.value }))} placeholder="e.g. 30.00" />
-                {hourlyRates[service] && Number(hourlyRates[service]) > 0 && <small>Your rate after commission: £{(Number(hourlyRates[service]) * (1 - platformPricing.commission_rate_bps / 10000)).toFixed(2)} per hour</small>}
-                {application?.admin_rate_overrides?.[service] && <small>Admin override active. Customers are charged £{(application.admin_rate_overrides[service] / 100).toFixed(2)} per hour. Your estimated earnings after commission: £{((application.admin_rate_overrides[service] / 100) * (1 - platformPricing.commission_rate_bps / 10000)).toFixed(2)} per hour. Your saved rate remains below and will apply if the override is removed.</small>}
+                {hourlyRates[service] && Number(hourlyRates[service]) > 0 && <small>Your rate after commission: ₹{(Number(hourlyRates[service]) * (1 - platformPricing.commission_rate_bps / 10000)).toFixed(2)} per hour</small>}
+                {application?.admin_rate_overrides?.[service] && <small>Admin override active. Customers are charged ₹{(application.admin_rate_overrides[service] / 100).toFixed(2)} per hour. Your estimated earnings after commission: ₹{((application.admin_rate_overrides[service] / 100) * (1 - platformPricing.commission_rate_bps / 10000)).toFixed(2)} per hour. Your saved rate remains below and will apply if the override is removed.</small>}
               </label>
             ))}
           </div>
