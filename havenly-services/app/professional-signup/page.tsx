@@ -76,7 +76,7 @@ export default function ProfessionalSignupPage() {
       email,
       password,
       options: {
-        emailRedirectTo: `${window.location.origin}/login`,
+        emailRedirectTo: `${window.location.origin}/auth/callback?next=/login%3Fconfirmed%3D1`,
         data: {
           full_name: fullName,
           phone,
@@ -193,9 +193,7 @@ export default function ProfessionalSignupPage() {
               <h2>Application received.</h2>
 
               <p>
-                Thank you for applying to join Havenly.
-                Please check your email to confirm your account.
-                Our team will review your application.
+                Thank you for applying to join Havenly. Please confirm your email, then return to Havenly. Your application will remain pending until an administrator approves it. You can sign in once your application is approved.
               </p>
 
               <Link href="/login" className="professional-submit-button">
