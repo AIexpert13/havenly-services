@@ -11,6 +11,7 @@ type Application = {
   user_id: string;
   trade: string;
   postcode: string;
+  city?: string | null;
   experience: string;
   status: string;
   full_name?: string;
@@ -28,6 +29,7 @@ type Booking = {
   service: string;
   address: string | null;
   postcode: string;
+  city?: string | null;
   description: string | null;
   preferred_date: string;
   status: string;
