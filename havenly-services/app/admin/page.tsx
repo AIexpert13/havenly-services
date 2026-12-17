@@ -23,6 +23,12 @@ type Professional = {
   trade: string;
 };
 
+type Customer = {
+  id: string;
+  full_name: string;
+  phone: string;
+};
+
 type Booking = {
   id: string;
   service: string;
@@ -41,6 +47,7 @@ export default function AdminPage() {
 
   const [applications, setApplications] = useState<Application[]>([]);
   const [professionals, setProfessionals] = useState<Professional[]>([]);
+  const [customers, setCustomers] = useState<Customer[]>([]);
   const [bookings, setBookings] = useState<Booking[]>([]);
 
   const [loading, setLoading] = useState(true);
@@ -85,6 +92,22 @@ export default function AdminPage() {
         setError(pricingError.message);
       } else if (pricingData) {
         setPricing(pricingData);
+      }
+
+      const { data: customerData, error: customerError } = await supabase
+        .from("profiles")
+        .select("id, full_name, phone")
+        .eq("role", "customer")
+        .order("full_name", { ascending: true });
+
+      if (customerError) {
+        setError("Could not load customer registrations: " + customerError.message);
+      } else {
+        setCustomers((customerData || []).map((item) => ({
+          id: item.id,
+          full_name: item.full_name || "Name not provided",
+          phone: item.phone || "Not provided",
+        })));
       }
 
       const { data: applicationData, error: applicationError } =
@@ -573,6 +596,28 @@ export default function AdminPage() {
                   {assigning === booking.id && (
                     <span>Saving assignment...</span>
                   )}
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section className="dashboard-section">
+        <div className="admin-applications-heading">
+          <span className="dashboard-eyebrow">CUSTOMER ACCOUNTS</span>
+          <h2>Customer registrations</h2>
+          <p>{customers.length} customer accounts currently recorded in Havenly.</p>
+        </div>
+        {customers.length === 0 ? (
+          <div className="dashboard-empty"><h3>No customer accounts found.</h3><p>New customer accounts will appear here once their profiles are created.</p></div>
+        ) : (
+          <div className="admin-application-list">
+            {customers.map((customer) => (
+              <article className="admin-application-card" key={customer.id}>
+                <div className="admin-application-top">
+                  <div><span className="dashboard-eyebrow">CUSTOMER</span><h3>{customer.full_name}</h3><p>Phone: {customer.phone}</p></div>
+                  <span className="admin-application-status approved">Registered</span>
                 </div>
               </article>
             ))}
