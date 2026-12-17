@@ -128,7 +128,7 @@ export default function AppointmentManager({ role }: { role: Role }) {
                 </div>
                 <div className="appointment-meta">
                   {booking.duration_minutes ? <span>{booking.duration_minutes / 60} hour(s)</span> : null}
-                  {booking.estimated_total_pence != null ? <span>Estimated £{(booking.estimated_total_pence / 100).toFixed(2)}</span> : null}
+                  {booking.estimated_total_pence != null ? <span>Estimated ₹{(booking.estimated_total_pence / 100).toFixed(2)}</span> : null}
                   <span>{role === "admin" ? "Customer " + booking.customer_id.slice(0,8) : "Booking " + booking.id.slice(0,8)}</span>
                 </div>
                 {booking.description && <p className="appointment-description">{booking.description}</p>}
