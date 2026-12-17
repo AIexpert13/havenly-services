@@ -23,13 +23,13 @@ export default function SignupPage() {
         email,
         password,
         options: {
-          emailRedirectTo: `${window.location.origin}/login`,
+          emailRedirectTo: `${window.location.origin}/auth/callback?next=/login%3Fconfirmed%3D1`,
           data: { full_name: name, phone, role: "customer", legal_acceptance: { terms_version: "2026-12-16-v3", accepted_at: new Date().toISOString(), terms_url: "/legal#customer-terms", privacy_notice_version: "2026-12-16-v2" } },
         },
       });
 
       if (error) throw error;
-      setMessage("Registration successful! Please check your email to confirm your account.");
+      setMessage("Your registration is submitted. Please confirm your email, then return to Havenly and sign in.");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Registration failed.");
     } finally {
