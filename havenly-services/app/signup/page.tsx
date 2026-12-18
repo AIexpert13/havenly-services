@@ -21,16 +21,23 @@ export default function SignupPage() {
 
     try {
       const supabase = createClient();
-      const { error } = await supabase.auth.signUp({
+      const { data: signupData, error } = await supabase.auth.signUp({
         email,
         password,
         options: {
-          emailRedirectTo: "https://havenly-services.vercel.app/auth/callback?next=%2Flogin%3Fconfirmed%3D1",
+          emailRedirectTo: `${window.location.origin}/auth/callback?next=%2Flogin%3Fconfirmed%3D1`,
           data: { full_name: name, phone, role: "customer", legal_acceptance: { terms_version: "2026-12-16-v3", accepted_at: new Date().toISOString(), terms_url: "/legal#customer-terms", privacy_notice_version: "2026-12-16-v2" } },
         },
       });
 
-      if (error) throw error;
+      if (error) {
+        setMessage(error.message);
+        return;
+      }
+      if (signupData.user?.identities?.length === 0) {
+        setMessage("This email address is already registered. Please sign in instead, or use a different email address.");
+        return;
+      }
       router.replace("/login?registered=customer");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Registration failed.");
