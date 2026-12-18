@@ -301,10 +301,10 @@ export default function ProfessionalSignupPage() {
                 </div>
 
                 <div className="professional-field">
-                  <label>Working postcode</label>
+                  <label>UK postcode</label>
                   <input
                     type="text"
-                    placeholder="e.g. MK40 1AA"
+                    placeholder="Enter your UK postcode, e.g. MK40 1AA"
                     value={postcode}
                     onChange={(e) => setPostcode(e.target.value)}
                     required
