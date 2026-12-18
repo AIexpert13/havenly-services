@@ -14,7 +14,7 @@ export async function POST(request: Request) {
     if (!supabaseUrl || !serviceRoleKey || !resendKey || !fromEmail) return NextResponse.json({ error: "Admin email notification is not configured." }, { status: 503 });
     const admin = createClient(supabaseUrl, serviceRoleKey, { auth: { autoRefreshToken: false, persistSession: false } });
     const { data: authData, error: authError } = await admin.auth.admin.getUserById(userId);
-    const applicant = authData.user;
+    const applicant = authData?.user;
     if (authError || !applicant || applicant.user_metadata?.role !== "professional") return NextResponse.json({ error: "Professional registration could not be verified." }, { status: 404 });
     if (applicant.app_metadata?.havenly_admin_application_notice_sent === true) return NextResponse.json({ success: true, alreadyNotified: true });
     const results = await Promise.all([
