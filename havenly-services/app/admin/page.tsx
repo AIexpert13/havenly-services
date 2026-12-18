@@ -36,6 +36,7 @@ type Booking = {
   id: string;
   service: string;
   address: string | null;
+  city: string | null;
   postcode: string;
   description: string | null;
   preferred_date: string;
@@ -622,8 +623,8 @@ export default function AdminPage() {
                     <p>Customer phone: {booking.customer_phone || "Not provided"}</p>
                     {booking.duration_minutes ? <p>Duration: {booking.duration_minutes / 60} hour(s)</p> : null}
                     {booking.estimated_total_pence != null ? <p>Estimated total: £{(booking.estimated_total_pence / 100).toFixed(2)}</p> : null}
-                    <p>Address: {booking.address || "Not provided"}</p>
-                    <p>Postcode: {booking.postcode}</p>
+                    <p>Address: {[booking.address, booking.city].filter(Boolean).join(", ") || "Not provided"}</p>
+                    <p>Postcode: {booking.postcode || "Not provided"}</p>
                   </div>
 
                   <span className="admin-application-status">
