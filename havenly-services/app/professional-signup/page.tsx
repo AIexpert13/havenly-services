@@ -79,7 +79,7 @@ export default function ProfessionalSignupPage() {
       email,
       password,
       options: {
-        emailRedirectTo: "https://havenly-services.vercel.app/auth/callback?next=%2Flogin%3Fconfirmed%3D1",
+        emailRedirectTo: `${window.location.origin}/auth/callback?next=%2Flogin%3Fconfirmed%3D1`,
         data: {
           full_name: fullName,
           phone,
@@ -98,7 +98,13 @@ export default function ProfessionalSignupPage() {
     setLoading(false);
 
     if (signupError) {
-      setError(signupError.message);
+      const duplicate = /already registered|already exists|user already/i.test(signupError.message);
+      setError(duplicate ? "This email address is already registered. Please sign in instead, or use a different email address." : signupError.message);
+      return;
+    }
+
+    if (signupData.user?.identities?.length === 0) {
+      setError("This email address is already registered. Please sign in instead, or use a different email address.");
       return;
     }
 
