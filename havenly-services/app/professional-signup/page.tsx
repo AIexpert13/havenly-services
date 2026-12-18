@@ -307,7 +307,7 @@ export default function ProfessionalSignupPage() {
                 </div>
 
                 <div className="professional-field">
-                  <label>UK postcode</label>
+                  <label>Postcode</label>
                   <input
                     type="text"
                     placeholder="Enter your UK postcode, e.g. MK40 1AA"
