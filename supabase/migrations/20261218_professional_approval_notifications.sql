@@ -1,3 +1,8 @@
+-- India professional applications store the applicant's Karnataka city and address.
+alter table public.professional_applications
+  add column if not exists city text,
+  add column if not exists address text;
+
 -- Consent-controlled SMS for professional approval notifications.
 alter table public.professional_applications
   add column if not exists sms_notifications_opt_in boolean not null default false;
