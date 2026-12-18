@@ -2,11 +2,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 
 
 export default function ProfessionalSignupPage() {
+  const router = useRouter();
   const [pricing, setPricing] = useState({ setup_fee_pence: 499900, monthly_subscription_pence: 99900, commission_rate_bps: 790, subscription_free_months: 1 });
   useEffect(() => {
     async function loadPricing() {
@@ -75,7 +77,7 @@ export default function ProfessionalSignupPage() {
         ? `${experience} | Window cleaning profile: ${windowTypes.join(", ")}; access: ${windowAccess}; equipment: ${windowEquipment}; public liability insurance: ${windowInsurance}.`
         : experience;
 
-    const { error: signupError } = await supabase.auth.signUp({
+    const { data: signupData, error: signupError } = await supabase.auth.signUp({
       email,
       password,
       options: {
@@ -106,7 +108,17 @@ export default function ProfessionalSignupPage() {
       return;
     }
 
-    setSuccess(true);
+    if (signupData.user?.id) {
+      try {
+        const notificationResponse = await fetch("/api/notifications/professional-application-submitted", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ userId: signupData.user.id }),
+        });
+        if (!notificationResponse.ok) console.error("Havenly admin notification failed:", await notificationResponse.text());
+      } catch (notificationError) { console.error("Havenly admin notification request failed:", notificationError); }
+    }
+    router.replace("/login?registered=professional");
   }
 
   return (
