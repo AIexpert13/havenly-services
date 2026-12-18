@@ -58,6 +58,7 @@ export default function AdminPage() {
   const [applications, setApplications] = useState<Application[]>([]);
   const [professionals, setProfessionals] = useState<Professional[]>([]);
   const [customers, setCustomers] = useState<Customer[]>([]);
+  const [userEmails, setUserEmails] = useState<Record<string, string>>({});
   const [bookings, setBookings] = useState<Booking[]>([]);
 
   const [loading, setLoading] = useState(true);
@@ -92,6 +93,15 @@ export default function AdminPage() {
       if (profileError || profile?.role !== "admin") {
         router.replace("/dashboard");
         return;
+      }
+
+      const emailResponse = await fetch("/api/admin/user-emails", { cache: "no-store" });
+      if (emailResponse.ok) {
+        const emailResult = await emailResponse.json();
+        setUserEmails(emailResult.emails || {});
+      } else {
+        const emailResult = await emailResponse.json().catch(() => ({}));
+        setError("Could not load registered email addresses: " + (emailResult.error || "Please check the admin configuration."));
       }
 
       const { data: pricingData, error: pricingError } = await supabase
@@ -702,7 +712,7 @@ export default function AdminPage() {
             {customers.map((customer) => (
               <article className="admin-application-card" key={customer.id}>
                 <div className="admin-application-top">
-                  <div><span className="dashboard-eyebrow">CUSTOMER</span><h3>{customer.full_name}</h3><p>Phone: {customer.phone}</p></div>
+                  <div><span className="dashboard-eyebrow">CUSTOMER</span><h3>{customer.full_name}</h3><p>Email: {userEmails[customer.id] || "Not available"}</p><p>Phone: {customer.phone}</p></div>
                   <span className={`admin-application-status ${customer.is_active ? "approved" : "rejected"}`}>{customer.is_active ? "Active" : "Deactivated"}</span>
                 <div className="admin-actions"><button className={customer.is_active ? "admin-reject" : "admin-approve"} disabled={accountUpdating === customer.id} onClick={() => toggleAccountActive(customer.id, customer.is_active, customer.full_name)}>{accountUpdating === customer.id ? "Updating..." : customer.is_active ? "Deactivate account" : "Reactivate account"}</button></div>
                 </div>
@@ -757,6 +767,7 @@ export default function AdminPage() {
                     <h3>{application.full_name}</h3>
 
                     <p>{application.trade}</p>
+                    <p>Email: {userEmails[application.user_id] || "Not available"}</p>
                     <p>Phone: {application.phone}</p>
                   </div>
 
