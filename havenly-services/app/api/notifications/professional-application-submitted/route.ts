@@ -14,11 +14,11 @@ export async function POST(request: Request) {
     if (!supabaseUrl || !serviceRoleKey || !resendKey || !fromEmail) return NextResponse.json({ error: "Admin email notification is not configured." }, { status: 503 });
     const admin = createClient(supabaseUrl, serviceRoleKey, { auth: { autoRefreshToken: false, persistSession: false } });
     const { data: authData, error: authError } = await admin.auth.admin.getUserById(userId);
-    const applicant = authData.user;
+    const applicant = authData?.user;
     if (authError || !applicant || applicant.user_metadata?.role !== "professional") return NextResponse.json({ error: "Professional registration could not be verified." }, { status: 404 });
     if (applicant.app_metadata?.havenly_admin_application_notice_sent === true) return NextResponse.json({ success: true, alreadyNotified: true });
     const results = await Promise.all([
-      admin.from("professional_applications").select("trade, postcode, status").eq("user_id", userId).maybeSingle(),
+      admin.from("professional_applications").select("trade, postcode, city, address, status").eq("user_id", userId).maybeSingle(),
       admin.from("profiles").select("full_name, phone").eq("id", userId).maybeSingle(),
       admin.from("profiles").select("id").eq("role", "admin")
     ]);
@@ -37,14 +37,14 @@ export async function POST(request: Request) {
     const email = escapeHtml(applicant.email || "Not provided");
     const phone = escapeHtml(applicantProfile?.phone || applicant.user_metadata?.phone || "Not provided");
     const trade = escapeHtml(application.trade || "Not specified");
-    const postcode = escapeHtml(application.postcode || "Not specified");
+    const postcode = escapeHtml([application.address, application.city, application.postcode].filter(Boolean).join(", ") || "Not specified");
     const dashboardUrl = new URL("/admin", request.url).toString();
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: "Bearer " + resendKey, "Content-Type": "application/json" },
       body: JSON.stringify({
         from: fromEmail, to: uniqueRecipients, subject: "New Havenly professional application awaiting approval",
-        html: "<div style=\"font-family:Arial,sans-serif;max-width:600px;margin:auto;color:#25302b;line-height:1.6\"><h2>New professional application</h2><p>A new professional has registered and is awaiting your review.</p><p><strong>Name:</strong> " + name + "<br><strong>Email:</strong> " + email + "<br><strong>Phone:</strong> " + phone + "<br><strong>Service:</strong> " + trade + "<br><strong>Location:</strong> " + postcode + "</p><p><a href=\"" + dashboardUrl + "\" style=\"background:#244b3d;color:#fff;padding:12px 20px;text-decoration:none;border-radius:6px\">Review application in Havenly Admin</a></p><p>The Havenly Team</p></div>"
+        html: "<div style=\"font-family:Arial,sans-serif;max-width:600px;margin:auto;color:#25302b;line-height:1.6\"><h2>New professional application</h2><p>A new professional has registered and is awaiting your review.</p><p><strong>Name:</strong> " + name + "<br><strong>Email:</strong> " + email + "<br><strong>Phone:</strong> " + phone + "<br><strong>Service:</strong> " + trade + "<br><strong>Address / city / PIN:</strong> " + postcode + "</p><p><a href=\"" + dashboardUrl + "\" style=\"background:#244b3d;color:#fff;padding:12px 20px;text-decoration:none;border-radius:6px\">Review application in Havenly Admin</a></p><p>The Havenly Team</p></div>"
       })
     });
     if (!response.ok) { console.error("Havenly admin email failed:", await response.text()); return NextResponse.json({ error: "Resend could not send the admin notification." }, { status: 502 }); }
