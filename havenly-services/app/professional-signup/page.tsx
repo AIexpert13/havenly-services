@@ -108,6 +108,11 @@ export default function ProfessionalSignupPage() {
       return;
     }
 
+    if (signupData.user?.identities?.length === 0) {
+      setError("This email address is already registered. Please sign in instead, or use a different email address.");
+      return;
+    }
+
     if (signupData.user?.id) {
       try {
         const notificationResponse = await fetch("/api/notifications/professional-application-submitted", {
