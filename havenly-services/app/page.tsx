@@ -25,6 +25,7 @@ const services = [
   { icon: "06", title: "Gardening", description: "Make more of your outdoor space." },
   { icon: "07", title: "Dog Walking", description: "Reliable, caring walks for your four-legged companions." },
   { icon: "08", title: "Window Cleaning", description: "Streak-free windows that brighten your home." },
+  { icon: "09", title: "Cat & Dog Sitting", description: "Thoughtful care for your pets while you are away." },
 ];
 
 const accessLinks = [
