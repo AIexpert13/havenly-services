@@ -3664,3 +3664,399 @@ body{margin:0}
 .havenly-chat-form button:disabled { opacity: .45; cursor: not-allowed; }
 .havenly-chat-disclaimer { margin: 0; padding: 0 12px 11px; background: #fff; color: #89939A; font-size: 10px; text-align: center; }
 @media (max-width: 600px) { .havenly-chat { right: 14px; bottom: 14px; } .havenly-chat-panel { bottom: 66px; height: min(560px, calc(100vh - 95px)); } .havenly-chat-launcher { min-height: 52px; } }
+
+
+/* =========================================
+   ADMIN DASHBOARD REFINEMENT
+   Scoped to the admin area only
+========================================= */
+.admin-dashboard {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 76px);
+  color: #17334C;
+}
+
+.admin-dashboard .dashboard-header {
+  min-height: 76px;
+  gap: 24px;
+  border-bottom-color: #E5E0D6;
+}
+
+.admin-dashboard .dashboard-header nav {
+  gap: clamp(12px, 2vw, 26px);
+  flex-wrap: wrap;
+}
+
+.admin-dashboard .dashboard-header nav a {
+  font-size: 13px;
+  color: #526575;
+  transition: color .18s ease;
+}
+
+.admin-dashboard .dashboard-header nav a:hover {
+  color: #B99A5B;
+}
+
+.admin-dashboard .dashboard-header nav button {
+  padding: 10px 17px;
+  border-color: #D9DDE0;
+  background: #FFFFFF;
+  border-radius: 8px;
+  transition: background .18s ease, border-color .18s ease;
+}
+
+.admin-dashboard .dashboard-header nav button:hover {
+  background: #F1EEE7;
+  border-color: #B99A5B;
+}
+
+.admin-dashboard .admin-brand-label {
+  margin-left: 5px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  background: #F0E9DA;
+  color: #80683D;
+  font: 700 9px Arial, sans-serif;
+  letter-spacing: 1.4px;
+}
+
+.admin-dashboard-hero {
+  margin: 30px 0 26px;
+  padding: clamp(30px, 5vw, 58px);
+  border-radius: 16px;
+  background: linear-gradient(118deg, #102638 0%, #17334C 65%, #25465F 100%);
+  box-shadow: 0 14px 35px rgba(16, 38, 56, .10);
+}
+
+.admin-dashboard-hero h1 {
+  max-width: 760px;
+  font-size: clamp(30px, 4vw, 46px);
+  letter-spacing: -.7px;
+  line-height: 1.12;
+}
+
+.admin-dashboard-hero p {
+  max-width: 650px;
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+.admin-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 0 34px;
+}
+
+.admin-stat-card {
+  min-width: 0;
+  padding: 22px 23px;
+  border: 1px solid #E8E2D7;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(16, 38, 56, .035);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.admin-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px rgba(16, 38, 56, .07);
+}
+
+.admin-stat-card span {
+  min-height: 34px;
+  font-size: 12px;
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+.admin-stat-card strong {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 34px;
+  letter-spacing: -1px;
+}
+
+.admin-dashboard .dashboard-section {
+  padding: 30px 0;
+  border-top: 1px solid #E7E1D6;
+}
+
+.admin-dashboard .admin-applications-heading {
+  margin: 5px 0 22px;
+}
+
+.admin-dashboard .admin-applications-heading h2 {
+  margin: 0 0 9px;
+  font-size: clamp(24px, 2.5vw, 29px);
+  letter-spacing: -.25px;
+}
+
+.admin-dashboard .admin-applications-heading p {
+  max-width: 800px;
+  color: #697783;
+  line-height: 1.65;
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+.admin-application-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.admin-application-card {
+  min-width: 0;
+  margin: 0;
+  padding: 22px;
+  border: 1px solid #E7E2D9;
+  border-radius: 12px;
+  box-shadow: 0 3px 14px rgba(16, 38, 56, .035);
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.admin-application-card:hover {
+  border-color: #D5C6A7;
+  box-shadow: 0 8px 22px rgba(16, 38, 56, .06);
+}
+
+.admin-application-top {
+  gap: 16px;
+}
+
+.admin-dashboard .admin-application-card h3 {
+  margin: 0 0 10px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -.2px;
+}
+
+.admin-dashboard .admin-application-card p {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.admin-dashboard .admin-application-card .dashboard-eyebrow {
+  margin-bottom: 9px;
+  font-size: 9px;
+  letter-spacing: 1.6px;
+}
+
+.admin-person-summary {
+  min-width: 0;
+}
+
+.admin-contact-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.admin-contact-line span {
+  min-width: 43px;
+  color: #89939B;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+.admin-application-details {
+  display: flex;
+  gap: 12px 22px;
+  margin-top: 16px;
+  padding: 15px 0 2px;
+  font-size: 12px;
+}
+
+.admin-application-details span {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.admin-application-details strong {
+  color: #89939B;
+  font-size: 10px;
+  letter-spacing: .7px;
+  text-transform: uppercase;
+}
+
+.admin-application-status {
+  flex: 0 0 auto;
+  padding: 7px 11px;
+  font-size: 10px;
+  letter-spacing: .3px;
+  white-space: nowrap;
+}
+
+.admin-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 17px;
+  padding-top: 14px;
+  border-top: 1px solid #F0EDE7;
+}
+
+.admin-card-actions button,
+.admin-actions button {
+  min-height: 39px;
+  padding: 10px 15px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+.admin-card-actions .admin-approve,
+.admin-actions .admin-approve {
+  background: #17334C;
+}
+
+.admin-card-actions .admin-reject,
+.admin-actions .admin-reject {
+  background: #F8ECE9;
+  color: #9F4035;
+}
+
+.admin-dashboard .admin-pricing-section {
+  padding: 26px;
+  margin: 12px 0;
+  border: 1px solid #E7E2D9;
+  border-radius: 12px;
+  background: #FFFFFF;
+}
+
+.admin-pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.admin-pricing-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #526575;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-pricing-grid input,
+.admin-assignment-controls select {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 12px;
+  border: 1px solid #D9DFE3;
+  border-radius: 7px;
+  background: #FCFBF8;
+  color: #17334C;
+  font-size: 13px;
+}
+
+.admin-pricing-grid input:focus,
+.admin-assignment-controls select:focus {
+  outline: 2px solid rgba(185, 154, 91, .24);
+  border-color: #B99A5B;
+}
+
+.admin-dashboard .professional-save-availability {
+  min-height: 42px;
+  margin-top: 18px;
+  padding: 11px 18px;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+.admin-assignment-controls {
+  display: grid;
+  grid-template-columns: minmax(130px, .45fr) minmax(220px, 1fr);
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 16px;
+}
+
+.admin-assignment-controls label {
+  color: #526575;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-dashboard .havenly-auth-error {
+  margin: 20px 0;
+  border: 1px solid #F0D3CE;
+  font-size: 13px;
+}
+
+.admin-dashboard .dashboard-empty {
+  border: 1px dashed #D9D2C5;
+  background: rgba(255,255,255,.72);
+  border-radius: 12px;
+}
+
+@media (max-width: 1050px) {
+  .admin-stats,
+  .admin-pricing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .admin-application-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .admin-dashboard {
+    padding: 0 18px;
+  }
+  .admin-dashboard .dashboard-header {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 17px 0;
+  }
+  .admin-dashboard .dashboard-header nav {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 12px 18px;
+  }
+  .admin-dashboard .dashboard-header nav a,
+  .admin-dashboard .dashboard-header nav button {
+    font-size: 12px;
+  }
+  .admin-dashboard-hero {
+    margin-top: 20px;
+    padding: 27px 23px;
+  }
+  .admin-stats {
+    gap: 10px;
+  }
+  .admin-stat-card {
+    padding: 16px;
+  }
+  .admin-stat-card strong {
+    font-size: 29px;
+  }
+  .admin-application-card {
+    padding: 18px;
+  }
+  .admin-application-top {
+    flex-direction: column;
+  }
+  .admin-pricing-grid {
+    grid-template-columns: 1fr;
+  }
+  .admin-assignment-controls {
+    grid-template-columns: 1fr;
+  }
+  .admin-dashboard .admin-pricing-section {
+    padding: 19px;
+  }
+  .admin-dashboard .dashboard-footer {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 420px) {
+  .admin-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
