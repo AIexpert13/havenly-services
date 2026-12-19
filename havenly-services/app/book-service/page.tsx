@@ -15,11 +15,11 @@ const services = [
   "Gardening",
   "Dog Walking",
   "Window Cleaning",
-  "Cat & Dog Sitting",
+  "Pet Sitting",
 ];
 
 const serviceIcons: Record<string, string> = {
-  Cleaning: "✨", Plumbing: "🔧", Electrical: "💡", Painting: "🎨", Handyman: "🛠️", Gardening: "🌿", "Dog Walking": "🐕", "Window Cleaning": "🪟", "Cat & Dog Sitting": "🐾",
+  Cleaning: "✨", Plumbing: "🔧", Electrical: "💡", Painting: "🎨", Handyman: "🛠️", Gardening: "🌿", "Dog Walking": "🐕", "Window Cleaning": "🪟", "Pet Sitting": "🐾",
 };
 
 type MatchingProfessional = {
@@ -185,7 +185,7 @@ export default function BookServicePage() {
             </div>
           </div>
         )}
-        {service === "Cat & Dog Sitting" && (
+        {service === "Pet Sitting" && (
           <div className="booking-dog-feature">
             <div>
               <strong>Care for the pets you love.</strong>
@@ -235,9 +235,9 @@ export default function BookServicePage() {
             required
           />
 
-          <label>{service === "Dog Walking" ? "Tell us about your dog and walking needs" : service === "Cat & Dog Sitting" ? "Tell us about your pets and the care they need" : "Describe the work you need"}</label>
+          <label>{service === "Dog Walking" ? "Tell us about your dog and walking needs" : service === "Pet Sitting" ? "Tell us about your pets and the care they need" : "Describe the work you need"}</label>
           <textarea
-            placeholder={service === "Dog Walking" ? "Please include your dog’s breed and size, number of dogs, temperament, walking preferences and any important care instructions..." : service === "Cat & Dog Sitting" ? "Please include whether you have cats, dogs or both; how many pets; their ages and temperaments; feeding routines; medication needs; preferred visit frequency; and emergency contact or vet details. Please do not include alarm codes or keys here." : "Tell us a little about the job..."}
+            placeholder={service === "Dog Walking" ? "Please include your dog’s breed and size, number of dogs, temperament, walking preferences and any important care instructions..." : service === "Pet Sitting" ? "Please include whether you have cats, dogs or both; how many pets; their ages and temperaments; feeding routines; medication needs; preferred visit frequency; and emergency contact or vet details. Please do not include alarm codes or keys here." : "Tell us a little about the job..."}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             rows={4}
