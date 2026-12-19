@@ -712,9 +712,16 @@ export default function AdminPage() {
             {customers.map((customer) => (
               <article className="admin-application-card" key={customer.id}>
                 <div className="admin-application-top">
-                  <div><span className="dashboard-eyebrow">CUSTOMER</span><h3>{customer.full_name}</h3><p>Email: {userEmails[customer.id] || "Not available"}</p><p>Phone: {customer.phone}</p></div>
+                  <div className="admin-person-summary">
+                    <span className="dashboard-eyebrow">CUSTOMER ACCOUNT</span>
+                    <h3>{customer.full_name}</h3>
+                    <p className="admin-contact-line"><span>Email</span>{userEmails[customer.id] || "Not available"}</p>
+                    <p className="admin-contact-line"><span>Phone</span>{customer.phone}</p>
+                  </div>
                   <span className={`admin-application-status ${customer.is_active ? "approved" : "rejected"}`}>{customer.is_active ? "Active" : "Deactivated"}</span>
-                <div className="admin-actions"><button className={customer.is_active ? "admin-reject" : "admin-approve"} disabled={accountUpdating === customer.id} onClick={() => toggleAccountActive(customer.id, customer.is_active, customer.full_name)}>{accountUpdating === customer.id ? "Updating..." : customer.is_active ? "Deactivate account" : "Reactivate account"}</button></div>
+                </div>
+                <div className="admin-card-actions">
+                  <button className={customer.is_active ? "admin-reject" : "admin-approve"} disabled={accountUpdating === customer.id} onClick={() => toggleAccountActive(customer.id, customer.is_active, customer.full_name)}>{accountUpdating === customer.id ? "Updating..." : customer.is_active ? "Deactivate account" : "Reactivate account"}</button>
                 </div>
               </article>
             ))}
@@ -779,12 +786,14 @@ export default function AdminPage() {
                 </div>
 
                 <div className="admin-application-details">
-                  <span>Account: {application.is_active === false ? "Deactivated" : "Active"}</span>
-                  <span>📍 {application.postcode}</span>
-                  <span>💼 {application.experience} experience</span>
+                  <span><strong>Account</strong>{application.is_active === false ? "Deactivated" : "Active"}</span>
+                  <span><strong>Postcode</strong>{application.postcode || "Not provided"}</span>
+                  <span><strong>Experience</strong>{application.experience || "Not provided"}</span>
                 </div>
 
-                <div className="admin-actions"><button className={application.is_active === false ? "admin-approve" : "admin-reject"} disabled={accountUpdating === application.user_id} onClick={() => toggleAccountActive(application.user_id, application.is_active !== false, application.full_name || "this professional")}>{accountUpdating === application.user_id ? "Updating..." : application.is_active === false ? "Reactivate account" : "Deactivate account"}</button></div>
+                <div className="admin-card-actions">
+                  <button className={application.is_active === false ? "admin-approve" : "admin-reject"} disabled={accountUpdating === application.user_id} onClick={() => toggleAccountActive(application.user_id, application.is_active !== false, application.full_name || "this professional")}>{accountUpdating === application.user_id ? "Updating..." : application.is_active === false ? "Reactivate account" : "Deactivate account"}</button>
+                </div>
                 {application.status === "pending" && (
                   <div className="admin-actions">
                     <button
