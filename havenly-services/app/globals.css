@@ -4060,3 +4060,11 @@ body{margin:0}
     grid-template-columns: 1fr 1fr;
   }
 }
+
+
+/* Pet Sitting service image */
+.home-service-card-pets{overflow:hidden;position:relative;isolation:isolate;min-height:290px;padding:28px;justify-content:flex-end}
+.home-service-pets-image{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:inherit}
+.home-service-card-pets::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,30,44,.05) 20%,rgba(12,30,44,.82) 100%);border-radius:inherit}
+.home-service-card-pets h3,.home-service-card-pets p,.home-service-card-pets .home-service-icon,.home-service-card-pets .home-service-arrow{position:relative;color:#fff}
+.home-service-card-pets .home-service-icon{background:rgba(255,255,255,.18)}
