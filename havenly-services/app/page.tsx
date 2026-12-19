@@ -118,7 +118,7 @@ export default async function Home() {
           <span className="home-quick-register-kicker">✨ THE HAVENLY BEDFORD LAUNCH OFFER</span>
           <strong>More help for your home. More opportunities for local professionals.</strong>
           <div className="home-quick-register-benefits">
-            <span><b>Customers:</b> Create a free account and book services through Havenly. You pay the professional for the work.</span>
+            <span><b>Customers:</b> Register and use Havenly for free. Browse local professionals and book the services you need. You pay the professional for the service.</span>
             <span><b>Professionals:</b> Join Havenly and get your first month free.</span>
           </div>
         </div>
