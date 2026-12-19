@@ -118,8 +118,8 @@ export default async function Home() {
           <span className="home-quick-register-kicker">✨ THE HAVENLY BEDFORD LAUNCH OFFER</span>
           <strong>More help for your home. More opportunities for local professionals.</strong>
           <div className="home-quick-register-benefits">
-            <span><b>Customers:</b> Register and request services for free. No Havenly booking fee.</span>
-            <span><b>Professionals:</b> Enjoy your first month of membership free when you join.</span>
+            <span><b>Customers:</b> Create a free account and book services through Havenly. You pay the professional for the work.</span>
+            <span><b>Professionals:</b> Join Havenly and get your first month free.</span>
           </div>
         </div>
         <div className="home-quick-register-actions">
@@ -133,7 +133,7 @@ export default async function Home() {
           <span className="havenly-eyebrow">HOME SERVICES, CONSIDERED</span>
           <h1>Make yourself at home. We’ll take care of the rest.</h1>
           <p>
-            From everyday upkeep to pet care, find trusted local help for the home and companions you love. Customer registration and bookings are free.
+            From everyday upkeep to pet care, find trusted local help for the home and companions you love. Create an account and book through Havenly for free. You pay the professional directly for the service.
           </p>
           <div className="home-hero-actions">
             <Link href="/signup" className="havenly-submit home-primary">
