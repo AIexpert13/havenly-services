@@ -302,7 +302,7 @@ export default function ProfessionalSignupPage() {
                     <option value="Gardening">Gardening</option>
                     <option value="Dog Walking">Dog Walking</option>
                     <option value="Window Cleaning">Window Cleaning</option>
-                    <option value="Cat & Dog Sitting">Cat &amp; Dog Sitting</option>
+                    <option value="Pet Sitting">Pet Sitting</option>
                     <option value="Other">Other</option>
                   </select>
                 </div>
