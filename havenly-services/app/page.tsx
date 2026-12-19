@@ -113,14 +113,18 @@ export default async function Home() {
         </div>
       </header>
 
-      <section className="home-quick-register" aria-label="Register with Havenly">
+      <section className="home-quick-register" aria-label="Havenly launch offers">
         <div className="home-quick-register-copy">
-          <span className="home-quick-register-kicker">GET STARTED WITH HAVENLY</span>
-          <strong>Customers use Havenly for free. Professionals can grow their business.</strong>
+          <span className="home-quick-register-kicker">✨ THE HAVENLY BEDFORD LAUNCH OFFER</span>
+          <strong>More help for your home. More opportunities for local professionals.</strong>
+          <div className="home-quick-register-benefits">
+            <span><b>Customers:</b> Register and request services for free. No Havenly booking fee.</span>
+            <span><b>Professionals:</b> Enjoy your first month of membership free when you join.</span>
+          </div>
         </div>
         <div className="home-quick-register-actions">
-          <Link href="/signup" className="home-quick-customer">Customer registration is FREE <span>→</span></Link>
-          <Link href="/professional-signup" className="home-quick-professional">Register as a professional <span>→</span></Link>
+          <Link href="/signup" className="home-quick-customer">I'm a customer <span>→</span></Link>
+          <Link href="/professional-signup" className="home-quick-professional">I'm a professional <span>→</span></Link>
         </div>
       </section>
 
