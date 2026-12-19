@@ -4068,3 +4068,59 @@ body{margin:0}
 .home-service-card-pets::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,30,44,.05) 20%,rgba(12,30,44,.82) 100%);border-radius:inherit}
 .home-service-card-pets h3,.home-service-card-pets p,.home-service-card-pets .home-service-icon,.home-service-card-pets .home-service-arrow{position:relative;color:#fff}
 .home-service-card-pets .home-service-icon{background:rgba(255,255,255,.18)}
+
+
+/* Stronger launch-offer banner at the top of the homepage */
+.home-quick-register {
+  position: relative;
+  width: min(1280px, calc(100% - 64px));
+  margin: 14px auto 0;
+  padding: clamp(22px, 3vw, 32px);
+  gap: 28px;
+  border: 1px solid #d8c69f;
+  border-left: 6px solid #b99a5b;
+  border-radius: 13px;
+  background: linear-gradient(112deg, #102638 0%, #173b52 58%, #254b58 100%);
+  box-shadow: 0 15px 36px rgba(16,38,56,.16);
+}
+.home-quick-register-copy { flex: 1; gap: 9px; }
+.home-quick-register-kicker { color: #e8d6ad; }
+.home-quick-register-copy strong {
+  max-width: 700px;
+  color: #fff;
+  font-size: clamp(20px, 2.3vw, 28px);
+  line-height: 1.2;
+}
+.home-quick-register-benefits {
+  display: grid;
+  gap: 6px;
+  margin-top: 3px;
+  color: #e8edf0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.home-quick-register-benefits b { color: #f0d9a7; }
+.home-quick-register-actions { flex: 0 0 auto; }
+.home-quick-register-actions a {
+  min-height: 49px;
+  padding: 0 19px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+.home-quick-customer { background: #f4ead5; color: #17334c !important; }
+.home-quick-professional {
+  background: #b99a5b;
+  border-color: #b99a5b;
+  color: #102638 !important;
+}
+@media (max-width: 760px) {
+  .home-quick-register {
+    width: calc(100% - 28px);
+    margin-top: 10px;
+    padding: 21px 18px;
+    border-left-width: 4px;
+    border-radius: 10px;
+  }
+  .home-quick-register-copy strong { font-size: 22px; }
+  .home-quick-register-benefits { font-size: 12px; }
+}
