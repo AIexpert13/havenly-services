@@ -64,6 +64,8 @@ export default function AdminPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [updating, setUpdating] = useState("");
+  const [notificationSending, setNotificationSending] = useState("");
+  const [notificationMessage, setNotificationMessage] = useState("");
   const [assigning, setAssigning] = useState("");
   const [accountUpdating, setAccountUpdating] = useState("");
   const [pricing, setPricing] = useState({ setup_fee_pence: 2499, monthly_subscription_pence: 999, commission_rate_bps: 799, subscription_free_months: 1 });
@@ -393,6 +395,29 @@ export default function AdminPage() {
     setUpdating("");
   }
 
+  async function resendApprovalEmail(userId: string) {
+    setError("");
+    setNotificationMessage("");
+    setNotificationSending(userId);
+    try {
+      const response = await fetch("/api/notifications/professional-approved", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userId }),
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        setError("The approval email could not be sent: " + (result.error || "Please check the notification settings."));
+      } else {
+        setNotificationMessage("Approval email sent successfully.");
+      }
+    } catch {
+      setError("Havenly could not contact the email notification service. Please try again.");
+    } finally {
+      setNotificationSending("");
+    }
+  }
+
   async function toggleAccountActive(userId: string, currentlyActive: boolean, accountName: string) {
     const reason = currentlyActive ? window.prompt("Why are you deactivating " + accountName + "? (Optional)", "") : "";
     if (currentlyActive && reason === null) return;
@@ -580,6 +605,9 @@ export default function AdminPage() {
 
       {error && (
         <p className="havenly-auth-error">{error}</p>
+      )}
+      {notificationMessage && (
+        <p className="professional-availability-message" role="status">{notificationMessage}</p>
       )}
 
       <section className="dashboard-section">
@@ -794,6 +822,19 @@ export default function AdminPage() {
                 <div className="admin-card-actions">
                   <button className={application.is_active === false ? "admin-approve" : "admin-reject"} disabled={accountUpdating === application.user_id} onClick={() => toggleAccountActive(application.user_id, application.is_active !== false, application.full_name || "this professional")}>{accountUpdating === application.user_id ? "Updating..." : application.is_active === false ? "Reactivate account" : "Deactivate account"}</button>
                 </div>
+                {application.status === "approved" && (
+                  <div className="admin-actions">
+                    <button
+                      className="admin-approve"
+                      disabled={notificationSending === application.user_id}
+                      onClick={() => resendApprovalEmail(application.user_id)}
+                    >
+                      {notificationSending === application.user_id
+                        ? "Sending email..."
+                        : "Resend approval email"}
+                    </button>
+                  </div>
+                )}
                 {application.status === "pending" && (
                   <div className="admin-actions">
                     <button
