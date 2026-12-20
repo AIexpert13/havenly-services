@@ -63,7 +63,8 @@ export async function POST(request: Request) {
       headers: { Authorization: `Bearer ${emailKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         from: fromEmail,
-        to: [email],
+        // TEMPORARY: Resend testing only permits delivery to the account owner until Havenly verifies a sending domain.
+        to: ["aamir1328@proton.me"],
         subject: "Your Havenly professional application has been approved",
         html: `<div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;color:#25302b;line-height:1.6"><h2>Good news, ${name.replace(/[&<>"]/g, "")}!</h2><p>Your application to join Havenly has been approved.</p><p>You can now sign in to your professional account and access your dashboard to manage your services and bookings.</p><p style="margin:28px 0"><a href="${loginUrl}" style="background:#244b3d;color:#fff;padding:13px 22px;text-decoration:none;border-radius:6px">Log in to Havenly</a></p><p>Or copy this link into your browser: <a href="${loginUrl}">${loginUrl}</a></p><p>Welcome to Havenly.</p><p>The Havenly Team</p></div>`,
       }),
